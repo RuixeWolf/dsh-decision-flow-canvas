@@ -1,0 +1,312 @@
+{
+  "capturedAt": "2026-12-28T05:42:30.136Z",
+  "hostPid": 23424,
+  "artifactRootLabel": "DSH_HOME/probes/runtime-probe/lab/w56/artifacts",
+  "intendedPickedDirectoryLabel": "DSH_HOME/probes/runtime-probe/lab/w56/导出 目标",
+  "longSourcePathLength": 292,
+  "fixtures": {
+    "unicodeRelativePath": "报告 2026.txt",
+    "unicodePathHasSpace": true,
+    "unicodePathHasNonAscii": true,
+    "jsonRelativePath": "数据 结果.json",
+    "binaryRelativePath": "归档 数据.bin",
+    "unsupportedExtensionRelativePath": "备注.unknown",
+    "lockedRelativePath": "锁定 文件.txt",
+    "longRelativePathLength": 234,
+    "longAbsolutePathLength": 292
+  },
+  "previews": {
+    "unicodeText": {
+      "ok": true,
+      "kind": "text",
+      "metadata": {
+        "relPath": "报告 2026.txt",
+        "size": 46,
+        "sha256": "636e9203344ee8a49337254ba8b97c4813122c610020ef8efd215a6a817cdddf",
+        "nlink": 1,
+        "extension": ".txt"
+      },
+      "contentShown": true,
+      "truncated": false,
+      "previewText": "W56_UNICODE_OK\n第二行：本地文件预览\n"
+    },
+    "unicodeJson": {
+      "ok": true,
+      "kind": "text-json",
+      "metadata": {
+        "relPath": "数据 结果.json",
+        "size": 67,
+        "sha256": "1f4db6fb29b7df62fb06d3280f68ce9ec982c73430a6ddcbdd032b5436f836b2",
+        "nlink": 1,
+        "extension": ".json"
+      },
+      "contentShown": true,
+      "truncated": false,
+      "previewText": "{\"probe\":\"w56\",\"title\":\"数据 结果\",\"unicode\":\"安全元数据\"}",
+      "jsonValid": true
+    },
+    "longPathText": {
+      "ok": true,
+      "kind": "text",
+      "metadata": {
+        "relPath": "segment-1-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/segment-2-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/segment-3-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/segment-4-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/segment-5-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/long-path-proof.txt",
+        "size": 17,
+        "sha256": "8c9b10109f129a79363f57bbb715ea04ae206a8834491b2ae6f893c6f2c693a5",
+        "nlink": 1,
+        "extension": ".txt"
+      },
+      "contentShown": true,
+      "truncated": false,
+      "previewText": "W56_LONG_PATH_OK\n"
+    },
+    "unsupportedBinary": {
+      "ok": true,
+      "kind": "metadata-only",
+      "reason": "unsupported-format",
+      "metadata": {
+        "relPath": "归档 数据.bin",
+        "size": 11,
+        "sha256": "8ecb1cb03cd9644e04f9677b365aa1025992c2da767d7da941525ad9742a4a7e",
+        "nlink": 1,
+        "extension": ".bin"
+      },
+      "contentShown": false
+    },
+    "unsupportedExtension": {
+      "ok": true,
+      "kind": "metadata-only",
+      "reason": "unsupported-format",
+      "metadata": {
+        "relPath": "备注.unknown",
+        "size": 36,
+        "sha256": "6a82038ea4ab12c99627f362b1acf3215b61364ad30f3e6c1ae13a3b54689257",
+        "nlink": 1,
+        "extension": ".unknown"
+      },
+      "contentShown": false
+    }
+  },
+  "invalidPreviewPaths": [
+    {
+      "input": "../outside.txt",
+      "ok": false,
+      "errorCode": "path-or-metadata-rejected",
+      "reason": "empty/dot/traversal segment rejected"
+    },
+    {
+      "input": "..\\outside.txt",
+      "ok": false,
+      "errorCode": "path-or-metadata-rejected",
+      "reason": "empty/dot/traversal segment rejected"
+    },
+    {
+      "input": "C:\\Windows\\win.ini",
+      "ok": false,
+      "errorCode": "path-or-metadata-rejected",
+      "reason": "NUL/colon/ADS/drive syntax rejected"
+    },
+    {
+      "input": "sub/../../escape.txt",
+      "ok": false,
+      "errorCode": "path-or-metadata-rejected",
+      "reason": "empty/dot/traversal segment rejected"
+    },
+    {
+      "input": "artifacts/file.txt:ads",
+      "ok": false,
+      "errorCode": "path-or-metadata-rejected",
+      "reason": "NUL/colon/ADS/drive syntax rejected"
+    },
+    {
+      "input": "CON",
+      "ok": false,
+      "errorCode": "path-or-metadata-rejected",
+      "reason": "reserved device name rejected"
+    },
+    {
+      "input": "bad.",
+      "ok": false,
+      "errorCode": "path-or-metadata-rejected",
+      "reason": "trailing dot/space rejected"
+    },
+    {
+      "input": "nested//empty.txt",
+      "ok": false,
+      "errorCode": "path-or-metadata-rejected",
+      "reason": "empty/dot/traversal segment rejected"
+    }
+  ],
+  "lockedFile": {
+    "prevalidated": true,
+    "lockHelperReady": true,
+    "previewWhileLocked": {
+      "ok": true,
+      "kind": "metadata-only",
+      "reason": "read-failed-locked-or-unreadable",
+      "metadata": {
+        "relPath": "锁定 文件.txt",
+        "size": 24,
+        "sha256": "d79f61b4acd1353a5a93b00f922f4d2a315fee15651ce0e9fcc25410a43f689a",
+        "nlink": 1,
+        "extension": ".txt"
+      },
+      "contentShown": false,
+      "readError": "Error: EBUSY: resource busy or locked, open 'DSH_HOME/probes/runtime-probe\\lab\\w56\\artifacts\\锁定 文件.txt'"
+    },
+    "exportWhileLocked": {
+      "ok": false,
+      "rejectedBeforeWrite": false,
+      "error": "Error: EBUSY: resource busy or locked, open 'DSH_HOME/probes/runtime-probe\\lab\\w56\\artifacts\\锁定 文件.txt'",
+      "cleanFailureNoPartial": true,
+      "partialRemoved": false
+    }
+  },
+  "invalidExportNames": [
+    {
+      "input": "../escape.txt",
+      "ok": false,
+      "reason": "export name must be one path segment without colon/slash"
+    },
+    {
+      "input": "..\\escape.txt",
+      "ok": false,
+      "reason": "export name must be one path segment without colon/slash"
+    },
+    {
+      "input": "sub/escape.txt",
+      "ok": false,
+      "reason": "export name must be one path segment without colon/slash"
+    },
+    {
+      "input": "C:\\escape.txt",
+      "ok": false,
+      "reason": "export name must be one path segment without colon/slash"
+    },
+    {
+      "input": "file.txt:ads",
+      "ok": false,
+      "reason": "export name must be one path segment without colon/slash"
+    },
+    {
+      "input": "CON",
+      "ok": false,
+      "reason": "reserved name or illegal character rejected"
+    },
+    {
+      "input": "trailing.",
+      "ok": false,
+      "reason": "dot/trailing dot or space rejected"
+    }
+  ],
+  "invalidDestinationDirectories": [
+    {
+      "input": "relative-not-absolute?",
+      "ok": false,
+      "reason": "destination validation failed: Error: ENOENT: no such file or directory, lstat 'DSH_HOME\\profiles\\desktop\\relative-not-absolute?'"
+    },
+    {
+      "input": "Z:\\definitely-missing-w56-dir",
+      "ok": false,
+      "reason": "destination validation failed: Error: ENOENT: no such file or directory, lstat 'Z:\\definitely-missing-w56-dir'"
+    }
+  ],
+  "pickerCapability": {
+    "kind": "native"
+  },
+  "pickerServiceAvailable": true,
+  "pickerReturnedValue": true,
+  "selectedDirectoryLabel": "DSH_HOME/probes/runtime-probe/lab\\w56\\导出 目标",
+  "selectedDirectoryValidation": {
+    "ok": true,
+    "real": "DSH_HOME/probes/runtime-probe\\lab\\w56\\导出 目标"
+  },
+  "exports": {
+    "unicodeText": {
+      "ok": true,
+      "exportName": "导出 - 报告 2026.txt",
+      "bytes": 46,
+      "sha256": "636e9203344ee8a49337254ba8b97c4813122c610020ef8efd215a6a817cdddf",
+      "hashMatchesSourceMetadata": true,
+      "destinationUnderSelectedDirectory": true
+    },
+    "unicodeJson": {
+      "ok": true,
+      "exportName": "导出 数据 结果.json",
+      "bytes": 67,
+      "sha256": "1f4db6fb29b7df62fb06d3280f68ce9ec982c73430a6ddcbdd032b5436f836b2",
+      "hashMatchesSourceMetadata": true,
+      "destinationUnderSelectedDirectory": true
+    },
+    "longPathText": {
+      "ok": true,
+      "exportName": "w56-long-path-export.txt",
+      "bytes": 17,
+      "sha256": "8c9b10109f129a79363f57bbb715ea04ae206a8834491b2ae6f893c6f2c693a5",
+      "hashMatchesSourceMetadata": true,
+      "destinationUnderSelectedDirectory": true
+    },
+    "unsupportedBinary": {
+      "ok": true,
+      "exportName": "w56-binary-export.bin",
+      "bytes": 11,
+      "sha256": "8ecb1cb03cd9644e04f9677b365aa1025992c2da767d7da941525ad9742a4a7e",
+      "hashMatchesSourceMetadata": true,
+      "destinationUnderSelectedDirectory": true
+    },
+    "unsupportedExtension": {
+      "ok": true,
+      "exportName": "w56-unsupported-export.unknown",
+      "bytes": 36,
+      "sha256": "6a82038ea4ab12c99627f362b1acf3215b61364ad30f3e6c1ae13a3b54689257",
+      "hashMatchesSourceMetadata": true,
+      "destinationUnderSelectedDirectory": true
+    }
+  },
+  "exportedDirectoryNames": [
+    "w56-binary-export.bin",
+    "w56-long-path-export.txt",
+    "w56-unsupported-export.unknown",
+    "导出 - 报告 2026.txt",
+    "导出 数据 结果.json"
+  ],
+  "exportedFileCount": 5,
+  "exportBoundaryRejections": [
+    {
+      "input": "../escape.txt",
+      "result": {
+        "ok": false,
+        "rejectedBeforeWrite": true,
+        "reason": "export name must be one path segment without colon/slash"
+      }
+    },
+    {
+      "input": "nested/escape.txt",
+      "result": {
+        "ok": false,
+        "rejectedBeforeWrite": true,
+        "reason": "export name must be one path segment without colon/slash"
+      }
+    },
+    {
+      "input": "C:\\escape.txt",
+      "result": {
+        "ok": false,
+        "rejectedBeforeWrite": true,
+        "reason": "export name must be one path segment without colon/slash"
+      }
+    }
+  ],
+  "summaryFlags": {
+    "previewTextAndJsonContentShown": true,
+    "previewLongPathContentShown": true,
+    "binaryShowsMetadataOnly": true,
+    "unsupportedExtensionShowsMetadataOnly": true,
+    "invalidPreviewPathsRejected": true,
+    "lockedPreviewDegradedSafely": true,
+    "lockedExportFailedCleanly": true,
+    "invalidExportNamesRejected": true,
+    "exportRequiresValidPickerDirectory": true,
+    "exportsHashesMatch": true
+  },
+  "totalDurationMs": 0
+}

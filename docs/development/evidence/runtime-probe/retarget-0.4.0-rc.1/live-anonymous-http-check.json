@@ -1,0 +1,33 @@
+{
+  "checkedAt": "2026-12-28T07:41:26.8906227Z",
+  "hostVersion": "0.4.0-rc.1",
+  "port": 65441,
+  "probeInstalled": false,
+  "note": "Live unauthenticated HTTP attempts without Desktop session credentials; official Host returned 401 before any probe Remote dispatch. Probe was cleaned/uninstalled; this checks Host anonymous boundary, not probe-specific authorization.",
+  "attempts": [
+    {
+      "path": "/",
+      "status": 401,
+      "authenticated": false,
+      "result": "Response status code does not indicate success: 401 (Unauthorized)."
+    },
+    {
+      "path": "/api",
+      "status": 401,
+      "authenticated": false,
+      "result": "Response status code does not indicate success: 401 (Unauthorized)."
+    },
+    {
+      "path": "/api/remotes",
+      "status": 401,
+      "authenticated": false,
+      "result": "Response status code does not indicate success: 401 (Unauthorized)."
+    },
+    {
+      "path": "/remote/runtimeProbe/report",
+      "status": 404,
+      "authenticated": false,
+      "result": "Response status code does not indicate success: 404 (Not Found)."
+    }
+  ]
+}

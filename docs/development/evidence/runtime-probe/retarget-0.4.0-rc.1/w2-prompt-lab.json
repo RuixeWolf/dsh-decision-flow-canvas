@@ -1,0 +1,33 @@
+{
+  "sessions": [
+    {
+      "sessionId": "session-868f56cc-12b0-426a-accc-516dbaff6d79",
+      "projectionSummary": "{\"kind\":\"sequenced\",\"asOfSeq\":2,\"values\":{\"sessionStats\":{\"turns\":0,\"steps\":0,\"llmMs\":0,\"toolMs\":0,\"ttftMs\":0,\"ttftSteps\":0,\"decodeMs\":0,\"decodeTokens\":0},\"turnOutline\":[],\"forgeChangeRequests\":[],\"userQuestions\":{\"active\":[],\"settled\":[]},\"sessionListMetadata\":{\"blank\":true,\"lastPromptAt\":null},\"tokenUsage\":{\"uncachedInputTokens\":0,\"outputTokens\":0,\"cacheReadTokens\":0,\"cacheWriteTokens\":0},\"title\":null,\"agentPreset\":\"standard\",\"goal\":null,\"actionCards\":{\"proposals\":{},\"decisions\":{}},\"contextPressure\":{},\"workingDirectory\":\"<workspace>\",\"timeline\":{\"trees\":[],\"annotations\":[],\"activeTreeId\":null,\"reports\":[],\"error\":null},\"modelSelection\":{\"lastUsed\":null,\"next\":null},\"permissions\":{\"currentValue\":\"danger-full-access\"},\"agentPresetSelectable\":true,\"contextBreakdown\":{\"systemTokens\":0,\"toolsTokens\":0,\"messageTokens\":0},\"workingDirectoryHost\":null,\"inbox\":{\"next-turn\":[],\"next-step\":[]},\"subagentCatalog\":[],\"worktree\":[],\"subagentTiming\":{\"settledMs\":0},\"sessionWorktree\":null,\"subagent\":null,\"agentTeam\":{\"enabled\":false,\"tasks\":[]},\"todos\":null,\"plan\":{\"active\":false,\"pending\":false},\"conversationContinuation\":null,\"i",
+      "stateSummaryBefore": "{\"cursor\":2,\"active\":true,\"running\":false,\"queue\":[],\"pendingInput\":[]}",
+      "promptAccepted": true,
+      "waitReason": "idle",
+      "runningAfter": false,
+      "recordCount": 1,
+      "recordTypes": [
+        "assistant/message"
+      ],
+      "assistantText": "PROBE_OK",
+      "error": null
+    },
+    {
+      "sessionId": "session-1f3498a3-4c2e-438a-b327-0921b151e15a",
+      "projectionSummary": "{\"kind\":\"sequenced\",\"asOfSeq\":2,\"values\":{\"sessionStats\":{\"turns\":0,\"steps\":0,\"llmMs\":0,\"toolMs\":0,\"ttftMs\":0,\"ttftSteps\":0,\"decodeMs\":0,\"decodeTokens\":0},\"turnOutline\":[],\"forgeChangeRequests\":[],\"userQuestions\":{\"active\":[],\"settled\":[]},\"sessionListMetadata\":{\"blank\":true,\"lastPromptAt\":null},\"tokenUsage\":{\"uncachedInputTokens\":0,\"outputTokens\":0,\"cacheReadTokens\":0,\"cacheWriteTokens\":0},\"title\":null,\"agentPreset\":\"standard\",\"goal\":null,\"actionCards\":{\"proposals\":{},\"decisions\":{}},\"contextPressure\":{},\"workingDirectory\":\"<workspace>\",\"timeline\":{\"trees\":[],\"annotations\":[],\"activeTreeId\":null,\"reports\":[],\"error\":null},\"modelSelection\":{\"lastUsed\":null,\"next\":null},\"permissions\":{\"currentValue\":\"danger-full-access\"},\"agentPresetSelectable\":true,\"contextBreakdown\":{\"systemTokens\":0,\"toolsTokens\":0,\"messageTokens\":0},\"workingDirectoryHost\":null,\"inbox\":{\"next-turn\":[],\"next-step\":[]},\"subagentCatalog\":[],\"worktree\":[],\"subagentTiming\":{\"settledMs\":0},\"sessionWorktree\":null,\"subagent\":null,\"agentTeam\":{\"enabled\":false,\"tasks\":[]},\"todos\":null,\"plan\":{\"active\":false,\"pending\":false},\"conversationContinuation\":null,\"i",
+      "stateSummaryBefore": "{\"cursor\":2,\"active\":true,\"running\":false,\"queue\":[],\"pendingInput\":[]}",
+      "promptAccepted": true,
+      "waitReason": "idle",
+      "runningAfter": false,
+      "recordCount": 1,
+      "recordTypes": [
+        "assistant/message"
+      ],
+      "assistantText": "PROBE_OK",
+      "error": null
+    }
+  ],
+  "totalDurationMs": 5866
+}

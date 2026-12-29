@@ -1,0 +1,11 @@
+{
+  "builtAt": "2026-12-29T00:57:37.1286233Z",
+  "change": "followup.ts third phase after CAP-11 verified: Fork current H1 at up to two safe committed boundaries (latest completed turn/end seqs/latest maxSeq), distinct child resolve, compare normalized prefix SHA-256",
+  "build": "passed",
+  "tests": "10/10 pass",
+  "tarballBytes": 280744,
+  "tarballSha256": "52257a612b3779f8e5d134e4b94e3b026539e2a974c536c9e253b31cf61d4b49",
+  "officialInstall": "applied enabled version3.0.0",
+  "state": "p0-followup existing phase verified; next click should execute CAP-06 phase",
+  "checkpoint": "cold Desktop restart required to load new module code"
+}

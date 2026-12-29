@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-12-28T08:03:44.8124704Z",
+  "hostVersion": "0.4.0-rc.1",
+  "probeVersion": "3.0.0",
+  "rebuildReproducible": true,
+  "tarballBytes": 276128,
+  "tarballSha256": "739913c981d74820f48a98b17b396bfb1dd75fa0b34eb0835e397c7dda6d78af",
+  "shasum": "f10d96993b649979010dc494657c9ceedd3824d1",
+  "preInstallProfileHadProbe": false,
+  "preInstallProbeRootExisted": false,
+  "installResult": "enabled applied version3.0.0",
+  "runtimeProbeEntryVisible": true,
+  "hostReportVisible": "0.4.0-rc.1 / probe3.0.0 / ABI149",
+  "stateStatusAtReinstall": "missing",
+  "markers": 0
+}

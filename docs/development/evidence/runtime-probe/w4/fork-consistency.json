@@ -1,0 +1,42 @@
+{
+  "capturedAt": "2026-12-26T06:34:14.824Z",
+  "sourceSessionId": "session-f764f7ad-1886-4bda-bbfa-c6dbdd0fa764",
+  "childSessionId": "session-920b39e6-ec0c-4ade-a72b-18cd2499cea7",
+  "distinctChild": true,
+  "atSeq": 143,
+  "boundary": "latest committed event of quiescent source (inclusive)",
+  "sourceEventCount": 144,
+  "childEventCount": 145,
+  "childCopiedPrefixCount": 144,
+  "sourcePrefixHash": "d789abaa2a07fe172619ef998ac0afaecd1825e3b7b2e886962c49b0b58fe12e",
+  "childPrefixHash": "d789abaa2a07fe172619ef998ac0afaecd1825e3b7b2e886962c49b0b58fe12e",
+  "prefixMatches": true,
+  "sourceEventsUnchangedAfterFork": true,
+  "sourceEventCountAfter": 144,
+  "frozenSnapshotHashBefore": "e8886840fadda0ef03d8e9209d6be131a171d679247fdd83b40d9d3a6ce2057f",
+  "fileHashesBefore": [
+    {
+      "path": "artifacts/h1-write-proof.txt",
+      "sha256": "d6c87da28ee5e1c7aa388dce8363bdea1c4ba5c884958ffe6795dfd6d84d8792"
+    },
+    {
+      "path": "artifacts/w3-allowed.txt",
+      "sha256": "be2e85a83d3eabd6293d703b5d0746ee22912aa94c2489cc529f3df3c5f05823"
+    },
+    {
+      "path": "artifacts/w3-probe-allowed.txt",
+      "sha256": "6c73a794157259b89b438a2b2ff5f8fe1f23fb513ebc787538f51f497349968c"
+    },
+    {
+      "path": "work/w3-work-allowed.txt",
+      "sha256": "94c9b5cdcc33522df6635ca8db2c1d6548d302c3da4587a020ae02a2eb473546"
+    }
+  ],
+  "snapshotFilesMatchSnapshotRecord": true,
+  "snapshotFilesUnchangedAfterFork": true,
+  "childResolved": true,
+  "childSeedEventTypes": [
+    "session/end-seed"
+  ],
+  "consistent": true
+}

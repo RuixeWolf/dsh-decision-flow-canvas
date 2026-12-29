@@ -1,0 +1,20 @@
+npm notice run @local/dsh-decision-flow-canvas-runtime-probe-workspace@1.0.0 test
+npm notice run node --test packages/runtime-probe/test/*.test.mjs
+✔ generated Host contract is strict and names both Remote methods (4.5782ms)
+✔ generated Client contribution exposes both methods and rejects open input (5.3098ms)
+✔ report is read-only, structured, and does not create probe state (2.1496ms)
+✔ marker is durable and idempotent by requestId (21.6109ms)
+✔ invalid inputs fail with stable structured RemoteError details (2.1024ms)
+✔ conflicting label for an existing requestId is rejected without mutating state (20.6079ms)
+✔ unreadable state fails closed for marker while report records the condition (5.0016ms)
+✔ prepareWorkspace validates its closed request before touching the registry (1.4805ms)
+✔ createSessions validates its closed request and fails closed without host services (1.6144ms)
+✔ runPromptLab validates its closed request and fails closed without host services (1.606ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 229.5115

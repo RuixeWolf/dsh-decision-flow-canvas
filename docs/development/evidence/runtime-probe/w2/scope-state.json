@@ -1,0 +1,11 @@
+{
+  "designated": [
+    "session-f764f7ad-1886-4bda-bbfa-c6dbdd0fa764",
+    "session-0642385b-c793-4dff-939d-32f0aad75088",
+    "session-29d5bea6-ae3d-4199-b7a5-c141248f113b",
+    "session-a274796b-0906-48c3-a50d-0849165de109",
+    "session-a0ef9154-e122-4a7c-b324-7a5a46673616"
+  ],
+  "updatedAt": "2026-12-25T10:57:51.697Z",
+  "note": "Probe-owned designated node Sessions for W2.5 scope verification."
+}

@@ -1,0 +1,47 @@
+{
+  "capturedAt": "2026-12-28T04:59:42.685Z",
+  "decisionSurface": {
+    "installed": true,
+    "reused": true,
+    "visibleTools": [
+      "runtime_probe_decide",
+      "cua_run_code"
+    ],
+    "allowedTools": [
+      "runtime_probe_decide"
+    ],
+    "unhiddenToolsDeniedByGuard": [
+      "cua_run_code"
+    ]
+  },
+  "promptAccepted": true,
+  "waitReason": "idle",
+  "toolCalled": true,
+  "toolCalls": [
+    "runtime_probe_decide"
+  ],
+  "toolResults": [
+    {
+      "isError": false,
+      "content": "decision batch w4-batch-cancel is waiting; resumeKey=resume-key-w4-batch-cancel"
+    }
+  ],
+  "eventCount": 13,
+  "turnEnds": [
+    "completed"
+  ],
+  "batchStatusAfterTool": "open",
+  "cancelTransition": {
+    "status": "cancelled",
+    "updatedAt": "2026-12-28T04:59:44.762Z"
+  },
+  "submitAfterCancel": {
+    "accepted": false,
+    "reason": "not-open:cancelled",
+    "resumeSent": false
+  },
+  "eventsBeforeSubmit": 56,
+  "eventsAfterSubmit": 56,
+  "noResumeAfterCancel": true,
+  "passed": true
+}

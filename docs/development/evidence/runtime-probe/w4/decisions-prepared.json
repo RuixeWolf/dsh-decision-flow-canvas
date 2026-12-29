@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "batches": [
+    {
+      "batchId": "w4-batch-1",
+      "sessionId": "session-8bbbed42-726e-4db6-86de-cca4270ac069",
+      "status": "open",
+      "answer": null,
+      "resumeKey": "resume-key-w4-batch-1",
+      "resumeRequestId": "w4-resume-req-w4-batch-1",
+      "resumeSent": false,
+      "resumeConfirmed": false,
+      "createdAt": "2026-12-26T06:31:53.892Z",
+      "updatedAt": "2026-12-26T06:31:53.892Z"
+    }
+  ]
+}

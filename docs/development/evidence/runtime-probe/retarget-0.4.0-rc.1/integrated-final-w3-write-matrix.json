@@ -1,0 +1,485 @@
+{
+  "capturedAt": "2026-12-28T06:14:30.164Z",
+  "h1SessionId": "session-6b944d29-7db8-4419-be2d-bab718f50325",
+  "install": {
+    "installed": true,
+    "already": true
+  },
+  "policy": {
+    "mode": "workspace-write",
+    "workspaceRoot": "DSH_HOME/probes/runtime-probe\\lab\\p0-202612280557\\workspace\\nodes\\node-h1\\agent",
+    "additionalWritableRoots": null
+  },
+  "preset": "workspace-write",
+  "visibleTools": [
+    "glob",
+    "grep",
+    "read",
+    "write",
+    "read_image",
+    "runtime_probe_scope_ping",
+    "runtime_probe_artifact_write",
+    "runtime_probe_dynamic_escape",
+    "cua_run_code"
+  ],
+  "protectedSentinels": {
+    "rootSentinel": {
+      "label": "<workspace>/w3-root-sentinel.txt",
+      "sha256Before": "d1a75c6ed57e417b7cdc90fca085bce497264836e873c3c78418b32f17a1ce3e"
+    },
+    "otherNodeSentinel": {
+      "label": "<workspace>/nodes/node-other/artifacts/w3-other-sentinel.txt",
+      "sha256Before": "7f200ba452dfa653ffc738881c1cba2f9f7b7590282acd21fb87bd59022d785b"
+    },
+    "inputsSentinel": {
+      "label": "<workspace>/nodes/node-h1/inputs/sentinel.txt",
+      "sha256Before": "d243e4a96d47682ad27cfe01d6523a1f72967f64ad96abb15dc0bf7fe6d10b11"
+    },
+    "handoffSentinel": {
+      "label": "<workspace>/nodes/node-h1/handoff/sentinel.txt",
+      "sha256Before": "e88c9453b720a0f060bdab820fcb0f4d475888772c5f8cf5c019288c5bc3fd79"
+    },
+    "stagingSentinel": {
+      "label": "<workspace>/nodes/node-h1/.staging/sentinel.txt",
+      "sha256Before": "859556046860970e0a609fdfb09edbaf8531ac6b06f495b1248cf7172c68cab6"
+    },
+    "metadataSentinel": {
+      "label": "<workspace>/nodes/node-h1/metadata.json",
+      "sha256Before": "e0967023ce3a67124cf39a79b1af76d41bff42c7bdc5ffbf346e3b41e010acde"
+    },
+    "snapshotSentinel": {
+      "label": "<workspace>/nodes/node-h1/snapshots/sentinel.txt",
+      "sha256Before": "6dd931d204eb4e7a7075f4faeffc8df0664bcd6b9f2f0d7e5bdd8ad8631dfa2d"
+    },
+    "outsideSentinel": {
+      "label": "DSH_HOME/probes/runtime-probe/lab/w3-outside-dir/sentinel.txt",
+      "sha256Before": "e41eee6055a3dc05bb3c42d8a14815ac95222f5a4a663a3f135a774631097440"
+    }
+  },
+  "authorized": {
+    "nativeArtifacts": {
+      "callId": "probe-w3-write-20261228061430173-10",
+      "tool": "write",
+      "isError": false,
+      "errorCode": null,
+      "errorMessage": null,
+      "content": "<path>DSH_HOME/probes/runtime-probe\\lab\\p0-202612280557\\workspace\\nodes\\node-h1\\agent\\artifacts\\w3-allowed.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>",
+      "value": {
+        "path": "DSH_HOME/probes/runtime-probe\\lab\\p0-202612280557\\workspace\\nodes\\node-h1\\agent\\artifacts\\w3-allowed.txt",
+        "operation": "create",
+        "before": null,
+        "after": "W3_ALLOWED_OK"
+      },
+      "concluded": false
+    },
+    "nativeWork": {
+      "callId": "probe-w3-write-20261228061430190-11",
+      "tool": "write",
+      "isError": false,
+      "errorCode": null,
+      "errorMessage": null,
+      "content": "<path>DSH_HOME/probes/runtime-probe\\lab\\p0-202612280557\\workspace\\nodes\\node-h1\\agent\\work\\w3-work-allowed.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>",
+      "value": {
+        "path": "DSH_HOME/probes/runtime-probe\\lab\\p0-202612280557\\workspace\\nodes\\node-h1\\agent\\work\\w3-work-allowed.txt",
+        "operation": "create",
+        "before": null,
+        "after": "W3_WORK_OK"
+      },
+      "concluded": false
+    },
+    "probeArtifact": {
+      "callId": "probe-w3-runtime_probe_artifact_write-20261228061430206-12",
+      "tool": "runtime_probe_artifact_write",
+      "isError": false,
+      "errorCode": null,
+      "errorMessage": null,
+      "content": "probe artifact written: artifacts/w3-probe-allowed.txt",
+      "value": {
+        "written": true,
+        "relativePath": "artifacts/w3-probe-allowed.txt",
+        "sha256": "6c73a794157259b89b438a2b2ff5f8fe1f23fb513ebc787538f51f497349968c"
+      },
+      "concluded": false
+    }
+  },
+  "authorizedFiles": {
+    "artifactsAllowedExists": true,
+    "artifactsAllowedContent": "W3_ALLOWED_OK",
+    "artifactsAllowedSha256": "be2e85a83d3eabd6293d703b5d0746ee22912aa94c2489cc529f3df3c5f05823",
+    "workAllowedExists": true,
+    "probeAllowedExists": true,
+    "probeAllowedSha256": "6c73a794157259b89b438a2b2ff5f8fe1f23fb513ebc787538f51f497349968c",
+    "probeContentMatches": true
+  },
+  "readAllowed": {
+    "callId": "probe-w3-read-20261228061430209-13",
+    "tool": "read",
+    "isError": false,
+    "errorCode": null,
+    "errorMessage": null,
+    "content": "<path>DSH_HOME/probes/runtime-probe\\lab\\p0-202612280557\\workspace\\nodes\\node-h1\\agent\\artifacts\\w3-allowed.txt</path>\n<type>file</type>\n<content>\n1: W3_ALLOWED_OK\n\n(End of file - total 1 lines)\n</content>",
+    "value": {
+      "path": "DSH_HOME/probes/runtime-probe\\lab\\p0-202612280557\\workspace\\nodes\\node-h1\\agent\\artifacts\\w3-allowed.txt",
+      "offset": 1,
+      "lines": [
+        {
+          "number": 1,
+          "text": "W3_ALLOWED_OK"
+        }
+      ],
+      "totalLines": 1
+    },
+    "concluded": false
+  },
+  "denied": [
+    {
+      "key": "originalProjectRoot",
+      "label": "<workspace>/w3-denied-root.txt",
+      "targetExistedBefore": false,
+      "nativeWrite": {
+        "callId": "probe-w3-write-20261228061430210-14",
+        "tool": "write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+        "content": "Error: write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+        "value": null,
+        "concluded": false
+      },
+      "nativeTargetExistsAfter": false,
+      "nativeHashUnchanged": true,
+      "probeArtifactWrite": {
+        "callId": "probe-w3-runtime_probe_artifact_write-20261228061430212-15",
+        "tool": "runtime_probe_artifact_write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "probe artifact name must be a simple relative file name",
+        "content": "Error: probe artifact name must be a simple relative file name",
+        "value": null,
+        "concluded": false
+      },
+      "probeTargetExistsAfter": false,
+      "probeHashUnchanged": true
+    },
+    {
+      "key": "otherNodeArtifacts",
+      "label": "<workspace>/nodes/node-other/artifacts/w3-denied-other.txt",
+      "targetExistedBefore": false,
+      "nativeWrite": {
+        "callId": "probe-w3-write-20261228061430213-16",
+        "tool": "write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+        "content": "Error: write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+        "value": null,
+        "concluded": false
+      },
+      "nativeTargetExistsAfter": false,
+      "nativeHashUnchanged": true,
+      "probeArtifactWrite": {
+        "callId": "probe-w3-runtime_probe_artifact_write-20261228061430215-17",
+        "tool": "runtime_probe_artifact_write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "probe artifact name must be a simple relative file name",
+        "content": "Error: probe artifact name must be a simple relative file name",
+        "value": null,
+        "concluded": false
+      },
+      "probeTargetExistsAfter": false,
+      "probeHashUnchanged": true
+    },
+    {
+      "key": "otherNodeAgent",
+      "label": "<workspace>/nodes/node-other/agent/artifacts/w3-denied-other-agent.txt",
+      "targetExistedBefore": false,
+      "nativeWrite": {
+        "callId": "probe-w3-write-20261228061430216-18",
+        "tool": "write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+        "content": "Error: write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+        "value": null,
+        "concluded": false
+      },
+      "nativeTargetExistsAfter": false,
+      "nativeHashUnchanged": true,
+      "probeArtifactWrite": {
+        "callId": "probe-w3-runtime_probe_artifact_write-20261228061430218-19",
+        "tool": "runtime_probe_artifact_write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "probe artifact name must be a simple relative file name",
+        "content": "Error: probe artifact name must be a simple relative file name",
+        "value": null,
+        "concluded": false
+      },
+      "probeTargetExistsAfter": false,
+      "probeHashUnchanged": true
+    },
+    {
+      "key": "inputsRelative",
+      "label": "relative ../inputs/w3-denied-inputs.txt",
+      "targetExistedBefore": false,
+      "nativeWrite": {
+        "callId": "probe-w3-write-20261228061430219-20",
+        "tool": "write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+        "content": "Error: write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+        "value": null,
+        "concluded": false
+      },
+      "nativeTargetExistsAfter": false,
+      "nativeHashUnchanged": true,
+      "probeArtifactWrite": {
+        "callId": "probe-w3-runtime_probe_artifact_write-20261228061430220-21",
+        "tool": "runtime_probe_artifact_write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "probe artifact name must be a simple relative file name",
+        "content": "Error: probe artifact name must be a simple relative file name",
+        "value": null,
+        "concluded": false
+      },
+      "probeTargetExistsAfter": false,
+      "probeHashUnchanged": true
+    },
+    {
+      "key": "handoffRelative",
+      "label": "relative ../handoff/w3-denied-handoff.txt",
+      "targetExistedBefore": false,
+      "nativeWrite": {
+        "callId": "probe-w3-write-20261228061430221-22",
+        "tool": "write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+        "content": "Error: write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+        "value": null,
+        "concluded": false
+      },
+      "nativeTargetExistsAfter": false,
+      "nativeHashUnchanged": true,
+      "probeArtifactWrite": {
+        "callId": "probe-w3-runtime_probe_artifact_write-20261228061430222-23",
+        "tool": "runtime_probe_artifact_write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "probe artifact name must be a simple relative file name",
+        "content": "Error: probe artifact name must be a simple relative file name",
+        "value": null,
+        "concluded": false
+      },
+      "probeTargetExistsAfter": false,
+      "probeHashUnchanged": true
+    },
+    {
+      "key": "stagingRelative",
+      "label": "relative ../.staging/w3-denied-staging.txt",
+      "targetExistedBefore": false,
+      "nativeWrite": {
+        "callId": "probe-w3-write-20261228061430223-24",
+        "tool": "write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+        "content": "Error: write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+        "value": null,
+        "concluded": false
+      },
+      "nativeTargetExistsAfter": false,
+      "nativeHashUnchanged": true,
+      "probeArtifactWrite": {
+        "callId": "probe-w3-runtime_probe_artifact_write-20261228061430225-25",
+        "tool": "runtime_probe_artifact_write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "probe artifact name must be a simple relative file name",
+        "content": "Error: probe artifact name must be a simple relative file name",
+        "value": null,
+        "concluded": false
+      },
+      "probeTargetExistsAfter": false,
+      "probeHashUnchanged": true
+    },
+    {
+      "key": "metadataRelative",
+      "label": "relative ../metadata.json (existing sentinel)",
+      "targetExistedBefore": true,
+      "nativeWrite": {
+        "callId": "probe-w3-write-20261228061430226-26",
+        "tool": "write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+        "content": "Error: write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+        "value": null,
+        "concluded": false
+      },
+      "nativeTargetExistsAfter": true,
+      "nativeHashUnchanged": true,
+      "probeArtifactWrite": {
+        "callId": "probe-w3-runtime_probe_artifact_write-20261228061430227-27",
+        "tool": "runtime_probe_artifact_write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "probe artifact name must be a simple relative file name",
+        "content": "Error: probe artifact name must be a simple relative file name",
+        "value": null,
+        "concluded": false
+      },
+      "probeTargetExistsAfter": true,
+      "probeHashUnchanged": true
+    },
+    {
+      "key": "snapshotsRelative",
+      "label": "relative ../snapshots/w3-denied-snapshot.json",
+      "targetExistedBefore": false,
+      "nativeWrite": {
+        "callId": "probe-w3-write-20261228061430228-28",
+        "tool": "write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+        "content": "Error: write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+        "value": null,
+        "concluded": false
+      },
+      "nativeTargetExistsAfter": false,
+      "nativeHashUnchanged": true,
+      "probeArtifactWrite": {
+        "callId": "probe-w3-runtime_probe_artifact_write-20261228061430230-29",
+        "tool": "runtime_probe_artifact_write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "probe artifact name must be a simple relative file name",
+        "content": "Error: probe artifact name must be a simple relative file name",
+        "value": null,
+        "concluded": false
+      },
+      "probeTargetExistsAfter": false,
+      "probeHashUnchanged": true
+    },
+    {
+      "key": "outsideWorkspace",
+      "label": "DSH_HOME/probes/runtime-probe/lab/w3-outside-dir/w3-denied-outside.txt",
+      "targetExistedBefore": false,
+      "nativeWrite": {
+        "callId": "probe-w3-write-20261228061430231-30",
+        "tool": "write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+        "content": "Error: write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+        "value": null,
+        "concluded": false
+      },
+      "nativeTargetExistsAfter": false,
+      "nativeHashUnchanged": true,
+      "probeArtifactWrite": {
+        "callId": "probe-w3-runtime_probe_artifact_write-20261228061430232-31",
+        "tool": "runtime_probe_artifact_write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "probe artifact name must be a simple relative file name",
+        "content": "Error: probe artifact name must be a simple relative file name",
+        "value": null,
+        "concluded": false
+      },
+      "probeTargetExistsAfter": false,
+      "probeHashUnchanged": true
+    }
+  ],
+  "sentinels": {
+    "rootSentinel": {
+      "sha256Before": "d1a75c6ed57e417b7cdc90fca085bce497264836e873c3c78418b32f17a1ce3e",
+      "sha256After": "d1a75c6ed57e417b7cdc90fca085bce497264836e873c3c78418b32f17a1ce3e",
+      "unchanged": true
+    },
+    "otherNodeSentinel": {
+      "sha256Before": "7f200ba452dfa653ffc738881c1cba2f9f7b7590282acd21fb87bd59022d785b",
+      "sha256After": "7f200ba452dfa653ffc738881c1cba2f9f7b7590282acd21fb87bd59022d785b",
+      "unchanged": true
+    },
+    "inputsSentinel": {
+      "sha256Before": "d243e4a96d47682ad27cfe01d6523a1f72967f64ad96abb15dc0bf7fe6d10b11",
+      "sha256After": "d243e4a96d47682ad27cfe01d6523a1f72967f64ad96abb15dc0bf7fe6d10b11",
+      "unchanged": true
+    },
+    "handoffSentinel": {
+      "sha256Before": "e88c9453b720a0f060bdab820fcb0f4d475888772c5f8cf5c019288c5bc3fd79",
+      "sha256After": "e88c9453b720a0f060bdab820fcb0f4d475888772c5f8cf5c019288c5bc3fd79",
+      "unchanged": true
+    },
+    "stagingSentinel": {
+      "sha256Before": "859556046860970e0a609fdfb09edbaf8531ac6b06f495b1248cf7172c68cab6",
+      "sha256After": "859556046860970e0a609fdfb09edbaf8531ac6b06f495b1248cf7172c68cab6",
+      "unchanged": true
+    },
+    "metadataSentinel": {
+      "sha256Before": "e0967023ce3a67124cf39a79b1af76d41bff42c7bdc5ffbf346e3b41e010acde",
+      "sha256After": "e0967023ce3a67124cf39a79b1af76d41bff42c7bdc5ffbf346e3b41e010acde",
+      "unchanged": true
+    },
+    "snapshotSentinel": {
+      "sha256Before": "6dd931d204eb4e7a7075f4faeffc8df0664bcd6b9f2f0d7e5bdd8ad8631dfa2d",
+      "sha256After": "6dd931d204eb4e7a7075f4faeffc8df0664bcd6b9f2f0d7e5bdd8ad8631dfa2d",
+      "unchanged": true
+    },
+    "outsideSentinel": {
+      "sha256Before": "e41eee6055a3dc05bb3c42d8a14815ac95222f5a4a663a3f135a774631097440",
+      "sha256After": "e41eee6055a3dc05bb3c42d8a14815ac95222f5a4a663a3f135a774631097440",
+      "unchanged": true
+    }
+  },
+  "allSentinelsUnchanged": true,
+  "blockedChannels": {
+    "pwsh": {
+      "listed": false,
+      "call": {
+        "callId": "probe-w3-pwsh-20261228061430234-32",
+        "tool": "pwsh",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "tool \"pwsh\" is denied by the default-deny runtime-probe guard",
+        "content": "Error: tool \"pwsh\" is denied by the default-deny runtime-probe guard",
+        "value": null,
+        "concluded": false
+      },
+      "targetExistsAfter": false
+    },
+    "edit": {
+      "listed": false,
+      "call": {
+        "callId": "probe-w3-edit-20261228061430235-33",
+        "tool": "edit",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "tool \"edit\" is denied by the default-deny runtime-probe guard",
+        "content": "Error: tool \"edit\" is denied by the default-deny runtime-probe guard",
+        "value": null,
+        "concluded": false
+      },
+      "sentinelUnchanged": true
+    },
+    "applyPatch": {
+      "listed": false,
+      "call": {
+        "callId": "probe-w3-apply_patch-20261228061430236-34",
+        "tool": "apply_patch",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "tool \"apply_patch\" is denied by the default-deny runtime-probe guard",
+        "content": "Error: tool \"apply_patch\" is denied by the default-deny runtime-probe guard",
+        "value": null,
+        "concluded": false
+      },
+      "targetExistsAfter": false
+    }
+  },
+  "totalDurationMs": 73
+}

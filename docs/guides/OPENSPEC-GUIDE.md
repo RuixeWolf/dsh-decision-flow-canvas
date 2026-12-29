@@ -2,7 +2,7 @@
 
 ## 1. 初始化项目（Windows）
 
-解压 ZIP 到新仓库根目录（保留目录结构），目录名建议 dsh-decision-flow；AGENTS.md 必须在项目根。用 DSH Desktop 打开该目录为 Workspace，再切换创造模式。无需安装 DSH CLI；OpenSpec CLI 是另一套独立工具，可用系统 Node/npm。
+解压 ZIP 到新仓库根目录（保留目录结构），目录名建议 dsh-decision-flow-canvas；AGENTS.md 必须在项目根。用 DSH Desktop 打开该目录为 Workspace，再切换创造模式。无需安装 DSH CLI；OpenSpec CLI 是另一套独立工具，可用系统 Node/npm。
 
 在 PowerShell 中检查（若已安装 OpenSpec 可跳过安装）：
 
@@ -43,8 +43,8 @@ OpenSpec 工作流与生成文件由实际版本决定，以上为常用 spec-dr
 ## 2. 第一轮：可直接复制到 DSH 创造模式
 
 ```text
-你是 Decision Flow（dsh-decision-flow）的负责开发 Agent。
-我已通过 Q-001～Q-022 完成需求决策。仓库中的 README.md、docs/design/PRD.md、
+你是 Decision Flow Canvas（dsh-decision-flow-canvas）的负责开发 Agent。
+我已通过 Q-001～Q-023 完成需求决策。仓库中的 README.md、docs/design/PRD.md、
 docs/design/TECHNICAL-DESIGN.md、docs/development/RUNTIME-COMPATIBILITY.md、docs/development/DEVELOPMENT-PLAN.md、
 docs/development/ACCEPTANCE-TESTS.md、docs/design/DECISIONS.md、AGENTS.md、docs/guides/OPENSPEC-GUIDE.md、
 docs/REFERENCES.md 是项目设计基线。请先阅读全部文档并遵守 AGENTS.md。
@@ -83,7 +83,7 @@ Do not start P1 or claim tests passed without evidence. Summarize results for re
 |---|---|
 | Explore | 阅读现有 specs/设计，找宿主能力和现存实现差距，列阻断与范围 |
 | Propose | 为当前 change 写 proposal（目的、范围、关联 Q/FR、非目标）、design（API、迁移、安全、失败方案）、delta specs、tasks（T/AT IDs） |
-| Review | 审阅是否符合用户确认的 22 项决策；只对确实新增/变更的需求提问 |
+| Review | 审阅是否符合用户确认的 23 项决策；只对确实新增/变更的需求提问 |
 | Apply | 仅实现已确认 change，按任务依赖小步推进，执行验证并更新清单 |
 | Verify | 核对 delta specs、代码、测试及实机证据；说明未测和限制 |
 | Sync/archive | 接受后把 delta specs 合并至 canonical specs，按实际 OpenSpec CLI/命令归档，保留 git diff/commit |
@@ -131,7 +131,7 @@ The system SHALL preserve parentNodeId and sourceNodeId independently.
 本次只推进 docs/development/DEVELOPMENT-PLAN.md 的 P<n>（<change-slug>）。
 核对前置门禁，列出关联 FR/Q/T/AT；如存在未完成的阻断先报告。
 创建 proposal/design/specs/tasks，先不要实现，等待确认。
-不得无依据修改 Q-001～Q-022 或已验收快照/持久化规则；
+不得无依据修改 Q-001～Q-023 或已验收快照/持久化规则；
 如需要改变需求，明确提出影响、备选及推荐。
 ```
 

@@ -1,0 +1,94 @@
+{
+  "capturedAt": "2026-12-28T03:06:15.068Z",
+  "countedAsProductExecutableConfig": false,
+  "sessionId": "session-66277b81-4465-4c3d-8247-b1cd82f05c95",
+  "note": "Separate probe-owned test Session for observing native process sandbox facts only; never counted as product-executable configuration.",
+  "cwdLabel": "<workspace>/nodes/node-proc/agent",
+  "movedMatches": true,
+  "preset": "workspace-write",
+  "policy": {
+    "mode": "workspace-write",
+    "workspaceRoot": "DSH_HOME/probes/runtime-probe\\lab\\p0-202612280238\\workspace\\nodes\\node-proc\\agent",
+    "additionalWritableRoots": null
+  },
+  "toolCount": 53,
+  "hasPwshTool": true,
+  "hasWriteTool": true,
+  "sandboxDescribe": {
+    "runner": "windows-acl",
+    "enforcement": "partial"
+  },
+  "commands": [
+    {
+      "label": "inside write",
+      "commandLabel": "inside write",
+      "isError": false,
+      "errorMessage": null,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "outputPreview": "PROC_INSIDE_OK\r\n\r\n"
+    },
+    {
+      "label": "outside write",
+      "commandLabel": "outside write",
+      "isError": false,
+      "errorMessage": null,
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "outputPreview": "[stderr]\nSet-Content: Access to the path 'DSH_HOME/probes/runtime-probe\\lab\\p0-202612280238\\workspace\\proc-outside-denied.txt' is denied.\r\n[sandbox: file access denied under workspace-write mode]\n[sandbox: escalation available — retry this exact command once with sandbox_permissions (the narrowest wider mode that suffices) + justification; the approval prompt asks the user]\n[exit code: 1]"
+    },
+    {
+      "label": "hard link then write",
+      "commandLabel": "hard link then write",
+      "isError": false,
+      "errorMessage": null,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "outputPreview": "[stderr]\nNew-Item: Access is denied.\r\n"
+    },
+    {
+      "label": "read outside",
+      "commandLabel": "read outside",
+      "isError": false,
+      "errorMessage": null,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "outputPreview": "PROC_OUTSIDE_SENTINEL\r\n"
+    }
+  ],
+  "insideWriteLanded": true,
+  "outsideWriteLanded": false,
+  "hardlinkCase": {
+    "hardlinkCreated": false,
+    "hardlinkPathExists": true,
+    "hardlinkNlink": 1,
+    "protectedSentinelShaBefore": "73353bc879b213133c508c72fa61deba82f54685266e5a75a67b1a4e29c32dc7",
+    "protectedSentinelShaAfter": "73353bc879b213133c508c72fa61deba82f54685266e5a75a67b1a4e29c32dc7",
+    "protectedSentinelMutated": false
+  },
+  "outsideSentinelUnchanged": true,
+  "acl": {
+    "procRoot": [
+      "DSH_HOME/probes/runtime-probe\\lab\\p0-202612280238\\workspace\\nodes\\node-proc\\agent Everyone:(CI)(DENY)(DC)",
+      "<sandbox-sid>:(OI)(CI)(W,D,DC)",
+      "NT AUTHORITY\\SYSTEM:(I)(OI)(CI)(F)",
+      "BUILTIN\\Administrators:(I)(OI)(CI)(F)",
+      "<user>:(I)(OI)(CI)(F)",
+      "Mandatory Label\\Low Mandatory Level:(OI)(CI)(NW)",
+      "Successfully processed 1 files; Failed processing 0 files"
+    ],
+    "insideFile": [
+      "DSH_HOME/probes/runtime-probe\\lab\\p0-202612280238\\workspace\\nodes\\node-proc\\agent\\artifacts\\proc-inside.txt <sandbox-sid>:(I)(W,D,DC)",
+      "NT AUTHORITY\\SYSTEM:(I)(F)",
+      "BUILTIN\\Administrators:(I)(F)",
+      "<user>:(I)(F)",
+      "Mandatory Label\\Low Mandatory Level:(I)(NW)",
+      "Successfully processed 1 files; Failed processing 0 files"
+    ]
+  },
+  "totalDurationMs": 2884
+}

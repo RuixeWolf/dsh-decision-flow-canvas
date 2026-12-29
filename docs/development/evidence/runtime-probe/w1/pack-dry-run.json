@@ -1,0 +1,111 @@
+{
+  "@local/dsh-decision-flow-canvas-runtime-probe": {
+    "id": "@local/dsh-decision-flow-canvas-runtime-probe@1.0.0",
+    "name": "@local/dsh-decision-flow-canvas-runtime-probe",
+    "version": "1.0.0",
+    "size": 149886,
+    "unpackedSize": 945209,
+    "shasum": "e0a4cb3bdc15c7c45b4d5b109dbb9cb6400ece25",
+    "integrity": "sha512-HWzVqBiAWZq0598e4N50JSK8FQybnDXF/b82Q8Gem2ff4o9r15uRjWwUAbnqPyecBV6YeX21r2ZxTnhscL34LA==",
+    "filename": "local-dsh-decision-flow-canvas-runtime-probe-1.0.0.tgz",
+    "files": [
+      {
+        "path": "README.md",
+        "size": 745,
+        "mode": 420
+      },
+      {
+        "path": "cordis.patch.yml",
+        "size": 111,
+        "mode": 420
+      },
+      {
+        "path": "icon.svg",
+        "size": 357,
+        "mode": 420
+      },
+      {
+        "path": "lib/client.js",
+        "size": 803941,
+        "mode": 420
+      },
+      {
+        "path": "lib/index.d.ts",
+        "size": 4020,
+        "mode": 420
+      },
+      {
+        "path": "lib/index.js",
+        "size": 30313,
+        "mode": 420
+      },
+      {
+        "path": "lib/typert.host.d.ts",
+        "size": 123,
+        "mode": 420
+      },
+      {
+        "path": "lib/typert.host.js",
+        "size": 27048,
+        "mode": 420
+      },
+      {
+        "path": "lib/typert.remote-client.d.ts",
+        "size": 2423,
+        "mode": 420
+      },
+      {
+        "path": "lib/typert.remote-client.d.ts.map",
+        "size": 319,
+        "mode": 420
+      },
+      {
+        "path": "lib/typert.remote-client.js",
+        "size": 19081,
+        "mode": 420
+      },
+      {
+        "path": "lib/types.d.ts",
+        "size": 3381,
+        "mode": 420
+      },
+      {
+        "path": "lib/types.js",
+        "size": 247,
+        "mode": 420
+      },
+      {
+        "path": "locale/en.json",
+        "size": 313,
+        "mode": 420
+      },
+      {
+        "path": "locale/zh.json",
+        "size": 307,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 1657,
+        "mode": 420
+      },
+      {
+        "path": "src/client-entry.js",
+        "size": 20275,
+        "mode": 420
+      },
+      {
+        "path": "src/index.ts",
+        "size": 27351,
+        "mode": 420
+      },
+      {
+        "path": "src/types.ts",
+        "size": 3197,
+        "mode": 420
+      }
+    ],
+    "entryCount": 19,
+    "bundled": []
+  }
+}

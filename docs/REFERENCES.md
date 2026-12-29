@@ -23,7 +23,7 @@
 - [Blueprint bundle patch](https://github.com/wbohui123-sys/blueprint/blob/main/blueprint/cordis.patch.yml)
 - [Blueprint developer handbook](https://github.com/wbohui123-sys/blueprint/blob/main/docs/developer-handbook.md)
 
-Blueprint 用于了解现有 DSH 看板插件、bundle 组织和 UI 扩展的思路。它不是 Decision Flow 的代码基础，参考时核对版本和许可证（曾观察到 AGPL 许可及较早 DSH 依赖；应在开发时检查具体 commit）。本项目要求 MIT，独立实现，不直接复制 AGPL 项目的代码、资产、界面或文档，不把它的宿主依赖版本当成用户实际版本。
+Blueprint 用于了解现有 DSH 看板插件、bundle 组织和 UI 扩展的思路。它不是 Decision Flow Canvas 的代码基础，参考时核对版本和许可证（曾观察到 AGPL 许可及较早 DSH 依赖；应在开发时检查具体 commit）。本项目要求 MIT，独立实现，不直接复制 AGPL 项目的代码、资产、界面或文档，不把它的宿主依赖版本当成用户实际版本。
 
 ## OpenSpec
 

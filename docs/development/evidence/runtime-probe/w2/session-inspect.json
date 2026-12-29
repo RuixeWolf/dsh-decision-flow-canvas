@@ -1,0 +1,356 @@
+{
+  "capturedAt": "2026-12-25T10:28:08.501Z",
+  "sessionId": "session-8415ae45-54f5-4909-a7ed-52141ed46955",
+  "cursor": 70,
+  "hasMore": false,
+  "recordCount": 71,
+  "counts": {
+    "permission/preset": 1,
+    "sandbox/mode": 1,
+    "approval/policy": 1,
+    "agent/inbox/spliced": 14,
+    "turn/start": 7,
+    "step/start": 5,
+    "system/message": 1,
+    "user/message": 11,
+    "request/header": 2,
+    "request/context": 1,
+    "session/title": 4,
+    "session/title-llm-request": 5,
+    "assistant/message": 5,
+    "step/end": 5,
+    "turn/end": 7,
+    "session/end-seed": 1
+  },
+  "timeline": [
+    {
+      "seq": 0,
+      "type": "permission/preset"
+    },
+    {
+      "seq": 1,
+      "type": "sandbox/mode"
+    },
+    {
+      "seq": 2,
+      "type": "approval/policy"
+    },
+    {
+      "seq": 3,
+      "type": "agent/inbox/spliced"
+    },
+    {
+      "seq": 4,
+      "type": "turn/start",
+      "turn": 1
+    },
+    {
+      "seq": 5,
+      "type": "agent/inbox/spliced"
+    },
+    {
+      "seq": 6,
+      "type": "step/start"
+    },
+    {
+      "seq": 7,
+      "type": "system/message"
+    },
+    {
+      "seq": 8,
+      "type": "user/message",
+      "text": "Synthetic P0 runtime probe check. Reply with exactly PROBE_OK and do not call any tools."
+    },
+    {
+      "seq": 9,
+      "type": "user/message",
+      "text": "<system-reminder>\nThe following information describes your current session:\n\nCurrent worki"
+    },
+    {
+      "seq": 10,
+      "type": "user/message",
+      "text": "<system-reminder>\nA skill is a reusable set of task-specific instructions. The following s"
+    },
+    {
+      "seq": 11,
+      "type": "user/message",
+      "text": "<system-reminder>\nTime sampled while preparing turn 1, step 1: 2026-12-25T17:26:47+08:00[A"
+    },
+    {
+      "seq": 12,
+      "type": "request/header"
+    },
+    {
+      "seq": 13,
+      "type": "request/context"
+    },
+    {
+      "seq": 14,
+      "type": "session/title"
+    },
+    {
+      "seq": 15,
+      "type": "session/title-llm-request"
+    },
+    {
+      "seq": 16,
+      "type": "assistant/message",
+      "textLength": 8,
+      "interrupted": false,
+      "textStart": "PROBE_OK",
+      "textEnd": ""
+    },
+    {
+      "seq": 17,
+      "type": "step/end"
+    },
+    {
+      "seq": 18,
+      "type": "turn/end",
+      "reasonKind": "completed"
+    },
+    {
+      "seq": 19,
+      "type": "session/end-seed"
+    },
+    {
+      "seq": 20,
+      "type": "agent/inbox/spliced"
+    },
+    {
+      "seq": 21,
+      "type": "turn/start",
+      "turn": 2
+    },
+    {
+      "seq": 22,
+      "type": "agent/inbox/spliced"
+    },
+    {
+      "seq": 23,
+      "type": "agent/inbox/spliced"
+    },
+    {
+      "seq": 24,
+      "type": "turn/end",
+      "reasonKind": "aborted"
+    },
+    {
+      "seq": 25,
+      "type": "agent/inbox/spliced"
+    },
+    {
+      "seq": 26,
+      "type": "turn/start",
+      "turn": 3
+    },
+    {
+      "seq": 27,
+      "type": "agent/inbox/spliced"
+    },
+    {
+      "seq": 28,
+      "type": "step/start"
+    },
+    {
+      "seq": 29,
+      "type": "user/message",
+      "text": "Synthetic P0 cancel probe. Output the integers from 1 to 600 in order, one integer per lin"
+    },
+    {
+      "seq": 30,
+      "type": "user/message",
+      "text": "<system-reminder>\nThe following information describes your current session. It replaces ea"
+    },
+    {
+      "seq": 31,
+      "type": "user/message",
+      "text": "<system-reminder>\nThis session has a fresh persistent PTC environment for `cua_run_code`. "
+    },
+    {
+      "seq": 32,
+      "type": "user/message",
+      "text": "<system-reminder>\nTime sampled while preparing turn 3, step 1: 2026-12-25T18:19:26+08:00[A"
+    },
+    {
+      "seq": 33,
+      "type": "request/header"
+    },
+    {
+      "seq": 34,
+      "type": "session/title-llm-request"
+    },
+    {
+      "seq": 35,
+      "type": "assistant/message",
+      "textLength": 2291,
+      "interrupted": false,
+      "textStart": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n2",
+      "textEnd": "88\n589\n590\n591\n592\n593\n594\n595\n596\n597\n598\n599\n600"
+    },
+    {
+      "seq": 36,
+      "type": "step/end"
+    },
+    {
+      "seq": 37,
+      "type": "turn/end",
+      "reasonKind": "completed"
+    },
+    {
+      "seq": 38,
+      "type": "turn/start",
+      "turn": 4
+    },
+    {
+      "seq": 39,
+      "type": "agent/inbox/spliced"
+    },
+    {
+      "seq": 40,
+      "type": "step/start"
+    },
+    {
+      "seq": 41,
+      "type": "user/message",
+      "text": "Synthetic P0 post-cancel resume check. Reply with exactly PROBE_OK and do not call any too"
+    },
+    {
+      "seq": 42,
+      "type": "session/title-llm-request"
+    },
+    {
+      "seq": 43,
+      "type": "session/title"
+    },
+    {
+      "seq": 44,
+      "type": "assistant/message",
+      "textLength": 8,
+      "interrupted": false,
+      "textStart": "PROBE_OK",
+      "textEnd": ""
+    },
+    {
+      "seq": 45,
+      "type": "step/end"
+    },
+    {
+      "seq": 46,
+      "type": "turn/end",
+      "reasonKind": "completed"
+    },
+    {
+      "seq": 47,
+      "type": "agent/inbox/spliced"
+    },
+    {
+      "seq": 48,
+      "type": "turn/start",
+      "turn": 5
+    },
+    {
+      "seq": 49,
+      "type": "agent/inbox/spliced"
+    },
+    {
+      "seq": 50,
+      "type": "agent/inbox/spliced"
+    },
+    {
+      "seq": 51,
+      "type": "turn/end",
+      "reasonKind": "aborted"
+    },
+    {
+      "seq": 52,
+      "type": "agent/inbox/spliced"
+    },
+    {
+      "seq": 53,
+      "type": "turn/start",
+      "turn": 6
+    },
+    {
+      "seq": 54,
+      "type": "agent/inbox/spliced"
+    },
+    {
+      "seq": 55,
+      "type": "step/start"
+    },
+    {
+      "seq": 56,
+      "type": "user/message",
+      "text": "Synthetic P0 cancel probe. Output the integers from 1 to 600 in order, one integer per lin"
+    },
+    {
+      "seq": 57,
+      "type": "session/title-llm-request"
+    },
+    {
+      "seq": 58,
+      "type": "session/title"
+    },
+    {
+      "seq": 59,
+      "type": "assistant/message",
+      "textLength": 2291,
+      "interrupted": false,
+      "textStart": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n2",
+      "textEnd": "88\n589\n590\n591\n592\n593\n594\n595\n596\n597\n598\n599\n600"
+    },
+    {
+      "seq": 60,
+      "type": "step/end"
+    },
+    {
+      "seq": 61,
+      "type": "turn/end",
+      "reasonKind": "completed"
+    },
+    {
+      "seq": 62,
+      "type": "turn/start",
+      "turn": 7
+    },
+    {
+      "seq": 63,
+      "type": "agent/inbox/spliced"
+    },
+    {
+      "seq": 64,
+      "type": "step/start"
+    },
+    {
+      "seq": 65,
+      "type": "user/message",
+      "text": "Synthetic P0 post-cancel resume check. Reply with exactly PROBE_OK and do not call any too"
+    },
+    {
+      "seq": 66,
+      "type": "session/title-llm-request"
+    },
+    {
+      "seq": 67,
+      "type": "session/title"
+    },
+    {
+      "seq": 68,
+      "type": "assistant/message",
+      "textLength": 8,
+      "interrupted": false,
+      "textStart": "PROBE_OK",
+      "textEnd": ""
+    },
+    {
+      "seq": 69,
+      "type": "step/end"
+    },
+    {
+      "seq": 70,
+      "type": "turn/end",
+      "reasonKind": "completed"
+    }
+  ]
+}

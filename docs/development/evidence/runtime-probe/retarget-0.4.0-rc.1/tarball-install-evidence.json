@@ -1,0 +1,53 @@
+{
+  "checkedAt": "2026-12-28T06:52:39Z",
+  "hostVersion": "0.4.0-rc.1",
+  "probeVersion": "3.0.0",
+  "tarballFilename": "local-dsh-decision-flow-canvas-runtime-probe-3.0.0.tgz",
+  "tarballBytes": 276128,
+  "tarballSha256": "739913c981d74820f48a98b17b396bfb1dd75fa0b34eb0835e397c7dda6d78af",
+  "packFiles": 46,
+  "packSize": 276128,
+  "unpackedSize": 1539018,
+  "shasum": "f10d96993b649979010dc494657c9ceedd3824d1",
+  "installedLibLabJs": [
+    "guard.js",
+    "index.js",
+    "scope.js",
+    "util.js",
+    "w2.js",
+    "w3.js",
+    "w4.js",
+    "w5.js",
+    "w5files.js"
+  ],
+  "installResult": {
+    "enabled": true,
+    "changed": true,
+    "application": "applied",
+    "bundle": "@local/dsh-decision-flow-canvas-runtime-probe",
+    "version": "3.0.0",
+    "warnings": []
+  },
+  "profileDependency": "file:<temp>/dshprobe-pack-final/local-dsh-decision-flow-canvas-runtime-probe-3.0.0.tgz",
+  "installedDirectoryIsLink": false,
+  "refreshedBySetPluginFalseThenTrue": true,
+  "desktopReportVisible": true,
+  "liveMarker": {
+    "requestId": "ui-20261228065239092-0",
+    "markerId": "m-bd5f64a5f57a1bdb",
+    "acceptedAt": "2026-12-28T06:52:39.094Z",
+    "sequence": 1
+  },
+  "uninstallResult": {
+    "changed": true,
+    "application": "applied"
+  },
+  "postUninstall": {
+    "profileDependencyPresent": false,
+    "profileLockProbeMatch": false,
+    "profileNodeModulesProbeDirExists": false,
+    "probeRootExists": false,
+    "workspaceRegistryProbeMatches": 0,
+    "probeSessionDirs": 0
+  }
+}

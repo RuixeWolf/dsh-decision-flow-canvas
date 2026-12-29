@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-12-28T06:48:50.6298938Z",
+  "hostVersion": "0.4.0-rc.1",
+  "baselineKind": "post-cleanup no-probe state equivalent to pre-install",
+  "installedProbeBundlePresent": false,
+  "profileDependency": false,
+  "cordisPatchProbe": false,
+  "probeRootExists": false,
+  "workspaceRegistryProbeMatches": 0,
+  "probeSessionDirs": 0,
+  "tarballSha256": "739913c981d74820f48a98b17b396bfb1dd75fa0b34eb0835e397c7dda6d78af",
+  "tarballBytes": 276128
+}

@@ -1,4 +1,4 @@
-# Decision Flow 技术设计文档
+# Decision Flow Canvas 技术设计文档
 
 版本 v1.0 · 设计基线；不是对实际 Desktop API 的承诺。所有宿主接口必须由 docs/development/RUNTIME-COMPATIBILITY.md 的 P0 实验验证。
 
@@ -27,7 +27,7 @@ flowchart TB
 - 可先单包分目录，不强制 monorepo；DSH runtime compatibility matrix 与 GitHub Actions 跨平台测试。
 
 ```text
-dsh-decision-flow/
+dsh-decision-flow-canvas/
   src/
     domain/              # pure types, guards, state, graph, diff
     application/         # workflow/node/decision/run/release services

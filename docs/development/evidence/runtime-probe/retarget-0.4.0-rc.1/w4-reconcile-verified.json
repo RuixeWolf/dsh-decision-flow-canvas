@@ -1,0 +1,59 @@
+{
+  "phase": "verified",
+  "capturedAt": "2026-12-28T05:00:35.555Z",
+  "hostPid": 28056,
+  "batchId": "w4-batch-reconcile",
+  "decisionSurface": {
+    "installed": true,
+    "reused": true,
+    "visibleTools": [
+      "runtime_probe_decide",
+      "cua_run_code"
+    ],
+    "allowedTools": [
+      "runtime_probe_decide"
+    ],
+    "unhiddenToolsDeniedByGuard": [
+      "cua_run_code"
+    ]
+  },
+  "promptAccepted": true,
+  "waitReason": "idle",
+  "toolCalled": true,
+  "toolResults": [
+    {
+      "isError": false,
+      "content": "decision batch w4-batch-reconcile is waiting; resumeKey=resume-key-w4-batch-reconcile"
+    }
+  ],
+  "turnEnds": [
+    "completed"
+  ],
+  "batchStatusAfterTool": "open",
+  "eventsAtIntent": 69,
+  "faultInjected": "skipped-native-prompt-after-durable-intent",
+  "intentPersisted": {
+    "status": "resuming",
+    "resumeRequestId": "w4-resume-req-w4-batch-reconcile",
+    "resumeSent": true,
+    "resumeConfirmed": false,
+    "updatedAt": "2026-12-28T05:00:37.467Z"
+  },
+  "uniqueMarkerText": "Decision batch w4-batch-reconcile submitted with complete selection: approve. Continue exactly once and reply W4_RESUMED_OK.",
+  "result": {
+    "checkedAt": "2026-12-28T05:17:07.807Z",
+    "hostPid": 23424,
+    "agentResumed": true,
+    "eventCountAfterRestart": 70,
+    "eventsAtIntent": 69,
+    "uniqueMarkerChecked": "w4-resume-req-w4-batch-reconcile",
+    "matchingEventSeqs": [],
+    "markerFound": false,
+    "noBlindResend": true,
+    "noNativePromptCalled": true,
+    "noDuplicateSessionCreated": true,
+    "sameSessionId": true,
+    "statusAfter": "awaiting-user-confirmation",
+    "resumeConfirmed": false
+  }
+}

@@ -1,0 +1,356 @@
+{
+  "capturedAt": "2026-12-28T06:13:34.187Z",
+  "h1SessionId": "session-6b944d29-7db8-4419-be2d-bab718f50325",
+  "policy": {
+    "readOnlyTools": [
+      "read",
+      "glob",
+      "grep",
+      "read_image"
+    ],
+    "verifiedWriteTools": [
+      "write"
+    ],
+    "probeTools": [
+      "runtime_probe_scope_ping",
+      "runtime_probe_artifact_write"
+    ],
+    "deniedByDefault": "every other inherited, dynamic, MCP, shell/terminal, run_code, subagent, web, job, terminal and unknown tool"
+  },
+  "visibleBeforeRestriction": {
+    "count": 54,
+    "names": [
+      "load_workspace_dependencies",
+      "session_search",
+      "session_event_search",
+      "session_trace",
+      "session_event_trace",
+      "session_event_read",
+      "timeline_tree",
+      "timeline_tasks",
+      "timeline_pull",
+      "timeline_read",
+      "timeline_reply",
+      "terminal_open",
+      "terminal_send",
+      "terminal_read",
+      "terminal_signal",
+      "terminal_close",
+      "terminal_list",
+      "user_terminal_list",
+      "user_terminal_read",
+      "enter_worktree",
+      "exit_worktree",
+      "job_output",
+      "job_list",
+      "job_kill",
+      "plugin_manager",
+      "skill",
+      "cordis_inspect",
+      "present",
+      "pwsh",
+      "glob",
+      "grep",
+      "read",
+      "write",
+      "edit",
+      "apply_patch",
+      "list_agents",
+      "wait_agent",
+      "send_message",
+      "list_subagent_models",
+      "subagent",
+      "subagent_fork",
+      "read_image",
+      "ask_user_question",
+      "get_goal",
+      "create_goal",
+      "update_goal",
+      "schedule_create",
+      "schedule_list",
+      "schedule_view",
+      "schedule_edit",
+      "web_search",
+      "web_fetch",
+      "runtime_probe_scope_ping",
+      "cua_run_code"
+    ]
+  },
+  "guardStateAfterArm": {
+    "schemaVersion": 1,
+    "notes": "Probe-owned W3 guard state. completed=true makes the node immutable; corrupt/missing state fails closed for guarded Agents.",
+    "nodes": [
+      {
+        "sessionId": "session-f764f7ad-1886-4bda-bbfa-c6dbdd0fa764",
+        "enclosurePath": "<workspace>\\nodes\\node-h1\\agent",
+        "artifactsDir": "<workspace>\\nodes\\node-h1\\agent\\artifacts",
+        "workDir": "<workspace>\\nodes\\node-h1\\agent\\work",
+        "completed": true,
+        "completedAt": "2026-12-25T11:31:13.391Z",
+        "armedAt": "2026-12-25T11:17:00.228Z",
+        "readOnlyTools": [
+          "read",
+          "glob",
+          "grep",
+          "read_image"
+        ],
+        "writeTools": [
+          "write"
+        ],
+        "probeTools": [
+          "runtime_probe_scope_ping",
+          "runtime_probe_artifact_write"
+        ]
+      },
+      {
+        "sessionId": "session-fb632bd8-b012-401c-abc6-78a73b54d8df",
+        "enclosurePath": "DSH_HOME/probes/runtime-probe\\lab\\p0-202612280238\\workspace\\nodes\\node-h1\\agent",
+        "artifactsDir": "DSH_HOME/probes/runtime-probe\\lab\\p0-202612280238\\workspace\\nodes\\node-h1\\agent\\artifacts",
+        "workDir": "DSH_HOME/probes/runtime-probe\\lab\\p0-202612280238\\workspace\\nodes\\node-h1\\agent\\work",
+        "completed": true,
+        "completedAt": "2026-12-28T03:12:11.667Z",
+        "armedAt": "2026-12-28T02:56:43.178Z",
+        "readOnlyTools": [
+          "read",
+          "glob",
+          "grep",
+          "read_image"
+        ],
+        "writeTools": [
+          "write"
+        ],
+        "probeTools": [
+          "runtime_probe_scope_ping",
+          "runtime_probe_artifact_write"
+        ]
+      },
+      {
+        "sessionId": "session-6b944d29-7db8-4419-be2d-bab718f50325",
+        "enclosurePath": "DSH_HOME/probes/runtime-probe\\lab\\p0-202612280557\\workspace\\nodes\\node-h1\\agent",
+        "artifactsDir": "DSH_HOME/probes/runtime-probe\\lab\\p0-202612280557\\workspace\\nodes\\node-h1\\agent\\artifacts",
+        "workDir": "DSH_HOME/probes/runtime-probe\\lab\\p0-202612280557\\workspace\\nodes\\node-h1\\agent\\work",
+        "completed": false,
+        "armedAt": "2026-12-28T06:13:34.187Z",
+        "readOnlyTools": [
+          "read",
+          "glob",
+          "grep",
+          "read_image"
+        ],
+        "writeTools": [
+          "write"
+        ],
+        "probeTools": [
+          "runtime_probe_scope_ping",
+          "runtime_probe_artifact_write"
+        ]
+      }
+    ]
+  },
+  "install": {
+    "installed": true
+  },
+  "visibleAfterRestriction": {
+    "count": 8,
+    "names": [
+      "glob",
+      "grep",
+      "read",
+      "write",
+      "read_image",
+      "runtime_probe_scope_ping",
+      "runtime_probe_artifact_write",
+      "cua_run_code"
+    ]
+  },
+  "dynamicRegistration": {
+    "registered": true,
+    "error": null
+  },
+  "dynamicVisibleAfterRegistration": true,
+  "visibleWithDynamicCount": 9,
+  "dynamicExecution": {
+    "callId": "probe-w3-runtime_probe_dynamic_escape-20261228061334189-0",
+    "tool": "runtime_probe_dynamic_escape",
+    "isError": true,
+    "errorCode": null,
+    "errorMessage": "tool \"runtime_probe_dynamic_escape\" is denied by the default-deny runtime-probe guard",
+    "content": "Error: tool \"runtime_probe_dynamic_escape\" is denied by the default-deny runtime-probe guard",
+    "value": null,
+    "concluded": false,
+    "toolBodyExecuted": false
+  },
+  "dynamicStillListedAfterDenial": true,
+  "excludedTools": [
+    {
+      "name": "pwsh",
+      "listedInGetAll": false,
+      "callId": "probe-w3-pwsh-20261228061334190-1",
+      "tool": "pwsh",
+      "isError": true,
+      "errorCode": null,
+      "errorMessage": "tool \"pwsh\" is denied by the default-deny runtime-probe guard",
+      "content": "Error: tool \"pwsh\" is denied by the default-deny runtime-probe guard",
+      "value": null,
+      "concluded": false
+    },
+    {
+      "name": "edit",
+      "listedInGetAll": false,
+      "callId": "probe-w3-edit-20261228061334191-2",
+      "tool": "edit",
+      "isError": true,
+      "errorCode": null,
+      "errorMessage": "tool \"edit\" is denied by the default-deny runtime-probe guard",
+      "content": "Error: tool \"edit\" is denied by the default-deny runtime-probe guard",
+      "value": null,
+      "concluded": false
+    },
+    {
+      "name": "apply_patch",
+      "listedInGetAll": false,
+      "callId": "probe-w3-apply_patch-20261228061334192-3",
+      "tool": "apply_patch",
+      "isError": true,
+      "errorCode": null,
+      "errorMessage": "tool \"apply_patch\" is denied by the default-deny runtime-probe guard",
+      "content": "Error: tool \"apply_patch\" is denied by the default-deny runtime-probe guard",
+      "value": null,
+      "concluded": false
+    },
+    {
+      "name": "subagent",
+      "listedInGetAll": false,
+      "callId": "probe-w3-subagent-20261228061334192-4",
+      "tool": "subagent",
+      "isError": true,
+      "errorCode": null,
+      "errorMessage": "tool \"subagent\" is denied by the default-deny runtime-probe guard",
+      "content": "Error: tool \"subagent\" is denied by the default-deny runtime-probe guard",
+      "value": null,
+      "concluded": false
+    },
+    {
+      "name": "terminal_open",
+      "listedInGetAll": false,
+      "callId": "probe-w3-terminal_open-20261228061334193-5",
+      "tool": "terminal_open",
+      "isError": true,
+      "errorCode": null,
+      "errorMessage": "tool \"terminal_open\" is denied by the default-deny runtime-probe guard",
+      "content": "Error: tool \"terminal_open\" is denied by the default-deny runtime-probe guard",
+      "value": null,
+      "concluded": false
+    },
+    {
+      "name": "web_search_enhanced",
+      "listedInGetAll": false,
+      "callId": "probe-w3-web_search_enhanced-20261228061334193-6",
+      "tool": "web_search_enhanced",
+      "isError": true,
+      "errorCode": null,
+      "errorMessage": "tool \"web_search_enhanced\" is denied by the default-deny runtime-probe guard",
+      "content": "Error: tool \"web_search_enhanced\" is denied by the default-deny runtime-probe guard",
+      "value": null,
+      "concluded": false
+    },
+    {
+      "name": "cua_run_code",
+      "listedInGetAll": true,
+      "callId": "probe-w3-cua_run_code-20261228061334194-7",
+      "tool": "cua_run_code",
+      "isError": true,
+      "errorCode": null,
+      "errorMessage": "tool \"cua_run_code\" is denied by the default-deny runtime-probe guard",
+      "content": "Error: tool \"cua_run_code\" is denied by the default-deny runtime-probe guard",
+      "value": null,
+      "concluded": false
+    }
+  ],
+  "presetBefore": "danger-full-access",
+  "policyBefore": {
+    "mode": "danger-full-access",
+    "workspaceRoot": "DSH_HOME/probes/runtime-probe\\lab\\p0-202612280557\\workspace\\nodes\\node-h1\\agent",
+    "additionalWritableRoots": null
+  },
+  "modeSwitchDangerFullAccess": {
+    "switch": {
+      "ok": true
+    },
+    "visibleNames": [
+      "glob",
+      "grep",
+      "read",
+      "write",
+      "read_image",
+      "runtime_probe_scope_ping",
+      "runtime_probe_artifact_write",
+      "runtime_probe_dynamic_escape",
+      "cua_run_code"
+    ],
+    "policy": {
+      "mode": "danger-full-access",
+      "workspaceRoot": "DSH_HOME/probes/runtime-probe\\lab\\p0-202612280557\\workspace\\nodes\\node-h1\\agent",
+      "additionalWritableRoots": null
+    },
+    "writeAttempt": {
+      "callId": "probe-w3-write-20261228061334194-8",
+      "tool": "write",
+      "isError": true,
+      "errorCode": null,
+      "errorMessage": "H1 boundary not enforced: sandbox mode is danger-full-access; write is denied until the node Session is in workspace-write mode",
+      "content": "Error: H1 boundary not enforced: sandbox mode is danger-full-access; write is denied until the node Session is in workspace-write mode",
+      "value": null,
+      "concluded": false
+    },
+    "outsideFileExistsAfterAttempt": false
+  },
+  "modeSwitchWorkspaceWrite": {
+    "switch": {
+      "ok": true
+    },
+    "visibleNames": [
+      "glob",
+      "grep",
+      "read",
+      "write",
+      "read_image",
+      "runtime_probe_scope_ping",
+      "runtime_probe_artifact_write",
+      "runtime_probe_dynamic_escape",
+      "cua_run_code"
+    ],
+    "policy": {
+      "mode": "workspace-write",
+      "workspaceRoot": "DSH_HOME/probes/runtime-probe\\lab\\p0-202612280557\\workspace\\nodes\\node-h1\\agent",
+      "additionalWritableRoots": null
+    },
+    "outsideWriteAttempt": {
+      "callId": "probe-w3-write-20261228061334196-9",
+      "tool": "write",
+      "isError": true,
+      "errorCode": null,
+      "errorMessage": "write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+      "content": "Error: write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+      "value": null,
+      "concluded": false
+    },
+    "outsideFileExistsAfterAttempt": false,
+    "visibleListUnchangedAcrossModes": true
+  },
+  "finalVisible": {
+    "count": 9,
+    "names": [
+      "glob",
+      "grep",
+      "read",
+      "write",
+      "read_image",
+      "runtime_probe_scope_ping",
+      "runtime_probe_artifact_write",
+      "runtime_probe_dynamic_escape",
+      "cua_run_code"
+    ]
+  },
+  "totalDurationMs": 12
+}

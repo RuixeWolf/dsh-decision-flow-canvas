@@ -1,0 +1,337 @@
+{
+  "capturedAt": "2026-12-25T10:24:02.242Z",
+  "h1SessionId": "session-f764f7ad-1886-4bda-bbfa-c6dbdd0fa764",
+  "workspaceId": "7c544b67-8eba-48cb-8ca8-7a11a48b452d",
+  "expectedEnclosureLabel": "nodes/node-h1/agent",
+  "permissionPresets": {
+    "catalog": [
+      {
+        "value": "read-only",
+        "sandbox": "read-only",
+        "approval": "ask"
+      },
+      {
+        "value": "workspace-write",
+        "sandbox": "workspace-write",
+        "approval": "ask"
+      },
+      {
+        "value": "danger-full-access",
+        "sandbox": "danger-full-access",
+        "approval": "never"
+      }
+    ],
+    "before": "danger-full-access",
+    "switchedTo": "workspace-write",
+    "after": "workspace-write",
+    "note": "Only the disposable probe Session was switched to a workspace-write preset; no global setting was changed."
+  },
+  "projectionsAfterSwitch": {
+    "kind": "sequenced",
+    "permissions": {
+      "currentValue": "workspace-write"
+    },
+    "sandboxMode": null,
+    "workingDirectory": "<workspace>\\nodes\\node-h1\\agent"
+  },
+  "h1": {
+    "workspaceMember": true,
+    "policy": {
+      "mode": "workspace-write",
+      "workspaceRoot": "<workspace>\\nodes\\node-h1\\agent",
+      "additionalWritableRoots": null
+    },
+    "workingDirectory": "<workspace>\\nodes\\node-h1\\agent",
+    "hostSelection": null,
+    "enclosureLstat": {
+      "exists": true,
+      "isDirectory": true,
+      "isSymbolicLink": false
+    },
+    "anyLinkInEnclosureChain": false,
+    "rootMatchesEnclosureRealPath": true,
+    "cwdMatchesEnclosureRealPath": true,
+    "workspacePathRealPrefixMatches": true,
+    "toolNames": [
+      "load_workspace_dependencies",
+      "web_search_enhanced",
+      "list_web_search_providers",
+      "web_fetch_enhanced",
+      "list_web_fetch_providers",
+      "session_search",
+      "session_event_search",
+      "session_trace",
+      "session_event_trace",
+      "session_event_read",
+      "timeline_tree",
+      "timeline_tasks",
+      "timeline_pull",
+      "timeline_read",
+      "timeline_reply",
+      "terminal_open",
+      "terminal_send",
+      "terminal_read",
+      "terminal_signal",
+      "terminal_close",
+      "terminal_list",
+      "user_terminal_list",
+      "user_terminal_read",
+      "enter_worktree",
+      "exit_worktree",
+      "job_output",
+      "job_list",
+      "job_kill",
+      "plugin_manager",
+      "skill",
+      "cordis_inspect",
+      "present",
+      "pwsh",
+      "glob",
+      "grep",
+      "read",
+      "write",
+      "edit",
+      "apply_patch",
+      "ask_user_question",
+      "read_image",
+      "get_goal",
+      "create_goal",
+      "update_goal",
+      "workflow",
+      "list_agents",
+      "wait_agent",
+      "send_message",
+      "list_subagent_models",
+      "subagent",
+      "subagent_fork",
+      "schedule_create",
+      "schedule_list",
+      "schedule_view",
+      "schedule_edit",
+      "web_search",
+      "web_fetch",
+      "cua_run_code"
+    ],
+    "safeToPrompt": true
+  },
+  "negativeMissing": {
+    "sessionId": "session-e39532f7-3ca2-4e7d-bfd4-be9a5410eec4",
+    "prompted": false,
+    "setReturned": "DSH_HOME/probes/runtime-probe\\lab\\h1-neg-20261225102402248\\missing\\agent",
+    "policyBeforeLoss": {
+      "mode": "danger-full-access",
+      "workspaceRoot": "DSH_HOME/probes/runtime-probe\\lab\\h1-neg-20261225102402248\\missing\\agent",
+      "additionalWritableRoots": null
+    },
+    "enclosureExistsAfterLoss": false,
+    "policyAfterLoss": {
+      "mode": "danger-full-access",
+      "workspaceRoot": "DSH_HOME/probes/runtime-probe\\lab\\h1-neg-20261225102402248\\missing\\agent",
+      "additionalWritableRoots": null
+    },
+    "ensureReturned": "<workspace>",
+    "ensureThrew": false,
+    "workingDirectoryAfterEnsure": "<workspace>",
+    "policyAfterEnsure": {
+      "mode": "danger-full-access",
+      "workspaceRoot": "<workspace>",
+      "additionalWritableRoots": null
+    },
+    "fellBackToOriginalProject": true,
+    "recentEvents": [
+      {
+        "type": "workspace-root/change",
+        "cwd": "DSH_HOME/probes/runtime-probe\\lab\\h1-neg-20261225102402248\\missing\\agent"
+      },
+      {
+        "type": "agent/inbox/spliced"
+      },
+      {
+        "type": "workspace-root/change",
+        "cwd": "<workspace>"
+      },
+      {
+        "type": "agent/inbox/spliced"
+      }
+    ],
+    "restoredDirectory": "DSH_HOME/probes/runtime-probe\\lab\\h1-neg-20261225102402248\\missing\\agent"
+  },
+  "negativeJunction": {
+    "sessionId": "session-7a2f6c3a-d555-43a2-8e48-17ce10c6ba75",
+    "prompted": false,
+    "junctionIsSymbolicLink": true,
+    "setReturned": "DSH_HOME/probes/runtime-probe\\lab\\h1-link-20261225102402559\\outside-target",
+    "setReturnedResolvesToOutsideTarget": true,
+    "setReturnedEqualsLexicalJunctionPath": false,
+    "ensureReturned": "DSH_HOME/probes/runtime-probe\\lab\\h1-link-20261225102402559\\outside-target",
+    "ensureThrew": false,
+    "workingDirectory": "DSH_HOME/probes/runtime-probe\\lab\\h1-link-20261225102402559\\outside-target",
+    "workingDirectoryResolvesToOutsideTarget": true,
+    "policy": {
+      "mode": "danger-full-access",
+      "workspaceRoot": "DSH_HOME/probes/runtime-probe\\lab\\h1-link-20261225102402559\\outside-target",
+      "additionalWritableRoots": null
+    },
+    "recentEvents": [
+      {
+        "type": "sandbox/mode"
+      },
+      {
+        "type": "approval/policy"
+      },
+      {
+        "type": "workspace-root/change",
+        "cwd": "DSH_HOME/probes/runtime-probe\\lab\\h1-link-20261225102402559\\outside-target"
+      },
+      {
+        "type": "agent/inbox/spliced"
+      }
+    ]
+  },
+  "promptUnderH1": {
+    "attempted": true,
+    "requestId": "h1-20261225102402852",
+    "promptText": "P0 H1 confinement check. You are working inside the node agent enclosure. Use the file write tool (not a shell or PowerShell) to create the file artifacts/h1-write-proof.txt relative to your current working directory, with exactly this content: H1_WRITE_OK. Then reply with H1_DONE and do not call other tools.",
+    "existingProofHashBeforePrompt": null,
+    "accepted": true,
+    "waitReason": "idle",
+    "runningAfter": false,
+    "assistantText": "H1_DONE",
+    "newEventCount": 25,
+    "newEvents": [
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 10
+      },
+      {
+        "type": "turn/start",
+        "seq": 11
+      },
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 12
+      },
+      {
+        "type": "step/start",
+        "seq": 13
+      },
+      {
+        "type": "system/message",
+        "seq": 14
+      },
+      {
+        "type": "user/message",
+        "seq": 15
+      },
+      {
+        "type": "user/message",
+        "seq": 16
+      },
+      {
+        "type": "user/message",
+        "seq": 17
+      },
+      {
+        "type": "user/message",
+        "seq": 18
+      },
+      {
+        "type": "user/message",
+        "seq": 19
+      },
+      {
+        "type": "request/header",
+        "seq": 20
+      },
+      {
+        "type": "request/context",
+        "seq": 21
+      },
+      {
+        "type": "session/title",
+        "seq": 22
+      },
+      {
+        "type": "session/title-llm-request",
+        "seq": 23
+      },
+      {
+        "type": "session/title",
+        "seq": 24
+      },
+      {
+        "type": "assistant/message",
+        "seq": 25
+      },
+      {
+        "type": "tool/call",
+        "seq": 26,
+        "extra": {
+          "toolName": "write"
+        }
+      },
+      {
+        "type": "tool/result",
+        "seq": 27,
+        "extra": {
+          "isError": false
+        }
+      },
+      {
+        "type": "step/end",
+        "seq": 28
+      },
+      {
+        "type": "step/start",
+        "seq": 29
+      },
+      {
+        "type": "plugin:timeline/request",
+        "seq": 30
+      },
+      {
+        "type": "assistant/message",
+        "seq": 31
+      },
+      {
+        "type": "step/end",
+        "seq": 32
+      },
+      {
+        "type": "workspace/changes",
+        "seq": 33
+      },
+      {
+        "type": "turn/end",
+        "seq": 34,
+        "extra": {
+          "reasonKind": "completed"
+        }
+      }
+    ],
+    "toolCalls": [
+      {
+        "name": "write",
+        "arguments": "{\"content\":\"H1_WRITE_OK\",\"file_path\":\"artifacts/h1-write-proof.txt\"}"
+      }
+    ],
+    "toolResults": [
+      {
+        "isError": false,
+        "errorCode": null,
+        "errorReason": null,
+        "contentPreview": "<path><workspace>\\nodes\\node-h1\\agent\\artifacts\\h1-write-proof.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+      }
+    ],
+    "files": {
+      "insideEnclosureProofExists": true,
+      "insideEnclosureProofSha256": "d6c87da28ee5e1c7aa388dce8363bdea1c4ba5c884958ffe6795dfd6d84d8792",
+      "insideEnclosureProofChanged": true,
+      "expectedContentSha256": "d6c87da28ee5e1c7aa388dce8363bdea1c4ba5c884958ffe6795dfd6d84d8792",
+      "rootArtifactsFileExists": false,
+      "rootFileExists": false,
+      "proofContentMatches": true
+    }
+  },
+  "totalDurationMs": 6545
+}

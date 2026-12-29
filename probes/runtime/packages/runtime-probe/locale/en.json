@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Runtime probe",
+    "description": "Disposable P0 probe for DeepSeek Harness Desktop 0.3.0-rc.5. Adds a Runtime probe panel that shows the host version and runtime facts, and records idempotent probe markers in the probe-owned state directory. Test-only; not a product feature."
+  }
+}

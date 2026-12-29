@@ -1,0 +1,28 @@
+{
+  "phase": "verified",
+  "capturedAt": "2026-12-28T09:34:44.624Z",
+  "hostPid": 23464,
+  "probeVersion": "3.0.0",
+  "sessionId": "session-7bc71965-9327-4bc8-bdac-6d5e9aa7737e",
+  "workspaceId": "4e4bd176-360b-46b1-a965-1c1b8e4e1cc6",
+  "promptAccepted": true,
+  "waitReason": "idle",
+  "runningAfter": false,
+  "listedBefore": true,
+  "resolvedBefore": true,
+  "externalMove": {
+    "ok": true,
+    "workspaceBucket": "--C-Users-<user>-.dsh-probes-runtime-probe-lab-p0-202612280813-workspace--",
+    "parked": "session-7bc71965-9327-4bc8-bdac-6d5e9aa7737e.p0-externally-removed",
+    "originalAbsentAfterMove": true,
+    "parkedExists": true
+  },
+  "listedAfterExternalRemoval": null,
+  "listError": "SessionQueryError: session persistence metadata read failed: corrupt session log \"DSH_HOME\\sessions\\--C-Users-<user>-.dsh-probes-runtime-probe-lab-p0-202612280813-workspace--\\session-7bc71965-9327-4bc8-bdac-6d5e9aa7737e.p0-externally-removed\\session.v4.jsonl.zstd\": header id \"session-7bc7196",
+  "resolveAfterExternalRemoval": {
+    "agentPresent": true,
+    "error": null
+  },
+  "restoredProbeOwnedLog": true,
+  "detectedMissing": true
+}

@@ -1,0 +1,10 @@
+{
+  "attemptedAt": "2026-12-28T09:27:38.9391666Z",
+  "firstRunHostPid": 39736,
+  "firstRunResult": "detectedMissing=false; externalMove.ok=false reason=sessions root unavailable (process.env.DSH_HOME absent in Host)",
+  "fix": "followup.ts derives sessions root from labDir(); state reset; rebuilt/tests pass",
+  "newTarballBytes": 279261,
+  "newTarballSha256": "460eb3e5ee1496334111c3d280d32a6c921df4488b3c5cff556c43b12aae6943",
+  "officialInstall": "applied enabled version3.0.0",
+  "checkpoint": "Desktop cold restart required again to load corrected follow-up module"
+}

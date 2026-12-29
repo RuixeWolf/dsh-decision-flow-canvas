@@ -1,0 +1,29 @@
+{
+  "phase": "prepared-awaiting-restart",
+  "capturedAt": "2026-12-26T07:10:57.823Z",
+  "hostPid": 8492,
+  "batchId": "w4-batch-reconcile",
+  "promptAccepted": true,
+  "waitReason": "idle",
+  "toolCalled": true,
+  "toolResults": [
+    {
+      "isError": false,
+      "content": "decision batch w4-batch-reconcile is waiting; resumeKey=resume-key-w4-batch-reconcile"
+    }
+  ],
+  "turnEnds": [
+    "completed"
+  ],
+  "batchStatusAfterTool": "open",
+  "eventsAtIntent": 81,
+  "faultInjected": "skipped-native-prompt-after-durable-intent",
+  "intentPersisted": {
+    "status": "resuming",
+    "resumeRequestId": "w4-resume-req-w4-batch-reconcile",
+    "resumeSent": true,
+    "resumeConfirmed": false,
+    "updatedAt": "2026-12-26T07:11:00.921Z"
+  },
+  "uniqueMarkerText": "Decision batch w4-batch-reconcile submitted with complete selection: approve. Continue exactly once and reply W4_RESUMED_OK."
+}

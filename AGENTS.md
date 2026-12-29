@@ -1,10 +1,10 @@
-# Agent instructions — dsh-decision-flow
+# Agent instructions — dsh-decision-flow-canvas
 
 ## Mission and source of truth
 
-Implement Decision Flow, an original MIT-licensed native DeepSeek Harness Desktop plugin for a visual decision-and-implementation Session workflow. The user works on Windows 11 with Node.js 26 and official DSH Desktop, no DSH CLI/Web. UI supports Simplified Chinese and English; design cross-platform.
+Implement Decision Flow Canvas, an original MIT-licensed native DeepSeek Harness Desktop plugin for a visual decision-and-implementation Session workflow. The user works on Windows 11 with Node.js 26 and official DSH Desktop, no DSH CLI/Web. UI supports Simplified Chinese and English; design cross-platform.
 
-Read all design documents before coding: README.md, docs/design/PRD.md, docs/design/TECHNICAL-DESIGN.md, docs/development/RUNTIME-COMPATIBILITY.md, docs/development/DEVELOPMENT-PLAN.md, docs/development/ACCEPTANCE-TESTS.md, docs/design/DECISIONS.md, docs/guides/OPENSPEC-GUIDE.md, docs/REFERENCES.md (all paths are relative to the project root). DECISIONS Q-001..022 are user-confirmed. Do not silently change them. Follow current accepted OpenSpec specs; if specs conflict with confirmed decisions, flag and get the user's decision. Unconfirmed implementation defaults may be proposed with rationale.
+Read all design documents before coding: README.md, docs/design/PRD.md, docs/design/TECHNICAL-DESIGN.md, docs/development/RUNTIME-COMPATIBILITY.md, docs/development/DEVELOPMENT-PLAN.md, docs/development/ACCEPTANCE-TESTS.md, docs/design/DECISIONS.md, docs/guides/OPENSPEC-GUIDE.md, docs/REFERENCES.md (all paths are relative to the project root). DECISIONS Q-001..023 are user-confirmed. Do not silently change them. Follow current accepted OpenSpec specs; if specs conflict with confirmed decisions, flag and get the user's decision. Unconfirmed implementation defaults may be proposed with rationale.
 
 ## Working process
 

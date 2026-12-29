@@ -1,0 +1,60 @@
+{
+  "checkedAt": "2026-12-28T08:10:06.2677809Z",
+  "note": "Live anonymous method/path probes against installed probe Host; no credentials supplied.",
+  "results": [
+    {
+      "method": "GET",
+      "path": "/api",
+      "status": 401,
+      "anonymous": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/remotes",
+      "status": 401,
+      "anonymous": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/remote/runtimeProbe/report",
+      "status": 401,
+      "anonymous": true
+    },
+    {
+      "method": "POST",
+      "path": "/api",
+      "status": 401,
+      "anonymous": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/remotes",
+      "status": 401,
+      "anonymous": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/remote/runtimeProbe/report",
+      "status": 401,
+      "anonymous": true
+    },
+    {
+      "method": "HEAD",
+      "path": "/api",
+      "status": 401,
+      "anonymous": true
+    },
+    {
+      "method": "HEAD",
+      "path": "/api/remotes",
+      "status": 401,
+      "anonymous": true
+    },
+    {
+      "method": "HEAD",
+      "path": "/api/remote/runtimeProbe/report",
+      "status": 401,
+      "anonymous": true
+    }
+  ]
+}

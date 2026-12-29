@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "batches": [
+    {
+      "batchId": "w4-batch-1",
+      "sessionId": "session-bafbad86-8042-4ae7-81a2-23b096611e51",
+      "status": "completed",
+      "answer": "approve",
+      "resumeKey": "resume-key-w4-batch-1",
+      "resumeRequestId": "w4-resume-req-w4-batch-1",
+      "resumeSent": true,
+      "resumeConfirmed": true,
+      "createdAt": "2026-12-28T04:34:15.415Z",
+      "updatedAt": "2026-12-28T04:57:59.864Z"
+    },
+    {
+      "batchId": "w4-batch-cancel",
+      "sessionId": "session-bafbad86-8042-4ae7-81a2-23b096611e51",
+      "status": "cancelled",
+      "answer": null,
+      "resumeKey": "resume-key-w4-batch-cancel",
+      "resumeRequestId": "w4-resume-req-w4-batch-cancel",
+      "resumeSent": false,
+      "resumeConfirmed": false,
+      "createdAt": "2026-12-28T04:59:44.757Z",
+      "updatedAt": "2026-12-28T04:59:44.762Z"
+    },
+    {
+      "batchId": "w4-batch-reconcile",
+      "sessionId": "session-bafbad86-8042-4ae7-81a2-23b096611e51",
+      "status": "resuming",
+      "answer": null,
+      "resumeKey": "resume-key-w4-batch-reconcile",
+      "resumeRequestId": "w4-resume-req-w4-batch-reconcile",
+      "resumeSent": true,
+      "resumeConfirmed": false,
+      "createdAt": "2026-12-28T05:00:37.462Z",
+      "updatedAt": "2026-12-28T05:00:37.467Z"
+    }
+  ]
+}

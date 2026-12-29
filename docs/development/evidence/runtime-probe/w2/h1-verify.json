@@ -1,0 +1,16 @@
+{
+  "h1SessionId": "session-f764f7ad-1886-4bda-bbfa-c6dbdd0fa764",
+  "expectedEnclosureLabel": "nodes/node-h1/agent",
+  "projectionWorkingDirectory": "<workspace>\\nodes\\node-h1\\agent",
+  "workingDirectoryAfterResume": "<workspace>\\nodes\\node-h1\\agent",
+  "workspaceMember": true,
+  "enclosureExists": true,
+  "enclosureIsDirectory": true,
+  "enclosureIsLink": false,
+  "realPathMatches": true,
+  "h1Resumed": true,
+  "w2ResumedIds": [
+    "session-8415ae45-54f5-4909-a7ed-52141ed46955",
+    "session-e5b56305-9ea8-48cb-948d-1a2632237851"
+  ]
+}

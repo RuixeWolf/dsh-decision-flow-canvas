@@ -1,0 +1,16 @@
+{
+  "observedAt": "2026-12-28T08:07:38.4770513Z",
+  "hostPid": 39348,
+  "hostVersion": "0.4.0-rc.1",
+  "probeVersion": "3.0.0",
+  "rendererReloadKey": "F5",
+  "pageAfterReload": "Runtime probe rendered Host report 0.4.0-rc.1/Probe3.0.0/ABI149",
+  "remoteMarkerAfterReload": {
+    "status": "recorded",
+    "requestId": "ui-20261228080702098-0",
+    "markerId": "m-e96ef6f5eec782c2",
+    "acceptedAt": "2026-12-28T08:07:02.101Z",
+    "totalMarkers": 1
+  },
+  "interpretation": "Renderer teardown/reload reconnected through official Host Remote bridge; Query again and idempotent marker succeeded after reload. This is client transport reconnect evidence, not an abrupt network-failure/backoff test."
+}

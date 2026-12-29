@@ -1,0 +1,66 @@
+[
+  {
+    "at": "2026-12-25T10:41:34.070Z",
+    "sessionId": "session-f764f7ad-1886-4bda-bbfa-c6dbdd0fa764",
+    "note": "SCOPED_OK",
+    "callId": "call_81c079871c3d40db8335ed28",
+    "turn": null,
+    "step": null
+  },
+  {
+    "at": "2026-12-25T10:41:40.874Z",
+    "sessionId": "session-0642385b-c793-4dff-939d-32f0aad75088",
+    "note": "FORK_OK",
+    "callId": "probe-scope-fork-20261225104140873",
+    "turn": null,
+    "step": null
+  },
+  {
+    "at": "2026-12-25T10:50:10.106Z",
+    "sessionId": "session-29d5bea6-ae3d-4199-b7a5-c141248f113b",
+    "note": "FORK_OK",
+    "callId": "probe-scope-fork-20261225105010105",
+    "turn": null,
+    "step": null
+  },
+  {
+    "at": "2026-12-25T10:52:00.326Z",
+    "sessionId": "session-a274796b-0906-48c3-a50d-0849165de109",
+    "note": "FORK_OK",
+    "callId": "probe-scope-fork-20261225105200326",
+    "turn": null,
+    "step": null
+  },
+  {
+    "at": "2026-12-25T10:57:55.167Z",
+    "sessionId": "session-a0ef9154-e122-4a7c-b324-7a5a46673616",
+    "note": "FRESH_OK",
+    "callId": "call_96bf2b2ced8546e794e9e52d",
+    "turn": null,
+    "step": null
+  },
+  {
+    "at": "2026-12-28T01:58:44.243Z",
+    "sessionId": "session-78bc825f-fc74-4e51-971d-9d2167be2a11",
+    "note": "FRESH_OK",
+    "callId": "call_a19d5fdfea1846b5aa6db4ce",
+    "turn": null,
+    "step": null
+  },
+  {
+    "at": "2026-12-28T02:50:43.617Z",
+    "sessionId": "session-fb632bd8-b012-401c-abc6-78a73b54d8df",
+    "note": "SCOPED_OK",
+    "callId": "call_cc86bc110dfd413e9293b80b",
+    "turn": null,
+    "step": null
+  },
+  {
+    "at": "2026-12-28T02:50:58.893Z",
+    "sessionId": "session-8dadf477-277a-4c12-bf69-c324ef721f39",
+    "note": "FORK_OK",
+    "callId": "probe-scope-fork-20261228025058893",
+    "turn": null,
+    "step": null
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "markers": [
+    {
+      "requestId": "ui-20261228080702098-0",
+      "label": "ui-smoke",
+      "markerId": "m-e96ef6f5eec782c2",
+      "acceptedAt": "2026-12-28T08:07:02.101Z",
+      "sequence": 1
+    }
+  ]
+}

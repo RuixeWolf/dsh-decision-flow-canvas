@@ -1,0 +1,33 @@
+{
+  "capturedAt": "2026-12-26T07:05:40.558Z",
+  "promptAccepted": true,
+  "waitReason": "idle",
+  "toolCalled": true,
+  "toolCalls": [
+    "runtime_probe_decide"
+  ],
+  "toolResults": [
+    {
+      "isError": false,
+      "content": "decision batch w4-batch-cancel is waiting; resumeKey=resume-key-w4-batch-cancel"
+    }
+  ],
+  "eventCount": 16,
+  "turnEnds": [
+    "completed"
+  ],
+  "batchStatusAfterTool": "open",
+  "cancelTransition": {
+    "status": "cancelled",
+    "updatedAt": "2026-12-26T07:05:44.987Z"
+  },
+  "submitAfterCancel": {
+    "accepted": false,
+    "reason": "not-open:cancelled",
+    "resumeSent": false
+  },
+  "eventsBeforeSubmit": 69,
+  "eventsAfterSubmit": 69,
+  "noResumeAfterCancel": true,
+  "passed": true
+}

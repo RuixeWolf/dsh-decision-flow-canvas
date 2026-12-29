@@ -1,0 +1,19 @@
+{
+  "name": "@local/dsh-decision-flow-canvas-runtime-probe-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Isolated build workspace for the disposable P0 runtime probe bundle. Not a product package.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "scripts": {
+    "build": "node packages/runtime-probe/scripts/build.mjs",
+    "test": "node --test packages/runtime-probe/test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-typert-generator": "0.4.0-rc.1",
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^6.0.3"
+  }
+}

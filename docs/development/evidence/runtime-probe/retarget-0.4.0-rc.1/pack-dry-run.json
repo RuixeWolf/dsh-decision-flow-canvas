@@ -1,0 +1,151 @@
+{
+  "@local/dsh-decision-flow-canvas-runtime-probe": {
+    "id": "@local/dsh-decision-flow-canvas-runtime-probe@3.0.0",
+    "name": "@local/dsh-decision-flow-canvas-runtime-probe",
+    "version": "3.0.0",
+    "size": 213708,
+    "unpackedSize": 1254014,
+    "shasum": "8806fe80e9997585c577ce0a6afb0ba7705e0c8a",
+    "integrity": "sha512-/XxMplkV0okB1XoYtTEEZB3a7lxZ6n71TkCYUjyapaXEvOaaaGrLbkQHTf1x2xa1nsXG5n07fVzccs0lFn0tXA==",
+    "filename": "local-dsh-decision-flow-canvas-runtime-probe-3.0.0.tgz",
+    "files": [
+      {
+        "path": "README.md",
+        "size": 745,
+        "mode": 420
+      },
+      {
+        "path": "cordis.patch.yml",
+        "size": 111,
+        "mode": 420
+      },
+      {
+        "path": "icon.svg",
+        "size": 357,
+        "mode": 420
+      },
+      {
+        "path": "lib/client.js",
+        "size": 831826,
+        "mode": 420
+      },
+      {
+        "path": "lib/index.d.ts",
+        "size": 5913,
+        "mode": 420
+      },
+      {
+        "path": "lib/index.js",
+        "size": 44883,
+        "mode": 420
+      },
+      {
+        "path": "lib/typert.host.d.ts",
+        "size": 123,
+        "mode": 420
+      },
+      {
+        "path": "lib/typert.host.js",
+        "size": 44746,
+        "mode": 420
+      },
+      {
+        "path": "lib/typert.remote-client.d.ts",
+        "size": 3424,
+        "mode": 420
+      },
+      {
+        "path": "lib/typert.remote-client.d.ts.map",
+        "size": 410,
+        "mode": 420
+      },
+      {
+        "path": "lib/typert.remote-client.js",
+        "size": 32219,
+        "mode": 420
+      },
+      {
+        "path": "lib/types.d.ts",
+        "size": 5207,
+        "mode": 420
+      },
+      {
+        "path": "lib/types.js",
+        "size": 247,
+        "mode": 420
+      },
+      {
+        "path": "locale/en.json",
+        "size": 313,
+        "mode": 420
+      },
+      {
+        "path": "locale/zh.json",
+        "size": 307,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 1657,
+        "mode": 420
+      },
+      {
+        "path": "src/client-entry.js",
+        "size": 32256,
+        "mode": 420
+      },
+      {
+        "path": "src/index.ts",
+        "size": 41108,
+        "mode": 420
+      },
+      {
+        "path": "src/lab/guard.ts",
+        "size": 26193,
+        "mode": 420
+      },
+      {
+        "path": "src/lab/index.ts",
+        "size": 4414,
+        "mode": 420
+      },
+      {
+        "path": "src/lab/scope.ts",
+        "size": 31248,
+        "mode": 420
+      },
+      {
+        "path": "src/lab/util.ts",
+        "size": 4946,
+        "mode": 420
+      },
+      {
+        "path": "src/lab/w2.ts",
+        "size": 34044,
+        "mode": 420
+      },
+      {
+        "path": "src/lab/w3.ts",
+        "size": 50742,
+        "mode": 420
+      },
+      {
+        "path": "src/lab/w4.ts",
+        "size": 31114,
+        "mode": 420
+      },
+      {
+        "path": "src/lab/w5.ts",
+        "size": 20516,
+        "mode": 420
+      },
+      {
+        "path": "src/types.ts",
+        "size": 4945,
+        "mode": 420
+      }
+    ],
+    "entryCount": 27,
+    "bundled": []
+  }
+}

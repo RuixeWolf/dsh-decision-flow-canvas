@@ -1,0 +1,98 @@
+{
+  "capturedAt": "2026-12-25T10:57:51.392Z",
+  "workspaceId": "7c544b67-8eba-48cb-8ca8-7a11a48b452d",
+  "sessionId": "session-a0ef9154-e122-4a7c-b324-7a5a46673616",
+  "designate": {
+    "ok": true,
+    "already": false
+  },
+  "install": {
+    "installed": true,
+    "already": true
+  },
+  "registeredTool": {
+    "name": "runtime_probe_scope_ping",
+    "description": "Runtime probe scoped ping. Available only in designated runtime probe sessions. Returns the owning probe Session id, a scope marker, and the optional synthetic note.",
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "note": {
+          "type": "string",
+          "description": "Synthetic note echoed in the result."
+        }
+      }
+    }
+  },
+  "beforePrompt": {
+    "toolInGetAll": true,
+    "toolInAssembledPrompt": true,
+    "assembledToolIndexZeroBased": 24,
+    "assembledToolCount": 59,
+    "assembledProbeParameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "note": {
+          "type": "string",
+          "description": "Synthetic note echoed in the result."
+        }
+      }
+    },
+    "guidanceSectionPresent": true,
+    "guidanceMarkerPresent": true
+  },
+  "prompt": {
+    "promptText": "P0 fresh designated scope check. Call the runtime_probe_scope_ping tool with note FRESH_OK, then reply with exactly FRESH_SCOPE_DONE and nothing else.",
+    "accepted": true,
+    "waitReason": "idle",
+    "runningAfter": false,
+    "newEventTypes": [
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "system/message",
+      "user/message",
+      "user/message",
+      "user/message",
+      "user/message",
+      "request/header",
+      "request/context",
+      "session/title",
+      "session/title-llm-request",
+      "session/title",
+      "assistant/message",
+      "tool/call",
+      "tool/result",
+      "step/end",
+      "step/start",
+      "assistant/message",
+      "step/end",
+      "turn/end"
+    ],
+    "toolCalls": [
+      {
+        "name": "runtime_probe_scope_ping",
+        "arguments": "{\"note\":\"FRESH_OK\"}"
+      }
+    ],
+    "toolResults": [
+      {
+        "isError": false,
+        "errorCode": null,
+        "text": "scope ping ok; session=session-a0ef9154-e122-4a7c-b324-7a5a46673616; scope=designated-runtime-probe; note=FRESH_OK"
+      }
+    ],
+    "assistantText": "FRESH_SCOPE_DONE",
+    "turnEnds": [
+      {
+        "kind": "completed",
+        "errorCode": null,
+        "errorMessage": null
+      }
+    ],
+    "invocationRecorded": true
+  },
+  "totalDurationMs": 6454
+}

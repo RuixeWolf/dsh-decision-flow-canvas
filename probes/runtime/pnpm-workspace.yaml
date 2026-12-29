@@ -1,0 +1,12 @@
+packages:
+  - packages/typert-protocol
+  - packages/runtime-probe
+
+# esbuild's postinstall validates the platform binary; allow this known build script.
+allowBuilds:
+  esbuild: true
+
+# The local typert-protocol copy must be linked instead of downloaded from the
+# registry: the official Typert generator resolves the protocol symbols from
+# this workspace copy.
+linkWorkspacePackages: true

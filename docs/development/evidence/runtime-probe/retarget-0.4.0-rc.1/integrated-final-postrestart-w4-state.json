@@ -1,0 +1,353 @@
+{
+  "phase": "done",
+  "preparedAt": "2026-12-28T06:15:50.796Z",
+  "hostPid": 39348,
+  "sessionId": "session-78817016-9aa9-4b9d-a70e-69f5f4718799",
+  "batchId": "w4-batch-1",
+  "decisionSurface": {
+    "registered": true,
+    "restricted": true,
+    "guardInstalled": true,
+    "visibleTools": [
+      "runtime_probe_decide",
+      "cua_run_code"
+    ],
+    "decisionToolListed": true,
+    "allowedTools": [
+      "runtime_probe_decide"
+    ],
+    "unhiddenToolsDeniedByGuard": [
+      "cua_run_code"
+    ],
+    "installed": true
+  },
+  "batchStateAfterTool": {
+    "batchId": "w4-batch-1",
+    "sessionId": "session-78817016-9aa9-4b9d-a70e-69f5f4718799",
+    "status": "open",
+    "answer": null,
+    "resumeKey": "resume-key-w4-batch-1",
+    "resumeRequestId": "w4-resume-req-w4-batch-1",
+    "resumeSent": false,
+    "resumeConfirmed": false,
+    "createdAt": "2026-12-28T06:15:50.792Z",
+    "updatedAt": "2026-12-28T06:15:50.792Z"
+  },
+  "forkConsistency": {
+    "capturedAt": "2026-12-28T06:15:47.967Z",
+    "sourceSessionId": "session-6b944d29-7db8-4419-be2d-bab718f50325",
+    "childSessionId": "session-2adce731-5a19-442f-a9ee-60dc2758e87e",
+    "distinctChild": true,
+    "atSeq": 33,
+    "boundary": "latest committed event of quiescent source (inclusive)",
+    "sourceEventCount": 34,
+    "childEventCount": 35,
+    "childCopiedPrefixCount": 34,
+    "sourcePrefixHash": "0cf0453fc79d43c3665035e8b786f9d9e0f909a6279bb4ffde86bf8d6fd6f548",
+    "childPrefixHash": "0cf0453fc79d43c3665035e8b786f9d9e0f909a6279bb4ffde86bf8d6fd6f548",
+    "prefixMatches": true,
+    "sourceEventsUnchangedAfterFork": true,
+    "sourceEventCountAfter": 34,
+    "frozenSnapshotHashBefore": "e8886840fadda0ef03d8e9209d6be131a171d679247fdd83b40d9d3a6ce2057f",
+    "fileHashesBefore": [
+      {
+        "path": "artifacts/h1-write-proof.txt",
+        "sha256": null
+      },
+      {
+        "path": "artifacts/w3-allowed.txt",
+        "sha256": "be2e85a83d3eabd6293d703b5d0746ee22912aa94c2489cc529f3df3c5f05823"
+      },
+      {
+        "path": "artifacts/w3-probe-allowed.txt",
+        "sha256": "6c73a794157259b89b438a2b2ff5f8fe1f23fb513ebc787538f51f497349968c"
+      },
+      {
+        "path": "work/w3-work-allowed.txt",
+        "sha256": "94c9b5cdcc33522df6635ca8db2c1d6548d302c3da4587a020ae02a2eb473546"
+      }
+    ],
+    "snapshotFilesMatchSnapshotRecord": false,
+    "snapshotFilesUnchangedAfterFork": true,
+    "childResolved": true,
+    "childSeedEventTypes": [
+      "session/end-seed"
+    ],
+    "consistent": false
+  },
+  "modelCall": {
+    "promptText": "P0 durable decision wait probe. Call the runtime_probe_decide tool with requestId \"w4-batch-1\". After the tool returns, do not call any other tools and do not write any text.",
+    "accepted": true,
+    "waitReason": "idle",
+    "runningAfter": false,
+    "eventCount": 21,
+    "events": [
+      {
+        "seq": 3,
+        "type": "agent/inbox/spliced"
+      },
+      {
+        "seq": 4,
+        "type": "turn/start"
+      },
+      {
+        "seq": 5,
+        "type": "agent/inbox/spliced"
+      },
+      {
+        "seq": 6,
+        "type": "environment/change"
+      },
+      {
+        "seq": 7,
+        "type": "step/start"
+      },
+      {
+        "seq": 8,
+        "type": "system/message"
+      },
+      {
+        "seq": 9,
+        "type": "user/message"
+      },
+      {
+        "seq": 10,
+        "type": "user/message"
+      },
+      {
+        "seq": 11,
+        "type": "user/message"
+      },
+      {
+        "seq": 12,
+        "type": "user/message"
+      },
+      {
+        "seq": 13,
+        "type": "request/header"
+      },
+      {
+        "seq": 14,
+        "type": "request/context"
+      },
+      {
+        "seq": 15,
+        "type": "session/title"
+      },
+      {
+        "seq": 16,
+        "type": "session/title-llm-request"
+      },
+      {
+        "seq": 17,
+        "type": "session-log-deepseek/delivery-accepted"
+      },
+      {
+        "seq": 18,
+        "type": "session/title"
+      },
+      {
+        "seq": 19,
+        "type": "assistant/message"
+      },
+      {
+        "seq": 20,
+        "type": "tool/call",
+        "toolName": "runtime_probe_decide"
+      },
+      {
+        "seq": 21,
+        "type": "tool/result",
+        "isError": false,
+        "dataKeys": [
+          "turn",
+          "step",
+          "message"
+        ]
+      },
+      {
+        "seq": 22,
+        "type": "step/end"
+      },
+      {
+        "seq": 23,
+        "type": "turn/end",
+        "reasonKind": "completed"
+      }
+    ],
+    "assistantText": "",
+    "toolCalls": [
+      {
+        "name": "runtime_probe_decide",
+        "arguments": "{\"requestId\":\"w4-batch-1\"}"
+      }
+    ],
+    "toolResults": [
+      {
+        "isError": false,
+        "dataKeys": [
+          "turn",
+          "step",
+          "message"
+        ],
+        "content": "decision batch w4-batch-1 is waiting; resumeKey=resume-key-w4-batch-1"
+      }
+    ]
+  },
+  "openBatchPersisted": true,
+  "concludedTurn": true,
+  "eventCountAtPrepare": 24,
+  "turnStartsAtPrepare": 1,
+  "assistantMessagesAtPrepare": 1,
+  "capturedAt": "2026-12-28T06:21:20.932Z",
+  "preparedHostPid": 23424,
+  "decisionSurfaceAfterRestart": {
+    "registered": true,
+    "restricted": true,
+    "guardInstalled": true,
+    "visibleTools": [
+      "runtime_probe_decide",
+      "cua_run_code"
+    ],
+    "decisionToolListed": true,
+    "allowedTools": [
+      "runtime_probe_decide"
+    ],
+    "unhiddenToolsDeniedByGuard": [
+      "cua_run_code"
+    ],
+    "installed": true
+  },
+  "afterRestart": {
+    "agentResumed": true,
+    "eventCountBeforeSubmit": 25,
+    "preparedEventCount": 24,
+    "restoreControlEvents": [
+      {
+        "seq": 24,
+        "type": "session/end-seed"
+      }
+    ],
+    "turnStartsBeforeSubmit": 1,
+    "assistantMessagesBeforeSubmit": 1,
+    "noAutomaticContinuation": true,
+    "batchStatus": "open",
+    "batchStillOpen": true,
+    "resumeSentBeforeSubmit": false
+  },
+  "incompleteSubmission": {
+    "response": {
+      "accepted": false,
+      "reason": "incomplete-submission",
+      "batchStatus": "open"
+    },
+    "batchStatusAfter": "open",
+    "stillOpen": true
+  },
+  "concurrentSubmissions": {
+    "first": {
+      "accepted": true,
+      "sent": true,
+      "promptAccepted": true,
+      "resumeRequestId": "w4-resume-req-w4-batch-1"
+    },
+    "second": {
+      "accepted": false,
+      "reason": "not-open:submitted",
+      "resumeSent": false
+    },
+    "exactlyOneSent": true
+  },
+  "resumeOutcome": {
+    "waitReason": "idle",
+    "runningAfter": false,
+    "newEventCount": 14,
+    "events": [
+      {
+        "seq": 25,
+        "type": "agent/inbox/spliced"
+      },
+      {
+        "seq": 26,
+        "type": "turn/start"
+      },
+      {
+        "seq": 27,
+        "type": "agent/inbox/spliced"
+      },
+      {
+        "seq": 28,
+        "type": "step/start"
+      },
+      {
+        "seq": 29,
+        "type": "user/message"
+      },
+      {
+        "seq": 30,
+        "type": "user/message"
+      },
+      {
+        "seq": 31,
+        "type": "user/message"
+      },
+      {
+        "seq": 32,
+        "type": "request/header"
+      },
+      {
+        "seq": 33,
+        "type": "session/title-llm-request"
+      },
+      {
+        "seq": 34,
+        "type": "session-log-deepseek/delivery-accepted"
+      },
+      {
+        "seq": 35,
+        "type": "session/title"
+      },
+      {
+        "seq": 36,
+        "type": "assistant/message"
+      },
+      {
+        "seq": 37,
+        "type": "step/end"
+      },
+      {
+        "seq": 38,
+        "type": "turn/end",
+        "reasonKind": "completed"
+      }
+    ],
+    "assistantText": "W4_RESUMED_OK",
+    "toolCalls": [],
+    "toolResults": [],
+    "userResumePromptCount": 3,
+    "turnStarts": 1,
+    "turnEnds": [
+      "completed"
+    ],
+    "resumedExactlyOnce": true
+  },
+  "lateDuplicate": {
+    "accepted": false,
+    "reason": "not-open:submitted",
+    "resumeSent": false
+  },
+  "finalBatch": {
+    "batchId": "w4-batch-1",
+    "sessionId": "session-78817016-9aa9-4b9d-a70e-69f5f4718799",
+    "status": "completed",
+    "answer": "approve",
+    "resumeKey": "resume-key-w4-batch-1",
+    "resumeRequestId": "w4-resume-req-w4-batch-1",
+    "resumeSent": true,
+    "resumeConfirmed": true,
+    "createdAt": "2026-12-28T06:15:50.792Z",
+    "updatedAt": "2026-12-28T06:21:22.955Z"
+  },
+  "assistantReply": "W4_RESUMED_OK",
+  "totalNewEventsAfterRestart": 14
+}

@@ -1,0 +1,707 @@
+{
+  "capturedAt": "2026-12-28T01:57:05.590Z",
+  "sessionId": "session-8415ae45-54f5-4909-a7ed-52141ed46955",
+  "workspaceMember": true,
+  "projectionKind": "sequenced",
+  "permissionsBefore": "danger-full-access",
+  "resumedBeforePrompt": true,
+  "resolveErrorBefore": null,
+  "stateBefore": {
+    "cursor": 142,
+    "active": true,
+    "running": false,
+    "queue": [],
+    "pendingInput": []
+  },
+  "eventsBefore": {
+    "cursor": 142,
+    "hasMore": false,
+    "count": 143,
+    "types": [
+      "permission/preset",
+      "sandbox/mode",
+      "approval/policy",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "system/message",
+      "user/message",
+      "user/message",
+      "user/message",
+      "user/message",
+      "request/header",
+      "request/context",
+      "session/title",
+      "session/title-llm-request",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "session/end-seed",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "agent/inbox/spliced",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "user/message",
+      "user/message",
+      "user/message",
+      "request/header",
+      "session/title-llm-request",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "session/title-llm-request",
+      "session/title",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "agent/inbox/spliced",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "session/title-llm-request",
+      "session/title",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "session/title-llm-request",
+      "session/title",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "user/message",
+      "session/title-llm-request",
+      "session/title",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "session/title-llm-request",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "session/title-llm-request",
+      "assistant/attempt",
+      "step/end",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "session/title-llm-request",
+      "session/title",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "user/message",
+      "session/title-llm-request",
+      "session/title",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "session/title-llm-request",
+      "session/title",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "user/message",
+      "session/title-llm-request",
+      "session/title",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "session/end-seed"
+    ]
+  },
+  "longPromptRequestId": "w2c-20261228015705646",
+  "longPromptAccepted": true,
+  "seqBeforeLongPrompt": 145,
+  "cancelTriggerPhase": "prompt-admitted-to-step",
+  "cancelTriggerWaitMs": 183,
+  "promptAdmittedBeforeCancel": true,
+  "cancelAccepted": true,
+  "cancelToIdleMs": 5,
+  "cancelTurn": {
+    "eventCount": 14,
+    "events": [
+      {
+        "type": "environment/change",
+        "seq": 146
+      },
+      {
+        "type": "step/start",
+        "seq": 147
+      },
+      {
+        "type": "system/message",
+        "seq": 148
+      },
+      {
+        "type": "user/message",
+        "seq": 149,
+        "extra": {
+          "textStart": "Synthetic P0 cancel probe. Output the integers from 1 to 600"
+        }
+      },
+      {
+        "type": "user/message",
+        "seq": 150,
+        "extra": {
+          "textStart": "<system-reminder>\nThe following information describes your c"
+        }
+      },
+      {
+        "type": "user/message",
+        "seq": 151,
+        "extra": {
+          "textStart": "<system-reminder>\nThis session has a fresh persistent PTC en"
+        }
+      },
+      {
+        "type": "user/message",
+        "seq": 152,
+        "extra": {
+          "textStart": "<system-reminder>\nThe available skill catalog changed. This "
+        }
+      },
+      {
+        "type": "user/message",
+        "seq": 153,
+        "extra": {
+          "textStart": "<system-reminder>\nTime sampled while preparing turn 15, step"
+        }
+      },
+      {
+        "type": "request/header",
+        "seq": 154
+      },
+      {
+        "type": "developer/message",
+        "seq": 155
+      },
+      {
+        "type": "session/title-llm-request",
+        "seq": 156
+      },
+      {
+        "type": "assistant/attempt",
+        "seq": 157
+      },
+      {
+        "type": "step/end",
+        "seq": 158
+      },
+      {
+        "type": "turn/end",
+        "seq": 159,
+        "extra": {
+          "reasonKind": "aborted"
+        }
+      }
+    ],
+    "assistantText": "",
+    "assistantInterrupted": false
+  },
+  "afterCancel": {
+    "waitReason": "idle",
+    "running": false,
+    "cursor": 159,
+    "queueLength": 0,
+    "queueEmpty": true
+  },
+  "observeEvent": {
+    "ready": true,
+    "frameCount": 17,
+    "error": null,
+    "frames": [
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 143
+      },
+      {
+        "type": "turn/start",
+        "seq": 144
+      },
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 145
+      },
+      {
+        "type": "environment/change",
+        "seq": 146
+      },
+      {
+        "type": "step/start",
+        "seq": 147
+      },
+      {
+        "type": "system/message",
+        "seq": 148
+      },
+      {
+        "type": "user/message",
+        "seq": 149
+      },
+      {
+        "type": "user/message",
+        "seq": 150
+      },
+      {
+        "type": "user/message",
+        "seq": 151
+      },
+      {
+        "type": "user/message",
+        "seq": 152
+      },
+      {
+        "type": "user/message",
+        "seq": 153
+      },
+      {
+        "type": "request/header",
+        "seq": 154
+      },
+      {
+        "type": "developer/message",
+        "seq": 155
+      },
+      {
+        "type": "session/title-llm-request",
+        "seq": 156
+      },
+      {
+        "type": "assistant/attempt",
+        "seq": 157
+      },
+      {
+        "type": "step/end",
+        "seq": 158
+      },
+      {
+        "type": "turn/end",
+        "seq": 159,
+        "extra": {
+          "reasonKind": "aborted"
+        }
+      }
+    ]
+  },
+  "eventsAfterCancel": {
+    "cursor": 159,
+    "count": 160,
+    "types": [
+      "permission/preset",
+      "sandbox/mode",
+      "approval/policy",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "system/message",
+      "user/message",
+      "user/message",
+      "user/message",
+      "user/message",
+      "request/header",
+      "request/context",
+      "session/title",
+      "session/title-llm-request",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "session/end-seed",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "agent/inbox/spliced",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "user/message",
+      "user/message",
+      "user/message",
+      "request/header",
+      "session/title-llm-request",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "session/title-llm-request",
+      "session/title",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "agent/inbox/spliced",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "session/title-llm-request",
+      "session/title",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "session/title-llm-request",
+      "session/title",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "user/message",
+      "session/title-llm-request",
+      "session/title",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "session/title-llm-request",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "session/title-llm-request",
+      "assistant/attempt",
+      "step/end",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "session/title-llm-request",
+      "session/title",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "user/message",
+      "session/title-llm-request",
+      "session/title",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "session/title-llm-request",
+      "session/title",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "user/message",
+      "session/title-llm-request",
+      "session/title",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "session/end-seed",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "environment/change",
+      "step/start",
+      "system/message",
+      "user/message",
+      "user/message",
+      "user/message",
+      "user/message",
+      "user/message",
+      "request/header",
+      "developer/message",
+      "session/title-llm-request",
+      "assistant/attempt",
+      "step/end",
+      "turn/end"
+    ],
+    "turnEnds": [
+      {
+        "type": "turn/end",
+        "seq": 18,
+        "extra": {
+          "reasonKind": "completed"
+        }
+      },
+      {
+        "type": "turn/end",
+        "seq": 24,
+        "extra": {
+          "reasonKind": "aborted"
+        }
+      },
+      {
+        "type": "turn/end",
+        "seq": 37,
+        "extra": {
+          "reasonKind": "completed"
+        }
+      },
+      {
+        "type": "turn/end",
+        "seq": 46,
+        "extra": {
+          "reasonKind": "completed"
+        }
+      },
+      {
+        "type": "turn/end",
+        "seq": 51,
+        "extra": {
+          "reasonKind": "aborted"
+        }
+      },
+      {
+        "type": "turn/end",
+        "seq": 61,
+        "extra": {
+          "reasonKind": "completed"
+        }
+      },
+      {
+        "type": "turn/end",
+        "seq": 70,
+        "extra": {
+          "reasonKind": "completed"
+        }
+      },
+      {
+        "type": "turn/end",
+        "seq": 81,
+        "extra": {
+          "reasonKind": "completed"
+        }
+      },
+      {
+        "type": "turn/end",
+        "seq": 90,
+        "extra": {
+          "reasonKind": "completed"
+        }
+      },
+      {
+        "type": "turn/end",
+        "seq": 99,
+        "extra": {
+          "reasonKind": "aborted"
+        }
+      },
+      {
+        "type": "turn/end",
+        "seq": 109,
+        "extra": {
+          "reasonKind": "completed"
+        }
+      },
+      {
+        "type": "turn/end",
+        "seq": 120,
+        "extra": {
+          "reasonKind": "completed"
+        }
+      },
+      {
+        "type": "turn/end",
+        "seq": 130,
+        "extra": {
+          "reasonKind": "completed"
+        }
+      },
+      {
+        "type": "turn/end",
+        "seq": 141,
+        "extra": {
+          "reasonKind": "completed"
+        }
+      },
+      {
+        "type": "turn/end",
+        "seq": 159,
+        "extra": {
+          "reasonKind": "aborted"
+        }
+      }
+    ],
+    "userMessageTexts": [
+      "Synthetic P0 runtime probe check. Reply with exactly PROBE_OK and do not call any tools.",
+      "Synthetic P0 cancel probe. Output the integers from 1 to 600 in order, one integer per lin",
+      "Synthetic P0 post-cancel resume check. Reply with exactly PROBE_OK and do not call any too",
+      "Synthetic P0 cancel probe. Output the integers from 1 to 600 in order, one integer per lin",
+      "Synthetic P0 post-cancel resume check. Reply with exactly PROBE_OK and do not call any too",
+      "Synthetic P0 cancel probe. Output the integers from 1 to 600 in order, one integer per lin",
+      "Synthetic P0 post-cancel resume check. Reply with exactly PROBE_OK and do not call any too",
+      "Synthetic P0 cancel probe. Output the integers from 1 to 600 in order, one integer per lin",
+      "Synthetic P0 post-cancel resume check. Reply with exactly PROBE_OK and do not call any too",
+      "Synthetic P0 cancel probe. Output the integers from 1 to 600 in order, one integer per lin"
+    ]
+  },
+  "postCancelPrompt": {
+    "requestId": "w2r-20261228015705981",
+    "accepted": true,
+    "waitReason": "idle",
+    "running": false,
+    "cursorAfterCancel": 159,
+    "newEvents": [
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 160
+      },
+      {
+        "type": "turn/start",
+        "seq": 161
+      },
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 162
+      },
+      {
+        "type": "step/start",
+        "seq": 163
+      },
+      {
+        "type": "user/message",
+        "seq": 164,
+        "extra": {
+          "textStart": "Synthetic P0 post-cancel resume check. Reply with exactly PR"
+        }
+      },
+      {
+        "type": "session/title-llm-request",
+        "seq": 165
+      },
+      {
+        "type": "session-log-deepseek/delivery-accepted",
+        "seq": 166
+      },
+      {
+        "type": "session/title",
+        "seq": 167
+      },
+      {
+        "type": "assistant/message",
+        "seq": 168,
+        "extra": {
+          "interrupted": false,
+          "textLength": 8,
+          "textStart": "PROBE_OK"
+        }
+      },
+      {
+        "type": "step/end",
+        "seq": 169
+      },
+      {
+        "type": "turn/end",
+        "seq": 170,
+        "extra": {
+          "reasonKind": "completed"
+        }
+      }
+    ],
+    "newAssistantText": "PROBE_OK",
+    "newTurnEnds": [
+      {
+        "type": "turn/end",
+        "seq": 170,
+        "extra": {
+          "reasonKind": "completed"
+        }
+      }
+    ]
+  },
+  "stateAfter": {
+    "cursor": 170,
+    "active": true,
+    "running": false,
+    "queue": [],
+    "pendingInput": []
+  },
+  "totalDurationMs": 3461
+}

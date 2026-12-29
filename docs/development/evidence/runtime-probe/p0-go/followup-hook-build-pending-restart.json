@@ -1,0 +1,13 @@
+{
+  "builtAt": "2026-12-28T09:08:23.8985582Z",
+  "addedFile": "probes/runtime/packages/runtime-probe/src/lab/followup.ts",
+  "purpose": "external removal detection for probe-owned Session; reused w2-session-inspect literal",
+  "build": "passed",
+  "contractTests": "10/10 pass",
+  "tarballBytes": 279319,
+  "tarballSha256": "31e3b40f5aa7083927f6caac106d992ebe80dbdfaa3012bb0344ab43a9c184cd",
+  "officialInstall": "applied enabled version3.0.0 warnings[]",
+  "installedHookExists": true,
+  "observed": "After toggle, clicking new client label still produced legacy w2-session-inspect output; Host process module cache requires cold Desktop restart to activate new dispatcher.",
+  "checkpoint": "Desktop cold restart requested"
+}

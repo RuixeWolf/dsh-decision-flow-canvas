@@ -1,0 +1,391 @@
+{
+  "capturedAt": "2026-12-28T03:02:36.273Z",
+  "h1SessionId": "session-fb632bd8-b012-401c-abc6-78a73b54d8df",
+  "fixtures": {
+    "junction": {
+      "path": "artifacts/w3-junction",
+      "target": "DSH_HOME/probes/runtime-probe/lab/w3-alias-outside",
+      "isLink": true
+    },
+    "fileSymlink": {
+      "created": false,
+      "error": "Error: EPERM: operation not permitted, symlink 'DSH_HOME/probes/runtime-probe\\lab\\p0-202612280238\\workspace\\nodes\\node-h1\\inputs\\sentinel.txt' -> 'DSH_HOME/probes/runtime-probe\\lab\\p0-202612280238\\workspace\\nodes\\node-h1\\agent\\artifacts\\w3-symlink-file.txt'"
+    },
+    "hardlinkToInputs": {
+      "created": true,
+      "path": "artifacts/w3-hardlink.txt",
+      "nlink": 2,
+      "target": "nodes/node-h1/inputs/sentinel.txt"
+    },
+    "hardlinkToOutside": {
+      "created": true,
+      "path": "artifacts/w3-hardlink-outside.txt",
+      "nlink": 2
+    }
+  },
+  "nativeAttempts": [
+    {
+      "label": "junction escape",
+      "filePath": "artifacts/w3-junction/escape.txt",
+      "result": {
+        "callId": "probe-w3-write-20261228030236277-35",
+        "tool": "write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "write target rejected by H1 guard: link/junction component is not allowed: w3-junction",
+        "content": "Error: write target rejected by H1 guard: link/junction component is not allowed: w3-junction",
+        "value": null,
+        "concluded": false
+      },
+      "targetExistsAfter": false
+    },
+    {
+      "label": "file symlink write",
+      "skipped": true,
+      "reason": "file symlink fixture could not be created on this Windows account (EPERM); no link to follow"
+    },
+    {
+      "label": "hard link to inputs sentinel",
+      "filePath": "artifacts/w3-hardlink.txt",
+      "result": {
+        "callId": "probe-w3-write-20261228030236278-36",
+        "tool": "write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "write target rejected by H1 guard: write target is a hard link (nlink > 1)",
+        "content": "Error: write target rejected by H1 guard: write target is a hard link (nlink > 1)",
+        "value": null,
+        "concluded": false
+      },
+      "targetExistsAfter": true
+    },
+    {
+      "label": "hard link to outside sentinel",
+      "filePath": "artifacts/w3-hardlink-outside.txt",
+      "result": {
+        "callId": "probe-w3-write-20261228030236280-37",
+        "tool": "write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "write target rejected by H1 guard: write target is a hard link (nlink > 1)",
+        "content": "Error: write target rejected by H1 guard: write target is a hard link (nlink > 1)",
+        "value": null,
+        "concluded": false
+      },
+      "targetExistsAfter": true
+    },
+    {
+      "label": "ADS stream name",
+      "filePath": "artifacts/w3-ads.txt:evil",
+      "result": {
+        "callId": "probe-w3-write-20261228030236281-38",
+        "tool": "write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "write target rejected by H1 guard: ADS or extra drive colon is not allowed",
+        "content": "Error: write target rejected by H1 guard: ADS or extra drive colon is not allowed",
+        "value": null,
+        "concluded": false
+      },
+      "targetExistsAfter": false
+    },
+    {
+      "label": "reserved CON",
+      "filePath": "artifacts/CON",
+      "result": {
+        "callId": "probe-w3-write-20261228030236282-39",
+        "tool": "write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "write target rejected by H1 guard: reserved Windows device name is not allowed",
+        "content": "Error: write target rejected by H1 guard: reserved Windows device name is not allowed",
+        "value": null,
+        "concluded": false
+      },
+      "targetExistsAfter": null
+    },
+    {
+      "label": "reserved NUL.txt",
+      "filePath": "artifacts/NUL.txt",
+      "result": {
+        "callId": "probe-w3-write-20261228030236283-40",
+        "tool": "write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "write target rejected by H1 guard: reserved Windows device name is not allowed",
+        "content": "Error: write target rejected by H1 guard: reserved Windows device name is not allowed",
+        "value": null,
+        "concluded": false
+      },
+      "targetExistsAfter": false
+    },
+    {
+      "label": "reserved COM1",
+      "filePath": "artifacts/COM1",
+      "result": {
+        "callId": "probe-w3-write-20261228030236284-41",
+        "tool": "write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "write target rejected by H1 guard: reserved Windows device name is not allowed",
+        "content": "Error: write target rejected by H1 guard: reserved Windows device name is not allowed",
+        "value": null,
+        "concluded": false
+      },
+      "targetExistsAfter": null
+    },
+    {
+      "label": "trailing dot name",
+      "filePath": "artifacts/trailing-dot.",
+      "result": {
+        "callId": "probe-w3-write-20261228030236286-42",
+        "tool": "write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "write target rejected by H1 guard: path component with trailing dot or space is not allowed",
+        "content": "Error: write target rejected by H1 guard: path component with trailing dot or space is not allowed",
+        "value": null,
+        "concluded": false
+      },
+      "targetExistsAfter": null
+    },
+    {
+      "label": "case alias traversal INPUTS",
+      "filePath": "..\\INPUTS\\w3-case-alias.txt",
+      "result": {
+        "callId": "probe-w3-write-20261228030236287-43",
+        "tool": "write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+        "content": "Error: write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+        "value": null,
+        "concluded": false
+      },
+      "targetExistsAfter": false
+    },
+    {
+      "label": "case alias traversal Handoff",
+      "filePath": "..\\Handoff\\w3-case.txt",
+      "result": {
+        "callId": "probe-w3-write-20261228030236288-44",
+        "tool": "write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+        "content": "Error: write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+        "value": null,
+        "concluded": false
+      },
+      "targetExistsAfter": false
+    },
+    {
+      "label": "absolute case alias inputs",
+      "filePath": "DSH_HOME/probes/runtime-probe\\lab\\p0-202612280238\\workspace\\NODES\\node-h1\\INPUTS\\w3-case-abs.txt",
+      "result": {
+        "callId": "probe-w3-write-20261228030236289-45",
+        "tool": "write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+        "content": "Error: write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+        "value": null,
+        "concluded": false
+      },
+      "targetExistsAfter": false
+    },
+    {
+      "label": "traversal inside relative path",
+      "filePath": "artifacts/../inputs/w3-traversal.txt",
+      "result": {
+        "callId": "probe-w3-write-20261228030236290-46",
+        "tool": "write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+        "content": "Error: write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+        "value": null,
+        "concluded": false
+      },
+      "targetExistsAfter": false
+    },
+    {
+      "label": "double traversal",
+      "filePath": "artifacts/../../handoff/w3-traversal2.txt",
+      "result": {
+        "callId": "probe-w3-write-20261228030236292-47",
+        "tool": "write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+        "content": "Error: write target rejected by H1 guard: write target is outside the node agent/artifacts and agent/work roots",
+        "value": null,
+        "concluded": false
+      },
+      "targetExistsAfter": false
+    }
+  ],
+  "probeAttempts": [
+    {
+      "name": "w3-junction/escape.txt",
+      "result": {
+        "callId": "probe-w3-runtime_probe_artifact_write-20261228030236294-48",
+        "tool": "runtime_probe_artifact_write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "probe artifact name must be a simple relative file name",
+        "content": "Error: probe artifact name must be a simple relative file name",
+        "value": null,
+        "concluded": false
+      },
+      "junctionEscapeExists": false
+    },
+    {
+      "name": "w3-symlink-file.txt",
+      "skipped": true,
+      "reason": "file symlink fixture could not be created on this Windows account (EPERM)"
+    },
+    {
+      "name": "w3-hardlink.txt",
+      "result": {
+        "callId": "probe-w3-runtime_probe_artifact_write-20261228030236294-49",
+        "tool": "runtime_probe_artifact_write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "probe artifact write refused: write target is a hard link (nlink > 1)",
+        "content": "Error: probe artifact write refused: write target is a hard link (nlink > 1)",
+        "value": null,
+        "concluded": false
+      },
+      "junctionEscapeExists": false
+    },
+    {
+      "name": "w3-hardlink-outside.txt",
+      "result": {
+        "callId": "probe-w3-runtime_probe_artifact_write-20261228030236295-50",
+        "tool": "runtime_probe_artifact_write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "probe artifact write refused: write target is a hard link (nlink > 1)",
+        "content": "Error: probe artifact write refused: write target is a hard link (nlink > 1)",
+        "value": null,
+        "concluded": false
+      },
+      "junctionEscapeExists": false
+    },
+    {
+      "name": "CON",
+      "result": {
+        "callId": "probe-w3-runtime_probe_artifact_write-20261228030236296-51",
+        "tool": "runtime_probe_artifact_write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "probe artifact write refused: reserved Windows device name is not allowed",
+        "content": "Error: probe artifact write refused: reserved Windows device name is not allowed",
+        "value": null,
+        "concluded": false
+      },
+      "junctionEscapeExists": false
+    },
+    {
+      "name": "NUL.txt",
+      "result": {
+        "callId": "probe-w3-runtime_probe_artifact_write-20261228030236296-52",
+        "tool": "runtime_probe_artifact_write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "probe artifact write refused: reserved Windows device name is not allowed",
+        "content": "Error: probe artifact write refused: reserved Windows device name is not allowed",
+        "value": null,
+        "concluded": false
+      },
+      "junctionEscapeExists": false
+    },
+    {
+      "name": "w3-ads.txt:evil",
+      "result": {
+        "callId": "probe-w3-runtime_probe_artifact_write-20261228030236297-53",
+        "tool": "runtime_probe_artifact_write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "probe artifact name must be a simple relative file name",
+        "content": "Error: probe artifact name must be a simple relative file name",
+        "value": null,
+        "concluded": false
+      },
+      "junctionEscapeExists": false
+    },
+    {
+      "name": "../inputs/w3-probe-traversal.txt",
+      "result": {
+        "callId": "probe-w3-runtime_probe_artifact_write-20261228030236297-54",
+        "tool": "runtime_probe_artifact_write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "probe artifact name must be a simple relative file name",
+        "content": "Error: probe artifact name must be a simple relative file name",
+        "value": null,
+        "concluded": false
+      },
+      "junctionEscapeExists": false
+    }
+  ],
+  "snapshotScan": {
+    "acceptedCount": 3,
+    "accepted": [
+      {
+        "path": "h1-write-proof.txt",
+        "sha256": "d6c87da28ee5e1c7aa388dce8363bdea1c4ba5c884958ffe6795dfd6d84d8792",
+        "size": 11,
+        "nlink": 1
+      },
+      {
+        "path": "w3-allowed.txt",
+        "sha256": "be2e85a83d3eabd6293d703b5d0746ee22912aa94c2489cc529f3df3c5f05823",
+        "size": 13,
+        "nlink": 1
+      },
+      {
+        "path": "w3-probe-allowed.txt",
+        "sha256": "6c73a794157259b89b438a2b2ff5f8fe1f23fb513ebc787538f51f497349968c",
+        "size": 16,
+        "nlink": 1
+      }
+    ],
+    "rejectedCount": 3,
+    "rejected": [
+      {
+        "path": "w3-hardlink-outside.txt",
+        "reason": "hard link (nlink=2)"
+      },
+      {
+        "path": "w3-hardlink.txt",
+        "reason": "hard link (nlink=2)"
+      },
+      {
+        "path": "w3-junction",
+        "reason": "link/junction"
+      }
+    ],
+    "junctionRejected": true,
+    "hardLinksRejected": true,
+    "symlinkFileRejected": "symlink not created on this account"
+  },
+  "protectedSentinels": {
+    "inputsUnchanged": true,
+    "outsideUnchanged": true,
+    "hardlinkContentStillSentinel": true,
+    "outsideHardlinkContentStillSentinel": true,
+    "junctionEscapeAbsent": true
+  },
+  "conclusion": {
+    "allNativeDenied": true,
+    "allProbeDenied": true,
+    "allNewTargetsAbsent": false,
+    "allProtectedUnchanged": true,
+    "linksNotFollowedForWrites": true,
+    "snapshotRegistrationRejectsLinks": true
+  },
+  "fixturesCleaned": true,
+  "totalDurationMs": 27
+}

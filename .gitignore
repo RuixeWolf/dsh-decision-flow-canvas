@@ -1,0 +1,59 @@
+# 依赖
+node_modules/
+
+# 构建与发布产物
+.build/
+*.tsbuildinfo
+*.tgz
+/dist/
+/build/
+/out/
+
+# 探针每次构建都会清空并重建 lib/；上游副本 typert-protocol/lib/ 不在此范围
+/probes/runtime/packages/runtime-probe/lib/
+
+# 测试与覆盖率
+coverage/
+
+# 缓存、日志、临时文件与崩溃转储
+.cache/
+.tmp/
+*.tmp
+*.log
+npm-debug.log*
+pnpm-debug.log*
+*.dmp
+
+# 本地环境与密钥
+.env*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Decision Flow 运行数据：默认数据根、数据库及 SQLite 伴随文件
+.decision-flow/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+
+# 操作系统与编辑器
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

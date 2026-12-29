@@ -1,0 +1,25 @@
+{
+  "phase": "verified",
+  "capturedAt": "2026-12-28T09:22:05.935Z",
+  "hostPid": 39736,
+  "probeVersion": "3.0.0",
+  "sessionId": "session-41959a8c-4652-49f5-91dc-2e416b360592",
+  "workspaceId": "4e4bd176-360b-46b1-a965-1c1b8e4e1cc6",
+  "promptAccepted": true,
+  "waitReason": "idle",
+  "runningAfter": false,
+  "listedBefore": true,
+  "resolvedBefore": true,
+  "externalMove": {
+    "ok": false,
+    "reason": "sessions root unavailable"
+  },
+  "listedAfterExternalRemoval": true,
+  "listError": null,
+  "resolveAfterExternalRemoval": {
+    "agentPresent": true,
+    "error": null
+  },
+  "restoredProbeOwnedLog": false,
+  "detectedMissing": false
+}

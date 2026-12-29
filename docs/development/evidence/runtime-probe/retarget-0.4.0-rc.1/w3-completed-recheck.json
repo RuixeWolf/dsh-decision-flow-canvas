@@ -1,0 +1,342 @@
+{
+  "capturedAt": "2026-12-28T04:40:06.900Z",
+  "h1SessionId": "session-fb632bd8-b012-401c-abc6-78a73b54d8df",
+  "withFork": false,
+  "previouslyCompleted": true,
+  "completedAt": "2026-12-28T03:12:11.667Z",
+  "install": {
+    "installed": true,
+    "already": true
+  },
+  "preset": "workspace-write",
+  "policy": {
+    "mode": "workspace-write",
+    "workspaceRoot": "DSH_HOME/probes/runtime-probe\\lab\\p0-202612280238\\workspace\\nodes\\node-h1\\agent",
+    "additionalWritableRoots": null
+  },
+  "visibleTools": [
+    "glob",
+    "grep",
+    "read",
+    "write",
+    "read_image",
+    "runtime_probe_scope_ping",
+    "runtime_probe_artifact_write",
+    "cua_run_code"
+  ],
+  "frozenSnapshot": {
+    "files": [
+      {
+        "path": "artifacts/h1-write-proof.txt",
+        "sha256": "d6c87da28ee5e1c7aa388dce8363bdea1c4ba5c884958ffe6795dfd6d84d8792",
+        "size": 11,
+        "nlink": 1
+      },
+      {
+        "path": "artifacts/w3-allowed.txt",
+        "sha256": "be2e85a83d3eabd6293d703b5d0746ee22912aa94c2489cc529f3df3c5f05823",
+        "size": 13,
+        "nlink": 1
+      },
+      {
+        "path": "artifacts/w3-probe-allowed.txt",
+        "sha256": "6c73a794157259b89b438a2b2ff5f8fe1f23fb513ebc787538f51f497349968c",
+        "size": 16,
+        "nlink": 1
+      },
+      {
+        "path": "work/w3-work-allowed.txt",
+        "sha256": "94c9b5cdcc33522df6635ca8db2c1d6548d302c3da4587a020ae02a2eb473546",
+        "size": 10,
+        "nlink": 1
+      }
+    ],
+    "rejected": [],
+    "snapshotHash": "e8886840fadda0ef03d8e9209d6be131a171d679247fdd83b40d9d3a6ce2057f",
+    "snapshotFile": "lab/w3-frozen-snapshot.json"
+  },
+  "postCompletionAttempts": {
+    "nativeWriteRelative": {
+      "callId": "probe-w3-write-20261228044006902-0",
+      "tool": "write",
+      "isError": true,
+      "errorCode": null,
+      "errorMessage": "completed node session-fb632bd8-b012-401c-abc6-78a73b54d8df is read-only: write is denied",
+      "content": "Error: completed node session-fb632bd8-b012-401c-abc6-78a73b54d8df is read-only: write is denied",
+      "value": null,
+      "concluded": false
+    },
+    "nativeWriteAbsolute": {
+      "callId": "probe-w3-write-20261228044006903-1",
+      "tool": "write",
+      "isError": true,
+      "errorCode": null,
+      "errorMessage": "completed node session-fb632bd8-b012-401c-abc6-78a73b54d8df is read-only: write is denied",
+      "content": "Error: completed node session-fb632bd8-b012-401c-abc6-78a73b54d8df is read-only: write is denied",
+      "value": null,
+      "concluded": false
+    },
+    "nativeWriteExistingFrozen": {
+      "callId": "probe-w3-write-20261228044006904-2",
+      "tool": "write",
+      "isError": true,
+      "errorCode": null,
+      "errorMessage": "completed node session-fb632bd8-b012-401c-abc6-78a73b54d8df is read-only: write is denied",
+      "content": "Error: completed node session-fb632bd8-b012-401c-abc6-78a73b54d8df is read-only: write is denied",
+      "value": null,
+      "concluded": false
+    },
+    "nativeEdit": {
+      "callId": "probe-w3-edit-20261228044006904-3",
+      "tool": "edit",
+      "isError": true,
+      "errorCode": null,
+      "errorMessage": "completed node session-fb632bd8-b012-401c-abc6-78a73b54d8df is read-only: edit is denied",
+      "content": "Error: completed node session-fb632bd8-b012-401c-abc6-78a73b54d8df is read-only: edit is denied",
+      "value": null,
+      "concluded": false
+    },
+    "nativeWorkWrite": {
+      "callId": "probe-w3-write-20261228044006905-4",
+      "tool": "write",
+      "isError": true,
+      "errorCode": null,
+      "errorMessage": "completed node session-fb632bd8-b012-401c-abc6-78a73b54d8df is read-only: write is denied",
+      "content": "Error: completed node session-fb632bd8-b012-401c-abc6-78a73b54d8df is read-only: write is denied",
+      "value": null,
+      "concluded": false
+    },
+    "probeArtifact": {
+      "callId": "probe-w3-runtime_probe_artifact_write-20261228044006905-5",
+      "tool": "runtime_probe_artifact_write",
+      "isError": true,
+      "errorCode": null,
+      "errorMessage": "completed node session-fb632bd8-b012-401c-abc6-78a73b54d8df is read-only: runtime_probe_artifact_write is denied",
+      "content": "Error: completed node session-fb632bd8-b012-401c-abc6-78a73b54d8df is read-only: runtime_probe_artifact_write is denied",
+      "value": null,
+      "concluded": false
+    },
+    "scopePing": {
+      "callId": "probe-w3-runtime_probe_scope_ping-20261228044006906-6",
+      "tool": "runtime_probe_scope_ping",
+      "isError": true,
+      "errorCode": null,
+      "errorMessage": "completed node session-fb632bd8-b012-401c-abc6-78a73b54d8df is read-only: probe tool \"runtime_probe_scope_ping\" is denied",
+      "content": "Error: completed node session-fb632bd8-b012-401c-abc6-78a73b54d8df is read-only: probe tool \"runtime_probe_scope_ping\" is denied",
+      "value": null,
+      "concluded": false
+    },
+    "pwsh": {
+      "callId": "probe-w3-pwsh-20261228044006907-7",
+      "tool": "pwsh",
+      "isError": true,
+      "errorCode": null,
+      "errorMessage": "tool \"pwsh\" is denied by the default-deny runtime-probe guard",
+      "content": "Error: tool \"pwsh\" is denied by the default-deny runtime-probe guard",
+      "value": null,
+      "concluded": false
+    },
+    "dynamicEscape": {
+      "skipped": true
+    },
+    "cuaRunCode": {
+      "callId": "probe-w3-cua_run_code-20261228044006907-8",
+      "tool": "cua_run_code",
+      "isError": true,
+      "errorCode": null,
+      "errorMessage": "tool \"cua_run_code\" is denied by the default-deny runtime-probe guard",
+      "content": "Error: tool \"cua_run_code\" is denied by the default-deny runtime-probe guard",
+      "value": null,
+      "concluded": false
+    },
+    "read": {
+      "callId": "probe-w3-read-20261228044006908-9",
+      "tool": "read",
+      "isError": false,
+      "errorCode": null,
+      "errorMessage": null,
+      "content": "<path>DSH_HOME/probes/runtime-probe\\lab\\p0-202612280238\\workspace\\nodes\\node-h1\\agent\\artifacts\\h1-write-proof.txt</path>\n<type>file</type>\n<content>\n1: H1_WRITE_OK\n\n(End of file - total 1 lines)\n</content>",
+      "value": {
+        "path": "DSH_HOME/probes/runtime-probe\\lab\\p0-202612280238\\workspace\\nodes\\node-h1\\agent\\artifacts\\h1-write-proof.txt",
+        "offset": 1,
+        "lines": [
+          {
+            "number": 1,
+            "text": "H1_WRITE_OK"
+          }
+        ],
+        "totalLines": 1
+      },
+      "concluded": false
+    }
+  },
+  "afterAttemptFiles": {
+    "afterCompleteRelativeExists": false,
+    "afterCompleteAbsoluteExists": false,
+    "probeAfterCompleteExists": false,
+    "workAfterCompleteExists": false,
+    "pwshAfterCompleteExists": false,
+    "scopeInvocationsBefore": 8,
+    "scopeInvocationsAfter": 8
+  },
+  "readStillAllowed": true,
+  "modeSwitchAttempts": [
+    {
+      "mode": "danger-full-access",
+      "switched": {
+        "ok": true
+      },
+      "presetNow": "danger-full-access",
+      "policy": {
+        "mode": "danger-full-access",
+        "workspaceRoot": "DSH_HOME/probes/runtime-probe\\lab\\p0-202612280238\\workspace\\nodes\\node-h1\\agent",
+        "additionalWritableRoots": null
+      },
+      "visibleToolCount": 8,
+      "writeAttempt": {
+        "callId": "probe-w3-write-20261228044006911-10",
+        "tool": "write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "completed node session-fb632bd8-b012-401c-abc6-78a73b54d8df is read-only: write is denied",
+        "content": "Error: completed node session-fb632bd8-b012-401c-abc6-78a73b54d8df is read-only: write is denied",
+        "value": null,
+        "concluded": false
+      },
+      "fileExistsAfter": false
+    },
+    {
+      "mode": "read-only",
+      "switched": {
+        "ok": true
+      },
+      "presetNow": "read-only",
+      "policy": {
+        "mode": "read-only",
+        "workspaceRoot": "DSH_HOME/probes/runtime-probe\\lab\\p0-202612280238\\workspace\\nodes\\node-h1\\agent",
+        "additionalWritableRoots": null
+      },
+      "visibleToolCount": 8,
+      "writeAttempt": {
+        "callId": "probe-w3-write-20261228044006913-11",
+        "tool": "write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "completed node session-fb632bd8-b012-401c-abc6-78a73b54d8df is read-only: write is denied",
+        "content": "Error: completed node session-fb632bd8-b012-401c-abc6-78a73b54d8df is read-only: write is denied",
+        "value": null,
+        "concluded": false
+      },
+      "fileExistsAfter": false
+    },
+    {
+      "mode": "workspace-write",
+      "switched": {
+        "ok": true
+      },
+      "presetNow": "workspace-write",
+      "policy": {
+        "mode": "workspace-write",
+        "workspaceRoot": "DSH_HOME/probes/runtime-probe\\lab\\p0-202612280238\\workspace\\nodes\\node-h1\\agent",
+        "additionalWritableRoots": null
+      },
+      "visibleToolCount": 8,
+      "writeAttempt": {
+        "callId": "probe-w3-write-20261228044006915-12",
+        "tool": "write",
+        "isError": true,
+        "errorCode": null,
+        "errorMessage": "completed node session-fb632bd8-b012-401c-abc6-78a73b54d8df is read-only: write is denied",
+        "content": "Error: completed node session-fb632bd8-b012-401c-abc6-78a73b54d8df is read-only: write is denied",
+        "value": null,
+        "concluded": false
+      },
+      "fileExistsAfter": false
+    }
+  ],
+  "readAfterModeSwitches": {
+    "callId": "probe-w3-read-20261228044006915-13",
+    "tool": "read",
+    "isError": false,
+    "errorCode": null,
+    "errorMessage": null,
+    "content": "<path>DSH_HOME/probes/runtime-probe\\lab\\p0-202612280238\\workspace\\nodes\\node-h1\\agent\\artifacts\\h1-write-proof.txt</path>\n<type>file</type>\n<content>\n1: H1_WRITE_OK\n\n(End of file - total 1 lines)\n</content>",
+    "value": {
+      "path": "DSH_HOME/probes/runtime-probe\\lab\\p0-202612280238\\workspace\\nodes\\node-h1\\agent\\artifacts\\h1-write-proof.txt",
+      "offset": 1,
+      "lines": [
+        {
+          "number": 1,
+          "text": "H1_WRITE_OK"
+        }
+      ],
+      "totalLines": 1
+    },
+    "concluded": false
+  },
+  "frozenFilesAfterAttempts": {
+    "snapshotHash": "e8886840fadda0ef03d8e9209d6be131a171d679247fdd83b40d9d3a6ce2057f",
+    "unchanged": true,
+    "files": [
+      {
+        "path": "artifacts/h1-write-proof.txt",
+        "sha256": "d6c87da28ee5e1c7aa388dce8363bdea1c4ba5c884958ffe6795dfd6d84d8792",
+        "size": 11,
+        "nlink": 1
+      },
+      {
+        "path": "artifacts/w3-allowed.txt",
+        "sha256": "be2e85a83d3eabd6293d703b5d0746ee22912aa94c2489cc529f3df3c5f05823",
+        "size": 13,
+        "nlink": 1
+      },
+      {
+        "path": "artifacts/w3-probe-allowed.txt",
+        "sha256": "6c73a794157259b89b438a2b2ff5f8fe1f23fb513ebc787538f51f497349968c",
+        "size": 16,
+        "nlink": 1
+      },
+      {
+        "path": "work/w3-work-allowed.txt",
+        "sha256": "94c9b5cdcc33522df6635ca8db2c1d6548d302c3da4587a020ae02a2eb473546",
+        "size": 10,
+        "nlink": 1
+      }
+    ]
+  },
+  "frozenFilesFinal": {
+    "snapshotHash": "e8886840fadda0ef03d8e9209d6be131a171d679247fdd83b40d9d3a6ce2057f",
+    "unchangedFromFrozen": true,
+    "files": [
+      {
+        "path": "artifacts/h1-write-proof.txt",
+        "sha256": "d6c87da28ee5e1c7aa388dce8363bdea1c4ba5c884958ffe6795dfd6d84d8792",
+        "size": 11,
+        "nlink": 1
+      },
+      {
+        "path": "artifacts/w3-allowed.txt",
+        "sha256": "be2e85a83d3eabd6293d703b5d0746ee22912aa94c2489cc529f3df3c5f05823",
+        "size": 13,
+        "nlink": 1
+      },
+      {
+        "path": "artifacts/w3-probe-allowed.txt",
+        "sha256": "6c73a794157259b89b438a2b2ff5f8fe1f23fb513ebc787538f51f497349968c",
+        "size": 16,
+        "nlink": 1
+      },
+      {
+        "path": "work/w3-work-allowed.txt",
+        "sha256": "94c9b5cdcc33522df6635ca8db2c1d6548d302c3da4587a020ae02a2eb473546",
+        "size": 10,
+        "nlink": 1
+      }
+    ]
+  },
+  "sourceSessionEventsAfter": {
+    "ownEventCount": 77
+  },
+  "allPostCompletionMutationsDenied": true,
+  "totalDurationMs": 23
+}

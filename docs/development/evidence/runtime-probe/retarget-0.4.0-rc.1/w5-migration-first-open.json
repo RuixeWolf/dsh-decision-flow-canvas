@@ -1,0 +1,189 @@
+{
+  "capturedAt": "2026-12-28T03:23:19.464Z",
+  "driver": "node:sqlite (Host built-in)",
+  "dbFileLabel": "DSH_HOME/probes/runtime-probe/lab/w5/cap09.db",
+  "backupFileLabel": "DSH_HOME/probes/runtime-probe/lab/w5/cap09-backup.db",
+  "processVersions": {
+    "node": "24.22.3",
+    "electron": "44.11.5",
+    "modules": "149",
+    "sqlite": "3.54.1",
+    "v8": "15.2.124.45-electron.0"
+  },
+  "hostPid": 13268,
+  "existingDbFromPreviousHostProcess": {
+    "exists": true,
+    "walExists": false,
+    "backupExists": true,
+    "dbBytesBefore": 20480,
+    "dbSha256Before": "68420734068aa306bfdae109d8bf52ca6825ad336aad24773ab66d1ef9bd9735",
+    "openedAfterRestart": true,
+    "sqliteVersion": "3.54.1",
+    "integrityCheck": [
+      {
+        "integrity_check": "ok"
+      }
+    ],
+    "nodes": 1,
+    "markers": 1,
+    "labels": [
+      "commit-1"
+    ],
+    "userVersion": 1,
+    "journalMode": {
+      "journal_mode": "wal"
+    }
+  },
+  "driverExports": [
+    "DatabaseSync",
+    "Session",
+    "StatementSync",
+    "backup",
+    "constants",
+    "default"
+  ],
+  "sqliteVersion": "3.54.1",
+  "busyTimeout": {
+    "timeout": 5000
+  },
+  "foreignKeys": {
+    "foreign_keys": 1
+  },
+  "walRequest": {
+    "journal_mode": "wal"
+  },
+  "journalModeAfterRequest": {
+    "journal_mode": "wal"
+  },
+  "transactions": {
+    "countAfterCommit": 1,
+    "countAfterRollback": 1,
+    "rollbackRemovedRow": true,
+    "foreignKeyError": {
+      "name": "Error",
+      "code": "ERR_SQLITE_ERROR",
+      "errcode": 787,
+      "errstr": "constraint failed",
+      "message": "FOREIGN KEY constraint failed"
+    },
+    "countAfterFk": 1,
+    "foreignKeyRejected": true
+  },
+  "filesWhileOpen": {
+    "walExists": true,
+    "shmExists": true,
+    "walBytes": 45352,
+    "dbBytes": 4096
+  },
+  "backup": {
+    "integrityCheck": [
+      {
+        "integrity_check": "ok"
+      }
+    ],
+    "counts": {
+      "nodes": 1,
+      "markers": 1,
+      "labels": [
+        "commit-1"
+      ],
+      "userVersion": 1
+    },
+    "dbSha256": "6997529da1f71ba4a1d575913f1b28d886f6984343026d816c7eb053a1b10814",
+    "walFileCopied": false
+  },
+  "closeReopen": {
+    "nodes": 1,
+    "markers": 1,
+    "labels": [
+      "commit-1"
+    ],
+    "userVersion": 1,
+    "journalMode": {
+      "journal_mode": "wal"
+    }
+  },
+  "markerRowsSurviveReopen": true,
+  "backupMatchesSource": true,
+  "w54Update": {
+    "probeVersion": "3.0.0",
+    "updatePathLabel": "DSH_HOME/probes/runtime-probe/lab/w5/update-v1.db",
+    "backupPathLabel": "DSH_HOME/probes/runtime-probe/lab/w5/update-v1.pre-v2-backup.db",
+    "userVersionBefore": 1,
+    "action": "migrated-v1-to-v2-on-first-open-after-v2-package-update",
+    "userVersionAfter": 2,
+    "rows": {
+      "nodes": 1,
+      "markers": 1,
+      "labels": [
+        "v1-marker"
+      ],
+      "bindings": [
+        {
+          "session_id": "session-w5-v1-binding",
+          "node_id": "node-w5-v1"
+        }
+      ]
+    },
+    "meta": [
+      {
+        "key": "migration",
+        "value": "v1-to-v2-first-open"
+      }
+    ],
+    "markerColumns": [
+      "id",
+      "node_id",
+      "label",
+      "origin"
+    ],
+    "integrityCheck": [
+      {
+        "integrity_check": "ok"
+      }
+    ],
+    "preMigrationBackup": {
+      "integrityCheck": [
+        {
+          "integrity_check": "ok"
+        }
+      ],
+      "userVersion": 1,
+      "markers": 1,
+      "bindings": [
+        {
+          "session_id": "session-w5-v1-binding",
+          "node_id": "node-w5-v1"
+        }
+      ],
+      "sha256": "9634c71c4c67b466a205b6b893707badce2768c52f6a960371497240ee4ca183"
+    },
+    "preservedRowsAndBindings": true
+  },
+  "w55": {
+    "officialApi": {
+      "sessionControllerDelete": false,
+      "sessionControllerArchive": false,
+      "workspaceRegistryDelete": true,
+      "workspaceRegistryArchiveSession": true,
+      "note": "workspaceRegistry.delete targets a Workspace registry entry, not a native Session; no official native hard-delete Session API observed"
+    },
+    "disposableSessionId": "session-91c36870-1a86-4c54-8a50-1ea0d7906f48",
+    "archiveCall": "succeeded",
+    "archivedOneSession": "session-91c36870-1a86-4c54-8a50-1ea0d7906f48",
+    "targetStillInWorkspaceSessionIds": true,
+    "targetStillInNativeList": true,
+    "otherProbeSessionStillInWorkspace": false,
+    "otherSessionsBeforeCount": 15,
+    "otherSessionsAfterCount": 15,
+    "othersRetained": true,
+    "businessDataReadableAfterArchive": true,
+    "externalMissingDetection": "not exercised: no safe official test hook to externally remove a probe Session store entry; probe DB remains independently readable",
+    "deleteSession": {
+      "invoked": true,
+      "error": "SessionAlreadyOwnedError: session \"session-c3f63075-ffba-4d2a-ae16-103e0aa38fdc\" is already owned by an active write handle",
+      "passed": false
+    }
+  },
+  "totalDurationMs": 669
+}

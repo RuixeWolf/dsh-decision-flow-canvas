@@ -1,0 +1,478 @@
+{
+  "capturedAt": "2026-12-25T10:32:41.547Z",
+  "sessionId": "session-8415ae45-54f5-4909-a7ed-52141ed46955",
+  "workspaceMember": true,
+  "projectionKind": "sequenced",
+  "permissionsBefore": "danger-full-access",
+  "resumedBeforePrompt": true,
+  "resolveErrorBefore": null,
+  "stateBefore": {
+    "cursor": 90,
+    "active": true,
+    "running": false,
+    "queue": [],
+    "pendingInput": []
+  },
+  "eventsBefore": {
+    "cursor": 90,
+    "hasMore": false,
+    "count": 91,
+    "types": [
+      "permission/preset",
+      "sandbox/mode",
+      "approval/policy",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "system/message",
+      "user/message",
+      "user/message",
+      "user/message",
+      "user/message",
+      "request/header",
+      "request/context",
+      "session/title",
+      "session/title-llm-request",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "session/end-seed",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "agent/inbox/spliced",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "user/message",
+      "user/message",
+      "user/message",
+      "request/header",
+      "session/title-llm-request",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "session/title-llm-request",
+      "session/title",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "agent/inbox/spliced",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "session/title-llm-request",
+      "session/title",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "session/title-llm-request",
+      "session/title",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "user/message",
+      "session/title-llm-request",
+      "session/title",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "session/title-llm-request",
+      "assistant/message",
+      "step/end",
+      "turn/end"
+    ]
+  },
+  "longPromptRequestId": "w2c-20261225103241602",
+  "longPromptAccepted": true,
+  "seqBeforeLongPrompt": 93,
+  "cancelTriggerPhase": "prompt-admitted-to-step",
+  "cancelTriggerWaitMs": 318,
+  "promptAdmittedBeforeCancel": true,
+  "cancelAccepted": true,
+  "cancelToIdleMs": 6,
+  "cancelTurn": {
+    "eventCount": 6,
+    "events": [
+      {
+        "type": "step/start",
+        "seq": 94
+      },
+      {
+        "type": "user/message",
+        "seq": 95,
+        "extra": {
+          "textStart": "Synthetic P0 cancel probe. Output the integers from 1 to 600"
+        }
+      },
+      {
+        "type": "session/title-llm-request",
+        "seq": 96
+      },
+      {
+        "type": "assistant/attempt",
+        "seq": 97
+      },
+      {
+        "type": "step/end",
+        "seq": 98
+      },
+      {
+        "type": "turn/end",
+        "seq": 99,
+        "extra": {
+          "reasonKind": "aborted"
+        }
+      }
+    ],
+    "assistantText": "",
+    "assistantInterrupted": false
+  },
+  "afterCancel": {
+    "waitReason": "idle",
+    "running": false,
+    "cursor": 99,
+    "queueLength": 0,
+    "queueEmpty": true
+  },
+  "observeEvent": {
+    "ready": true,
+    "frameCount": 9,
+    "error": null,
+    "frames": [
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 91
+      },
+      {
+        "type": "turn/start",
+        "seq": 92
+      },
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 93
+      },
+      {
+        "type": "step/start",
+        "seq": 94
+      },
+      {
+        "type": "user/message",
+        "seq": 95
+      },
+      {
+        "type": "session/title-llm-request",
+        "seq": 96
+      },
+      {
+        "type": "assistant/attempt",
+        "seq": 97
+      },
+      {
+        "type": "step/end",
+        "seq": 98
+      },
+      {
+        "type": "turn/end",
+        "seq": 99,
+        "extra": {
+          "reasonKind": "aborted"
+        }
+      }
+    ]
+  },
+  "eventsAfterCancel": {
+    "cursor": 99,
+    "count": 100,
+    "types": [
+      "permission/preset",
+      "sandbox/mode",
+      "approval/policy",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "system/message",
+      "user/message",
+      "user/message",
+      "user/message",
+      "user/message",
+      "request/header",
+      "request/context",
+      "session/title",
+      "session/title-llm-request",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "session/end-seed",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "agent/inbox/spliced",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "user/message",
+      "user/message",
+      "user/message",
+      "request/header",
+      "session/title-llm-request",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "session/title-llm-request",
+      "session/title",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "agent/inbox/spliced",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "session/title-llm-request",
+      "session/title",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "session/title-llm-request",
+      "session/title",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "user/message",
+      "session/title-llm-request",
+      "session/title",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "session/title-llm-request",
+      "assistant/message",
+      "step/end",
+      "turn/end",
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "session/title-llm-request",
+      "assistant/attempt",
+      "step/end",
+      "turn/end"
+    ],
+    "turnEnds": [
+      {
+        "type": "turn/end",
+        "seq": 18,
+        "extra": {
+          "reasonKind": "completed"
+        }
+      },
+      {
+        "type": "turn/end",
+        "seq": 24,
+        "extra": {
+          "reasonKind": "aborted"
+        }
+      },
+      {
+        "type": "turn/end",
+        "seq": 37,
+        "extra": {
+          "reasonKind": "completed"
+        }
+      },
+      {
+        "type": "turn/end",
+        "seq": 46,
+        "extra": {
+          "reasonKind": "completed"
+        }
+      },
+      {
+        "type": "turn/end",
+        "seq": 51,
+        "extra": {
+          "reasonKind": "aborted"
+        }
+      },
+      {
+        "type": "turn/end",
+        "seq": 61,
+        "extra": {
+          "reasonKind": "completed"
+        }
+      },
+      {
+        "type": "turn/end",
+        "seq": 70,
+        "extra": {
+          "reasonKind": "completed"
+        }
+      },
+      {
+        "type": "turn/end",
+        "seq": 81,
+        "extra": {
+          "reasonKind": "completed"
+        }
+      },
+      {
+        "type": "turn/end",
+        "seq": 90,
+        "extra": {
+          "reasonKind": "completed"
+        }
+      },
+      {
+        "type": "turn/end",
+        "seq": 99,
+        "extra": {
+          "reasonKind": "aborted"
+        }
+      }
+    ],
+    "userMessageTexts": [
+      "Synthetic P0 runtime probe check. Reply with exactly PROBE_OK and do not call any tools.",
+      "Synthetic P0 cancel probe. Output the integers from 1 to 600 in order, one integer per lin",
+      "Synthetic P0 post-cancel resume check. Reply with exactly PROBE_OK and do not call any too",
+      "Synthetic P0 cancel probe. Output the integers from 1 to 600 in order, one integer per lin",
+      "Synthetic P0 post-cancel resume check. Reply with exactly PROBE_OK and do not call any too",
+      "Synthetic P0 cancel probe. Output the integers from 1 to 600 in order, one integer per lin",
+      "Synthetic P0 post-cancel resume check. Reply with exactly PROBE_OK and do not call any too",
+      "Synthetic P0 cancel probe. Output the integers from 1 to 600 in order, one integer per lin"
+    ]
+  },
+  "postCancelPrompt": {
+    "requestId": "w2r-20261225103242112",
+    "accepted": true,
+    "waitReason": "idle",
+    "running": false,
+    "cursorAfterCancel": 99,
+    "newEvents": [
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 100
+      },
+      {
+        "type": "turn/start",
+        "seq": 101
+      },
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 102
+      },
+      {
+        "type": "step/start",
+        "seq": 103
+      },
+      {
+        "type": "user/message",
+        "seq": 104,
+        "extra": {
+          "textStart": "Synthetic P0 post-cancel resume check. Reply with exactly PR"
+        }
+      },
+      {
+        "type": "session/title-llm-request",
+        "seq": 105
+      },
+      {
+        "type": "session/title",
+        "seq": 106
+      },
+      {
+        "type": "assistant/message",
+        "seq": 107,
+        "extra": {
+          "interrupted": false,
+          "textLength": 8,
+          "textStart": "PROBE_OK"
+        }
+      },
+      {
+        "type": "step/end",
+        "seq": 108
+      },
+      {
+        "type": "turn/end",
+        "seq": 109,
+        "extra": {
+          "reasonKind": "completed"
+        }
+      }
+    ],
+    "newAssistantText": "PROBE_OK",
+    "newTurnEnds": [
+      {
+        "type": "turn/end",
+        "seq": 109,
+        "extra": {
+          "reasonKind": "completed"
+        }
+      }
+    ]
+  },
+  "stateAfter": {
+    "cursor": 109,
+    "active": true,
+    "running": false,
+    "queue": [],
+    "pendingInput": []
+  },
+  "totalDurationMs": 3813
+}

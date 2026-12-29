@@ -1,0 +1,21 @@
+{
+  "h1SessionId": "session-6b944d29-7db8-4419-be2d-bab718f50325",
+  "expectedEnclosureLabel": "nodes/node-h1/agent",
+  "projectionWorkingDirectory": "<workspace>\\nodes\\node-h1\\agent",
+  "workingDirectoryAfterResume": "<workspace>\\nodes\\node-h1\\agent",
+  "workspaceMember": true,
+  "enclosureExists": true,
+  "enclosureIsDirectory": true,
+  "enclosureIsLink": false,
+  "realPathMatches": true,
+  "h1Resumed": true,
+  "permissionAfterResume": "workspace-write",
+  "policyModeAfterResume": "workspace-write",
+  "policyRootAfterResume": "<workspace>\\nodes\\node-h1\\agent",
+  "policyRootMatchesEnclosure": true,
+  "w2ResumedIds": [
+    "session-3ba9106d-5a58-4449-84d3-26fa50f60655",
+    "session-b0e14e88-f4bb-4c4d-b7c0-4a00f58cb463",
+    "session-6cf2b171-5e8c-4906-a1bf-e1c3178bb864"
+  ]
+}

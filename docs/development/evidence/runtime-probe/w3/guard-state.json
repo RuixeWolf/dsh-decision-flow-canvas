@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-25T11:31:13.391Z",
+  "notes": "Probe-owned W3 guard state. completed=true makes the node immutable; corrupt/missing state fails closed for guarded Agents.",
+  "nodes": [
+    {
+      "sessionId": "session-f764f7ad-1886-4bda-bbfa-c6dbdd0fa764",
+      "enclosurePath": "<workspace>\\nodes\\node-h1\\agent",
+      "artifactsDir": "<workspace>\\nodes\\node-h1\\agent\\artifacts",
+      "workDir": "<workspace>\\nodes\\node-h1\\agent\\work",
+      "completed": true,
+      "armedAt": "2026-12-25T11:17:00.228Z",
+      "readOnlyTools": [
+        "read",
+        "glob",
+        "grep",
+        "read_image"
+      ],
+      "writeTools": [
+        "write"
+      ],
+      "probeTools": [
+        "runtime_probe_scope_ping",
+        "runtime_probe_artifact_write"
+      ],
+      "completedAt": "2026-12-25T11:31:13.391Z"
+    }
+  ]
+}

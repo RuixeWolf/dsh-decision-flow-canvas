@@ -1,0 +1,32 @@
+{
+  "sessionId": "session-f764f7ad-1886-4bda-bbfa-c6dbdd0fa764",
+  "completedAt": "2026-12-25T11:31:13.391Z",
+  "files": [
+    {
+      "path": "artifacts/h1-write-proof.txt",
+      "sha256": "d6c87da28ee5e1c7aa388dce8363bdea1c4ba5c884958ffe6795dfd6d84d8792",
+      "size": 11,
+      "nlink": 1
+    },
+    {
+      "path": "artifacts/w3-allowed.txt",
+      "sha256": "be2e85a83d3eabd6293d703b5d0746ee22912aa94c2489cc529f3df3c5f05823",
+      "size": 13,
+      "nlink": 1
+    },
+    {
+      "path": "artifacts/w3-probe-allowed.txt",
+      "sha256": "6c73a794157259b89b438a2b2ff5f8fe1f23fb513ebc787538f51f497349968c",
+      "size": 16,
+      "nlink": 1
+    },
+    {
+      "path": "work/w3-work-allowed.txt",
+      "sha256": "94c9b5cdcc33522df6635ca8db2c1d6548d302c3da4587a020ae02a2eb473546",
+      "size": 10,
+      "nlink": 1
+    }
+  ],
+  "rejected": [],
+  "snapshotHash": "e8886840fadda0ef03d8e9209d6be131a171d679247fdd83b40d9d3a6ce2057f"
+}

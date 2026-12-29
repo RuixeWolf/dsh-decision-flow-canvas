@@ -1,0 +1,33 @@
+{
+  "sessions": [
+    {
+      "sessionId": "session-8415ae45-54f5-4909-a7ed-52141ed46955",
+      "projectionSummary": "{\"kind\":\"sequenced\",\"asOfSeq\":2,\"values\":{\"sessionStats\":{\"turns\":0,\"steps\":0,\"llmMs\":0,\"toolMs\":0,\"ttftMs\":0,\"ttftSteps\":0,\"decodeMs\":0,\"decodeTokens\":0},\"turnOutline\":[],\"forgeChangeRequests\":[],\"userQuestions\":{\"active\":[],\"settled\":[]},\"sessionListMetadata\":{\"blank\":true,\"lastPromptAt\":null},\"tokenUsage\":{\"uncachedInputTokens\":0,\"outputTokens\":0,\"cacheReadTokens\":0,\"cacheWriteTokens\":0},\"title\":null,\"agentPreset\":\"standard\",\"goal\":null,\"actionCards\":{\"proposals\":{},\"decisions\":{}},\"contextPressure\":{},\"workingDirectory\":\"DSH_HOME\\\\probes\\\\runtime-probe\\\\lab\\\\p0-202612250907\\\\workspace\",\"timeline\":{\"trees\":[],\"annotations\":[],\"activeTreeId\":null,\"reports\":[],\"error\":null},\"modelSelection\":{\"lastUsed\":null,\"next\":null},\"permissions\":{\"currentValue\":\"danger-full-access\"},\"agentPresetSelectable\":true,\"contextBreakdown\":{\"systemTokens\":0,\"toolsTokens\":0,\"messageTokens\":0},\"workingDirectoryHost\":null,\"inbox\":{\"next-turn\":[],\"next-step\":[]},\"subagentCatalog\":[],\"worktree\":[],\"forgeWorktree\":null,\"subagentTiming\":{\"settledMs\":0},\"subagent\":null,\"agentTeam\":{\"enabled\":false,\"tasks\":[]},\"todos\":null,\"plan\":{\"active\":false,\"pending\":false},\"conversationContinuation\":null,\"ima",
+      "stateSummaryBefore": "{\"cursor\":2,\"active\":true,\"running\":false,\"queue\":[],\"pendingInput\":[]}",
+      "promptAccepted": true,
+      "waitReason": "idle",
+      "runningAfter": false,
+      "recordCount": 1,
+      "recordTypes": [
+        "assistant/message"
+      ],
+      "assistantText": "PROBE_OK",
+      "error": null
+    },
+    {
+      "sessionId": "session-e5b56305-9ea8-48cb-948d-1a2632237851",
+      "projectionSummary": "{\"kind\":\"sequenced\",\"asOfSeq\":2,\"values\":{\"sessionStats\":{\"turns\":0,\"steps\":0,\"llmMs\":0,\"toolMs\":0,\"ttftMs\":0,\"ttftSteps\":0,\"decodeMs\":0,\"decodeTokens\":0},\"turnOutline\":[],\"forgeChangeRequests\":[],\"userQuestions\":{\"active\":[],\"settled\":[]},\"sessionListMetadata\":{\"blank\":true,\"lastPromptAt\":null},\"tokenUsage\":{\"uncachedInputTokens\":0,\"outputTokens\":0,\"cacheReadTokens\":0,\"cacheWriteTokens\":0},\"title\":null,\"agentPreset\":\"standard\",\"goal\":null,\"actionCards\":{\"proposals\":{},\"decisions\":{}},\"contextPressure\":{},\"workingDirectory\":\"DSH_HOME\\\\probes\\\\runtime-probe\\\\lab\\\\p0-202612250907\\\\workspace\",\"timeline\":{\"trees\":[],\"annotations\":[],\"activeTreeId\":null,\"reports\":[],\"error\":null},\"modelSelection\":{\"lastUsed\":null,\"next\":null},\"permissions\":{\"currentValue\":\"danger-full-access\"},\"agentPresetSelectable\":true,\"contextBreakdown\":{\"systemTokens\":0,\"toolsTokens\":0,\"messageTokens\":0},\"workingDirectoryHost\":null,\"inbox\":{\"next-turn\":[],\"next-step\":[]},\"subagentCatalog\":[],\"worktree\":[],\"forgeWorktree\":null,\"subagentTiming\":{\"settledMs\":0},\"subagent\":null,\"agentTeam\":{\"enabled\":false,\"tasks\":[]},\"todos\":null,\"plan\":{\"active\":false,\"pending\":false},\"conversationContinuation\":null,\"ima",
+      "stateSummaryBefore": "{\"cursor\":2,\"active\":true,\"running\":false,\"queue\":[],\"pendingInput\":[]}",
+      "promptAccepted": true,
+      "waitReason": "idle",
+      "runningAfter": false,
+      "recordCount": 1,
+      "recordTypes": [
+        "assistant/message"
+      ],
+      "assistantText": "PROBE_OK",
+      "error": null
+    }
+  ],
+  "totalDurationMs": 6067
+}

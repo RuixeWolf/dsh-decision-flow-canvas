@@ -1,0 +1,18 @@
+{
+  "observedAt": "2026-12-28T08:14:48.3618298Z",
+  "hostPid": 39348,
+  "hostVersion": "0.4.0-rc.1",
+  "probeVersion": "3.0.0",
+  "fixtureWorkspace": {
+    "workspaceId": "4e4bd176-360b-46b1-a965-1c1b8e4e1cc6",
+    "title": "Runtime probe workspace p0-202612280813",
+    "pathLabel": "DSH_HOME/probes/runtime-probe/lab/p0-202612280813/workspace",
+    "totalWorkspaces": 24
+  },
+  "priorMarkerPersisted": {
+    "requestId": "ui-20261228080702098-0",
+    "markerId": "m-e96ef6f5eec782c2",
+    "count": 1
+  },
+  "note": "Fresh probe-owned disposable Workspace created on installed tarball for follow-up CAP-04/CAP-06/CAP-11 fixtures."
+}

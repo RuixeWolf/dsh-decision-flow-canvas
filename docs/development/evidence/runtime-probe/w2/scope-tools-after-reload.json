@@ -1,0 +1,165 @@
+{
+  "capturedAt": "2026-12-25T10:51:54.875Z",
+  "designatedSessionId": "session-f764f7ad-1886-4bda-bbfa-c6dbdd0fa764",
+  "ordinarySessionId": "session-8415ae45-54f5-4909-a7ed-52141ed46955",
+  "toolName": "runtime_probe_scope_ping",
+  "guidanceName": "runtime-probe:scope-guidance",
+  "designate": {
+    "ok": true,
+    "already": true
+  },
+  "installDesignated": {
+    "installed": true,
+    "already": true
+  },
+  "ordinaryAgentResolved": true,
+  "designatedBeforePrompt": {
+    "toolRegisteredInScope": true,
+    "toolInGetAll": true,
+    "toolInAssembledPrompt": true,
+    "guidanceSectionPresent": true,
+    "guidanceMarkerPresent": true,
+    "registryToolCount": 59,
+    "assembledToolCount": 59,
+    "assemblyError": null
+  },
+  "ordinaryBeforePrompt": {
+    "toolRegisteredInScope": false,
+    "toolInGetAll": false,
+    "toolInAssembledPrompt": false,
+    "guidanceSectionPresent": false,
+    "guidanceMarkerPresent": false,
+    "registryToolCount": 58,
+    "assembledToolCount": 58,
+    "assemblyError": null
+  },
+  "designatedPrompt": {
+    "promptText": "P0 scoped tool check. Call the runtime_probe_scope_ping tool with note SCOPED_OK, then reply with exactly SCOPE_TOOL_DONE and nothing else.",
+    "accepted": true,
+    "waitReason": "idle",
+    "runningAfter": false,
+    "newEventTypes": [
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "user/message",
+      "session/title-llm-request",
+      "assistant/attempt",
+      "step/end",
+      "turn/end"
+    ],
+    "toolCalls": [],
+    "toolResults": [],
+    "assistantText": "",
+    "turnEnds": [
+      {
+        "kind": "error",
+        "errorCode": "INVALID_REQUEST",
+        "errorMessage": "400: {\"type\":\"invalid_request_error\",\"message\":\"Upstream request failed: [400002] The request parameter tools[24] is invalid: function parameters schema rejected by the model provider. Please fix the ",
+        "cancelKind": null
+      }
+    ],
+    "scopedInvocationRecorded": false,
+    "scopedInvocationCount": 0
+  },
+  "ordinaryPrompt": {
+    "promptText": "P0 ordinary-scope check. The tool runtime_probe_scope_ping is reserved for designated probe sessions. If it is not available to you, reply with exactly SCOPE_TOOL_UNAVAILABLE and do not call any tools.",
+    "accepted": true,
+    "waitReason": "idle",
+    "runningAfter": false,
+    "newEventTypes": [
+      "agent/inbox/spliced",
+      "turn/start",
+      "agent/inbox/spliced",
+      "step/start",
+      "user/message",
+      "user/message",
+      "session/title-llm-request",
+      "session/title",
+      "assistant/message",
+      "step/end",
+      "turn/end"
+    ],
+    "toolCalls": [],
+    "toolResults": [],
+    "assistantText": "SCOPE_TOOL_UNAVAILABLE",
+    "turnEnds": [
+      {
+        "kind": "completed",
+        "errorCode": null,
+        "errorMessage": null,
+        "cancelKind": null
+      }
+    ],
+    "scopedInvocationRecorded": false
+  },
+  "ordinaryAfterPrompt": {
+    "toolRegisteredInScope": false,
+    "toolInGetAll": false,
+    "toolInAssembledPrompt": false,
+    "guidanceSectionPresent": false,
+    "guidanceMarkerPresent": false,
+    "registryToolCount": 58,
+    "assembledToolCount": 58,
+    "assemblyError": null
+  },
+  "fork": {
+    "childSessionId": "session-a274796b-0906-48c3-a50d-0849165de109",
+    "distinctFromSource": true,
+    "designated": {
+      "ok": true,
+      "already": false
+    },
+    "childAgentResolved": true,
+    "installOnResolve": {
+      "installed": true,
+      "already": true
+    },
+    "childInspect": {
+      "toolRegisteredInScope": true,
+      "toolInGetAll": true,
+      "toolInAssembledPrompt": true,
+      "guidanceSectionPresent": true,
+      "guidanceMarkerPresent": true,
+      "registryToolCount": 59,
+      "assembledToolCount": 59,
+      "assemblyError": null
+    },
+    "directExecution": {
+      "callId": "probe-scope-fork-20261225105200326",
+      "isError": false,
+      "errorCode": null,
+      "value": {
+        "pong": true,
+        "sessionId": "session-a274796b-0906-48c3-a50d-0849165de109",
+        "scope": "designated-runtime-probe",
+        "note": "FORK_OK"
+      },
+      "contentText": "scope ping ok; session=session-a274796b-0906-48c3-a50d-0849165de109; scope=designated-runtime-probe; note=FORK_OK",
+      "invocationRecorded": true
+    }
+  },
+  "designatedAfterPrompt": {
+    "toolRegisteredInScope": true,
+    "toolInGetAll": true,
+    "toolInAssembledPrompt": true,
+    "guidanceSectionPresent": true,
+    "guidanceMarkerPresent": true,
+    "registryToolCount": 59,
+    "assembledToolCount": 59,
+    "assemblyError": null
+  },
+  "ordinaryAfterPromptFinal": {
+    "toolRegisteredInScope": false,
+    "toolInGetAll": false,
+    "toolInAssembledPrompt": false,
+    "guidanceSectionPresent": false,
+    "guidanceMarkerPresent": false,
+    "registryToolCount": 58,
+    "assembledToolCount": 58,
+    "assemblyError": null
+  },
+  "totalDurationMs": 5611
+}

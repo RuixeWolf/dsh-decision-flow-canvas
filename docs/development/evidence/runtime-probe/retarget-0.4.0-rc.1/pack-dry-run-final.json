@@ -1,0 +1,246 @@
+{
+  "@local/dsh-decision-flow-canvas-runtime-probe": {
+    "id": "@local/dsh-decision-flow-canvas-runtime-probe@3.0.0",
+    "name": "@local/dsh-decision-flow-canvas-runtime-probe",
+    "version": "3.0.0",
+    "size": 276128,
+    "unpackedSize": 1539018,
+    "shasum": "f10d96993b649979010dc494657c9ceedd3824d1",
+    "integrity": "sha512-K3cyO2Oyb9Foar3HXlLDALr/UJwsWBiTxMiPcjQ4Lt9rMkgFG+BsevsmWHxw5aNcuM95dDt5ctxTMLMWgtkboA==",
+    "filename": "local-dsh-decision-flow-canvas-runtime-probe-3.0.0.tgz",
+    "files": [
+      {
+        "path": "README.md",
+        "size": 745,
+        "mode": 420
+      },
+      {
+        "path": "cordis.patch.yml",
+        "size": 111,
+        "mode": 420
+      },
+      {
+        "path": "icon.svg",
+        "size": 357,
+        "mode": 420
+      },
+      {
+        "path": "lib/client.js",
+        "size": 832865,
+        "mode": 420
+      },
+      {
+        "path": "lib/index.d.ts",
+        "size": 5913,
+        "mode": 420
+      },
+      {
+        "path": "lib/index.js",
+        "size": 46400,
+        "mode": 420
+      },
+      {
+        "path": "lib/lab/guard.d.ts",
+        "size": 3722,
+        "mode": 420
+      },
+      {
+        "path": "lib/lab/guard.js",
+        "size": 27301,
+        "mode": 420
+      },
+      {
+        "path": "lib/lab/index.d.ts",
+        "size": 519,
+        "mode": 420
+      },
+      {
+        "path": "lib/lab/index.js",
+        "size": 4499,
+        "mode": 420
+      },
+      {
+        "path": "lib/lab/scope.d.ts",
+        "size": 3352,
+        "mode": 420
+      },
+      {
+        "path": "lib/lab/scope.js",
+        "size": 31952,
+        "mode": 420
+      },
+      {
+        "path": "lib/lab/util.d.ts",
+        "size": 2072,
+        "mode": 420
+      },
+      {
+        "path": "lib/lab/util.js",
+        "size": 4728,
+        "mode": 420
+      },
+      {
+        "path": "lib/lab/w2.d.ts",
+        "size": 1343,
+        "mode": 420
+      },
+      {
+        "path": "lib/lab/w2.js",
+        "size": 33366,
+        "mode": 420
+      },
+      {
+        "path": "lib/lab/w3.d.ts",
+        "size": 2772,
+        "mode": 420
+      },
+      {
+        "path": "lib/lab/w3.js",
+        "size": 51908,
+        "mode": 420
+      },
+      {
+        "path": "lib/lab/w4.d.ts",
+        "size": 258,
+        "mode": 420
+      },
+      {
+        "path": "lib/lab/w4.js",
+        "size": 38771,
+        "mode": 420
+      },
+      {
+        "path": "lib/lab/w5.d.ts",
+        "size": 179,
+        "mode": 420
+      },
+      {
+        "path": "lib/lab/w5.js",
+        "size": 23058,
+        "mode": 420
+      },
+      {
+        "path": "lib/lab/w5files.d.ts",
+        "size": 182,
+        "mode": 420
+      },
+      {
+        "path": "lib/lab/w5files.js",
+        "size": 22004,
+        "mode": 420
+      },
+      {
+        "path": "lib/typert.host.d.ts",
+        "size": 123,
+        "mode": 420
+      },
+      {
+        "path": "lib/typert.host.js",
+        "size": 45561,
+        "mode": 420
+      },
+      {
+        "path": "lib/typert.remote-client.d.ts",
+        "size": 3424,
+        "mode": 420
+      },
+      {
+        "path": "lib/typert.remote-client.d.ts.map",
+        "size": 410,
+        "mode": 420
+      },
+      {
+        "path": "lib/typert.remote-client.js",
+        "size": 32863,
+        "mode": 420
+      },
+      {
+        "path": "lib/types.d.ts",
+        "size": 5374,
+        "mode": 420
+      },
+      {
+        "path": "lib/types.js",
+        "size": 247,
+        "mode": 420
+      },
+      {
+        "path": "locale/en.json",
+        "size": 313,
+        "mode": 420
+      },
+      {
+        "path": "locale/zh.json",
+        "size": 307,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 1672,
+        "mode": 420
+      },
+      {
+        "path": "src/client-entry.js",
+        "size": 32393,
+        "mode": 420
+      },
+      {
+        "path": "src/index.ts",
+        "size": 42438,
+        "mode": 420
+      },
+      {
+        "path": "src/lab/guard.ts",
+        "size": 26198,
+        "mode": 420
+      },
+      {
+        "path": "src/lab/index.ts",
+        "size": 4468,
+        "mode": 420
+      },
+      {
+        "path": "src/lab/scope.ts",
+        "size": 31248,
+        "mode": 420
+      },
+      {
+        "path": "src/lab/util.ts",
+        "size": 4946,
+        "mode": 420
+      },
+      {
+        "path": "src/lab/w2.ts",
+        "size": 34044,
+        "mode": 420
+      },
+      {
+        "path": "src/lab/w3.ts",
+        "size": 50742,
+        "mode": 420
+      },
+      {
+        "path": "src/lab/w4.ts",
+        "size": 36895,
+        "mode": 420
+      },
+      {
+        "path": "src/lab/w5.ts",
+        "size": 20792,
+        "mode": 420
+      },
+      {
+        "path": "src/lab/w5files.ts",
+        "size": 21083,
+        "mode": 420
+      },
+      {
+        "path": "src/types.ts",
+        "size": 5100,
+        "mode": 420
+      }
+    ],
+    "entryCount": 46,
+    "bundled": []
+  }
+}

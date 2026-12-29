@@ -1,0 +1,29 @@
+{
+  "savedAt": "2026-12-25T09:33:20.830Z",
+  "workspaceId": "7c544b67-8eba-48cb-8ca8-7a11a48b452d",
+  "workspacePath": "DSH_HOME\\probes\\runtime-probe\\lab\\p0-202612250907\\workspace",
+  "sessionId": "session-f764f7ad-1886-4bda-bbfa-c6dbdd0fa764",
+  "enclosurePath": "DSH_HOME\\probes\\runtime-probe\\lab\\p0-202612250907\\workspace\\nodes\\node-h1\\agent",
+  "w2SessionIds": [
+    "session-f764f7ad-1886-4bda-bbfa-c6dbdd0fa764",
+    "session-8415ae45-54f5-4909-a7ed-52141ed46955",
+    "session-e5b56305-9ea8-48cb-948d-1a2632237851"
+  ],
+  "result": {
+    "sessionId": "session-f764f7ad-1886-4bda-bbfa-c6dbdd0fa764",
+    "workspaceId": "7c544b67-8eba-48cb-8ca8-7a11a48b452d",
+    "enclosureLabel": "nodes/node-h1/agent",
+    "workingDirectoryAfter": "<workspace>\\nodes\\node-h1\\agent",
+    "inWorkspace": true,
+    "agentPreset": "standard",
+    "nodeDirectories": [
+      "agent/artifacts",
+      "agent/work",
+      "inputs",
+      "handoff",
+      ".staging",
+      "snapshots"
+    ],
+    "restartRequired": true
+  }
+}
