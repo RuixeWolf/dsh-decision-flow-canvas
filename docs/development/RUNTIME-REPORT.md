@@ -1,6 +1,6 @@
 # P0 运行时兼容性报告（DSH Desktop `0.4.0-rc.1`；含 `0.3.0-rc.5` 历史基线）
 
-> **最终状态（2026-12-28，用户授权重定向到 `0.4.0-rc.1`）**：`runtime-probe` 全部 37 项任务已在 `0.4.0-rc.1` 目标上完成并勾选；最终构建探针 `3.0.0`（实际 tarball 安装与卸载验证通过）、最终矩阵与 **NO-GO（不开始 P1）** 见文末“附：`0.4.0-rc.1` 重定向验证记录”及 W6 段。探针已按用户批准卸载并清理，仓库保留源码、测试与脱敏证据。**从下一段至“附”之前的全部 `0.3.0-rc.5` 内容仅作历史基线，不得作为 `0.4.0-rc.1` 的通过证据。** 最新观测：[evidence/runtime-probe/retarget-0.4.0-rc.1/observations.md](evidence/runtime-probe/retarget-0.4.0-rc.1/observations.md)。
+> **最终状态（2026-12-29，对账更新）**：`runtime-probe` 全部任务已在 `0.4.0-rc.1` 目标上完成并归档（归档副本见 `openspec/changes/archive/2026-12-28-runtime-probe/`）；技术矩阵保持如实披露：CAP-06/07/10/11/12 等仍为 partial 或未闭合，未把任何 partial 写成 yes。用户已明确接受 CAP-06/07 残余限制、CAP-10 现状及最终残余限制后，P0 治理结论重评为 **GO（带明示限制，不是全能力无保留通过）**，并授权以库级基础推进 P1（`foundation-domain-contracts` 等；不含可安装 Cordis 插件、Remote API 或 UI）。此前旧的不开始 P1 建议只保留为历史过程记录，不再代表当前治理结论；`0.3.0-rc.5` 及更早内容仅为历史基线，不得作为 `0.4.0-rc.1` 的通过证据。最终构建探针 `3.0.0`（实际 tarball 安装与卸载验证通过）与初始矩阵见文末“附：`0.4.0-rc.1` 重定向验证记录”及 W6 段；探针已按用户批准卸载并清理，仓库保留源码、测试与脱敏证据。最新观测：[evidence/runtime-probe/retarget-0.4.0-rc.1/observations.md](evidence/runtime-probe/retarget-0.4.0-rc.1/observations.md)。
 
 > 状态（2026-12-25 20:05）：**进行中；Desktop 已于 19:48 冷重启（新 GUI 端口 37666）并完成重启复核：
 > 19:50:42Z `w3-verify-completed` 显示 `previouslyCompleted:true`、写/执行/探针工具全拒绝、读仍

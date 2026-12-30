@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "fixture": "workflow-v1.sqlite",
+  "generatedBy": "scripts/generate-workflow-v1-fixture.mjs",
+  "migration": {
+    "version": 1,
+    "name": "001_core",
+    "checksum": "1244fc3549a7f8be89d02f9083927a7ea11b9a81381bbf924034d6fd8f9e4c9f"
+  },
+  "applicationId": 1145455447,
+  "userVersion": 1,
+  "generatedOn": "2026-12-29",
+  "fileSha256": "93b67592da06ad59f31fb7c71ba4eb7bfe7c99b358c09294f24150e2f71cb204",
+  "rowCounts": {
+    "schema_migrations": 1,
+    "workflows": 1,
+    "stages": 1,
+    "candidate_groups": 1,
+    "nodes": 2,
+    "snapshots": 1,
+    "operations": 1,
+    "audit_events": 1
+  },
+  "dataDigest": "383918a03160acf00efac055d78928c58305a411aa863325bf0448ec50b290ff",
+  "seeded": {
+    "schema_migrations": [
+      {
+        "version": 1,
+        "name": "001_core",
+        "checksum": "1244fc3549a7f8be89d02f9083927a7ea11b9a81381bbf924034d6fd8f9e4c9f",
+        "applied_at": "2026-12-01T00:00:00.000Z"
+      }
+    ],
+    "workflows": [
+      {
+        "id": "00000000-0000-4000-8000-000000000101",
+        "workspace_id": "fixture-workspace",
+        "title": "P1 v1 fixture workflow",
+        "description": "Synthetic pre-integrity schema fixture for migration tests",
+        "template_snapshot_json": "{\"schemaVersion\":1}",
+        "implementation_mode": "manual",
+        "acceptance_mode": "manual",
+        "lifecycle": "active",
+        "archived_at": null,
+        "revision": 3,
+        "created_at": "2026-12-01T00:00:00.000Z",
+        "updated_at": "2026-12-01T00:00:00.000Z"
+      }
+    ],
+    "stages": [
+      {
+        "id": "00000000-0000-4000-8000-000000000102",
+        "workflow_id": "00000000-0000-4000-8000-000000000101",
+        "name": "Discovery",
+        "order_index": 0,
+        "goal": "Find a workable approach",
+        "suggested_task": "Explore options",
+        "constraints_json": "[\"synthetic-only\"]"
+      }
+    ],
+    "candidate_groups": [
+      {
+        "id": "00000000-0000-4000-8000-000000000103",
+        "workflow_id": "00000000-0000-4000-8000-000000000101",
+        "parent_node_id": null,
+        "stage_id": "00000000-0000-4000-8000-000000000102",
+        "task_title": "Fixture root task",
+        "preferred_node_id": "00000000-0000-4000-8000-000000000104",
+        "revision": 0,
+        "created_at": "2026-12-01T00:00:00.000Z",
+        "updated_at": "2026-12-01T00:00:00.000Z"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "00000000-0000-4000-8000-000000000104",
+        "workflow_id": "00000000-0000-4000-8000-000000000101",
+        "group_id": "00000000-0000-4000-8000-000000000103",
+        "stage_id": "00000000-0000-4000-8000-000000000102",
+        "parent_node_id": null,
+        "source_node_id": null,
+        "native_session_id": "fixture-session-root",
+        "native_fork_ref_json": null,
+        "title": "Fixture root node",
+        "goal": "Analyze the synthetic request",
+        "constraints_json": "[\"synthetic-only\"]",
+        "copy_mode": "root",
+        "phase": "analyzing",
+        "health": "ok",
+        "archived_at": null,
+        "revision": 2,
+        "resume_phase": null,
+        "failed_from": null,
+        "implementation_mode_override": null,
+        "acceptance_mode_override": null,
+        "created_at": "2026-12-01T00:00:00.000Z",
+        "updated_at": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000105",
+        "workflow_id": "00000000-0000-4000-8000-000000000101",
+        "group_id": "00000000-0000-4000-8000-000000000103",
+        "stage_id": "00000000-0000-4000-8000-000000000102",
+        "parent_node_id": null,
+        "source_node_id": "00000000-0000-4000-8000-000000000104",
+        "native_session_id": null,
+        "native_fork_ref_json": null,
+        "title": "Fixture compact copy",
+        "goal": "Keep a second synthetic candidate",
+        "constraints_json": "[]",
+        "copy_mode": "compact",
+        "phase": "draft",
+        "health": "ok",
+        "archived_at": null,
+        "revision": 0,
+        "resume_phase": null,
+        "failed_from": null,
+        "implementation_mode_override": null,
+        "acceptance_mode_override": null,
+        "created_at": "2026-12-01T00:00:00.000Z",
+        "updated_at": "2026-12-01T00:00:00.000Z"
+      }
+    ],
+    "snapshots": [
+      {
+        "id": "00000000-0000-4000-8000-000000000106",
+        "node_id": "00000000-0000-4000-8000-000000000104",
+        "type": "checkpoint",
+        "node_revision": 2,
+        "payload_json": "{\"summary\":\"synthetic checkpoint\",\"step\":1}",
+        "hash": "26422b15afd6f39b643330c8239eceddecce8b3d9aac49930a989a37d88e060e",
+        "created_at": "2026-12-01T00:00:00.000Z"
+      }
+    ],
+    "operations": [
+      {
+        "id": "00000000-0000-4000-8000-000000000107",
+        "idempotency_key": "fixture-operation-1",
+        "kind": "fixture_operation",
+        "workflow_id": "00000000-0000-4000-8000-000000000101",
+        "node_id": "00000000-0000-4000-8000-000000000104",
+        "state": "succeeded",
+        "revision": 2,
+        "request_digest": "ffbc2dfc402782325da71132100e74ff511d1585dd80e4ea196ed4bcace3fef2",
+        "payload_json": "{\"request\":{\"fixture\":true},\"callMarker\":\"dfc:fixture_operation:00000000-0000-4000-8000-000000000107\"}",
+        "result_json": "{\"ok\":true}",
+        "owned_resources_json": "[]",
+        "native_ref": "fixture-session-root",
+        "last_error_code": null,
+        "last_error_json": null,
+        "created_at": "2026-12-01T00:00:00.000Z",
+        "updated_at": "2026-12-01T00:00:00.000Z"
+      }
+    ],
+    "audit_events": [
+      {
+        "id": "00000000-0000-4000-8000-000000000108",
+        "workflow_id": "00000000-0000-4000-8000-000000000101",
+        "node_id": "00000000-0000-4000-8000-000000000104",
+        "operation_id": "00000000-0000-4000-8000-000000000107",
+        "actor": "fixture-generator",
+        "action": "fixture_seeded",
+        "before_ref": null,
+        "after_ref": "seeded",
+        "details_json": "{\"synthetic\":true}",
+        "timestamp": "2026-12-01T00:00:00.000Z"
+      }
+    ]
+  }
+}

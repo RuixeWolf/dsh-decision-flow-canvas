@@ -4,31 +4,33 @@
 
 ## 里程碑
 
-| 阶段 | 目标/建议 change slug | 前置 | 验收出口 |
-|---|---|---|---|
-| P0 | runtime-probe | 无 | 真机能力报告、最小插件安装、核心 CAP 通过 |
-| P1 | foundation-storage | P0 | 领域/SQLite/迁移/文件/adapter 基础、测试夹具 |
-| P2 | workflow-board-sessions | P1 | Workflows、原生 Session 创建、画布与详情/导航 |
-| P3 | structured-decisions | P2 | 自研结构化决策、批次、恢复、继承模型 |
-| P4 | implementation-acceptance | P3 | 双门禁、独立产物、交接、冻结及恢复 |
-| P5 | branch-inherit-compare | P4 | 两类复制、严格子级、候选组、决策/产物对比 |
-| P6 | templates-lifecycle-release | P5 | 模板、归档安全删除、发布及重开 |
-| P7 | desktop-release-hardening | P6 | 完整实机测试、跨平台设计、安装更新、发布准备 |
+| 阶段 | 目标/建议 change slug       | 前置 | 验收出口                                      |
+| ---- | --------------------------- | ---- | --------------------------------------------- |
+| P0   | runtime-probe               | 无   | 真机能力报告、最小插件安装、核心 CAP 通过     |
+| P1   | foundation-domain-contracts / foundation-persistence / foundation-safe-files | P0   | 领域/SQLite/迁移/文件/adapter 基础、测试夹具  |
+| P2   | workflow-board-sessions     | P1   | Workflows、原生 Session 创建、画布与详情/导航 |
+| P3   | structured-decisions        | P2   | 自研结构化决策、批次、恢复、继承模型          |
+| P4   | implementation-acceptance   | P3   | 双门禁、独立产物、交接、冻结及恢复            |
+| P5   | branch-inherit-compare      | P4   | 两类复制、严格子级、候选组、决策/产物对比     |
+| P6   | templates-lifecycle-release | P5   | 模板、归档安全删除、发布及重开                |
+| P7   | desktop-release-hardening   | P6   | 完整实机测试、跨平台设计、安装更新、发布准备  |
 
 ## P0：运行时验证，不先做大型 UI
 
-- [ ] T0-01 建空仓库，整理设计、AGENTS、OpenSpec，记录 Node/npm/Windows/Desktop 版本。产出 docs/development/RUNTIME-REPORT.md（CAP-01）。
-- [ ] T0-02 Cordis hello probe + UI slot + remote DTO，验证 bundle、打包、安装、重启、卸载（CAP-02/10）。
-- [ ] T0-03 验证原生 Workspace、Session create/resume/read/list、native jump、event/idle、cancel，测试独立 ID（CAP-03/07）。
-- [ ] T0-04 验证 scoped tool/prompt、决策 durable wait、单次恢复（CAP-04/05）。
-- [ ] T0-05 验证完整 Fork 一致切点、内嵌会话组件/服务（CAP-06/07）。
-- [ ] T0-06 验证 node output 授权、跨节点/输入/项目拒写、completed 保护、shell/MCP 风险（CAP-08），确定安全实现或核心阻断。
-- [ ] T0-07 SQLite driver 实机加载、事务、backup、重启与安装更新，文件打开/导出能力（CAP-09/12/13）。
-- [ ] T0-08 编写支持矩阵、adapter contract、API 证据、已知限制；对必要 CAP 未通过明确停止/提出范围变更，交用户审阅。
+- [x] T0-01 建空仓库，整理设计、AGENTS、OpenSpec，记录 Node/npm/Windows/Desktop 版本。产出 docs/development/RUNTIME-REPORT.md（CAP-01）。
+- [x] T0-02 Cordis hello probe + UI slot + remote DTO，验证 bundle、打包、安装、重启、卸载（CAP-02/10）。
+- [x] T0-03 验证原生 Workspace、Session create/resume/read/list、native jump、event/idle、cancel，测试独立 ID（CAP-03/07）。
+- [x] T0-04 验证 scoped tool/prompt、决策 durable wait、单次恢复（CAP-04/05）。
+- [x] T0-05 验证完整 Fork 一致切点、内嵌会话组件/服务（CAP-06/07）。
+- [x] T0-06 验证 node output 授权、跨节点/输入/项目拒写、completed 保护、shell/MCP 风险（CAP-08），确定安全实现或核心阻断。
+- [x] T0-07 SQLite driver 实机加载、事务、backup、重启与安装更新，文件打开/导出能力（CAP-09/12/13）。
+- [x] T0-08 编写支持矩阵、adapter contract、API 证据、已知限制；对必要 CAP 未通过明确停止/提出范围变更，交用户审阅。
 
 门禁：CAP-02/03/04/05/08/09/10 通过；CAP-06/07 限制明示且保留确认需求；不改宿主源码。清理仅测试资源。关联 AT-01、AT-08、AT-12、AT-16、AT-25。
 
 ## P1：领域、存储及安全基础
+
+P1 为库级基础：交付纯领域契约、SQLite/迁移/恢复与文件安全库，不包含可安装 Cordis 插件、Remote API 或 UI。用户接受 P0 残余限制后，P0 已重评为带明示限制的 GO（见 [RUNTIME-REPORT.md](RUNTIME-REPORT.md)），并授权以该库级基础推进 P1。本阶段按依赖顺序拆分为 `foundation-domain-contracts`（领域契约、DTO、HostAdapter 端口/fake/skeleton、日志）、`foundation-persistence`（SQLite、迁移与恢复）、`foundation-safe-files`（SafeFileStore 与文件安全）；后两者依赖前者验证并归档后再应用。
 
 - [ ] T1-01 TS strict、npm scripts、测试/lint、锁文件、MIT/LICENSE、目录及 i18n 骨架；host runtime 依赖按 P0。
 - [ ] T1-02 Domain IDs、模型与状态 guard、两类边计算、候选组约束、revision、错误码（FR-02/03/04/05）。
@@ -40,6 +42,8 @@
 - [ ] T1-08 UI/API DTO schema 与 capability flags，单元/集成 CI；验收迁移与文件隔离检查。
 
 门禁：AT-02、AT-03、AT-13、AT-14、AT-15、AT-17、AT-26。基础 I/O 单元测试使用临时隔离目录。
+
+P1 门禁说明（2026-12-29 对账）：AT-26 在 P1 仅执行非 Desktop 检查（本地包元数据、双语字典、测试/CI、无敏感文件）；完整 Desktop 安装、禁用、启用、升级、重启、卸载与 ZIP 验证在 P1 未执行，顺延至后续阶段（P7 等），P1 不声称 AT-26 全通过。P1 的领域/契约检查以库级单元测试与静态边界测试为准，不把桌面实机结果或尚未运行的远端 CI 写成通过。
 
 ## P2：工作流、看板与原生会话
 

@@ -48,6 +48,9 @@ pnpm-debug.log*
 *.db-shm
 *.db-journal
 
+# 冻结的 P1 v1 Workflow 测试夹具（合成数据，不含真实用户数据）
+!tests/fixtures/db/workflow-v1.sqlite
+
 # 操作系统与编辑器
 .DS_Store
 Thumbs.db
