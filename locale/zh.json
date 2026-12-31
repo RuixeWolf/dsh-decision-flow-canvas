@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "决策流画布",
+    "description": "Decision Flow Canvas 的基础层插件：在自检面板中显示 DSH 运行时、能力与渲染器状态，并挂载空的 React Flow 兼容性画布。不创建工作流节点、原生会话或业务数据。",
+    "detail": "docs/DETAIL.md"
+  }
+}

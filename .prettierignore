@@ -1,0 +1,9 @@
+out
+/dist
+/.dist-*
+/lib
+/.build
+/.typert-work
+/.typert-work-*
+skills
+coverage

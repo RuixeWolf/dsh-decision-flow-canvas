@@ -8,9 +8,7 @@
       "waitReason": "idle",
       "runningAfter": false,
       "recordCount": 1,
-      "recordTypes": [
-        "assistant/message"
-      ],
+      "recordTypes": ["assistant/message"],
       "assistantText": "PROBE_OK",
       "error": null
     },
@@ -22,9 +20,7 @@
       "waitReason": "idle",
       "runningAfter": false,
       "recordCount": 1,
-      "recordTypes": [
-        "assistant/message"
-      ],
+      "recordTypes": ["assistant/message"],
       "assistantText": "PROBE_OK",
       "error": null
     }

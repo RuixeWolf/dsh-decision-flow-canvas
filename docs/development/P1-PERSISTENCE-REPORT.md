@@ -12,11 +12,11 @@
 
 ## 依赖与打包影响
 
-| 依赖 | 版本 | 变更/说明 |
-|---|---|---|
+| 依赖                          | 版本         | 变更/说明                                                                              |
+| ----------------------------- | ------------ | -------------------------------------------------------------------------------------- |
 | `@deepseek-ai/dsh-home-paths` | `0.4.0-rc.1` | 新增直接运行时依赖（MIT，官方 DSH 路径库）；仅在 `src/infrastructure/db/paths.ts` 导入 |
-| `zod` | `4.6.6` | 保持；用于 DTO 与持久化 JSON 列校验 |
-| `vite` | `8.4.6` | 新增显式 devDependency（MIT）；关闭自动 peer 安装后作为 Vitest peer 显式固定 |
+| `zod`                         | `4.6.6`      | 保持；用于 DTO 与持久化 JSON 列校验                                                    |
+| `vite`                        | `8.4.6`      | 新增显式 devDependency（MIT）；关闭自动 peer 安装后作为 Vitest peer 显式固定           |
 
 `pnpm-workspace.yaml` 增加 `autoInstallPeers: false`，`pnpm-lock.yaml` 记录 settings 与 `@deepseek-ai/dsh-home-paths@0.4.0-rc.1`。`dsh-home-paths` 声明 Cordis 为 peer，但其发布实现只导入 Node 内建模块；本仓库不安装、不导入 Cordis/Electron，源码静态边界测试检查其他 `@deepseek-ai/*` 与 Cordis 导入。根 `build` 脚本在 `tsc` 后执行 `scripts/copy-migrations.mjs`，把不可变迁移 SQL 复制到 `dist/`。`THIRD-PARTY-NOTICES.md` 已同步。
 
@@ -35,14 +35,14 @@
 
 以下命令均在仓库根目录 `D:\Codes\RuixeWolf\dsh-decision-flow-canvas` 执行；本地 Node 为 `v26.8.2`、SQLite `3.53.4`。
 
-| 命令 | 退出状态 | 实际结果摘要 |
-|---|---|---|
-| `pnpm install --frozen-lockfile` | 0 | 锁文件最新（`resolution step is skipped`），仅根产品包；`pnpm-workspace.yaml` 与锁文件 settings 一致 |
-| `pnpm run check` | 0 | `tsc --noEmit` 与 `eslint .` 通过；**30 个测试文件通过、192 个测试通过**（无跳过） |
-| `pnpm run test:coverage` | 0 | 30 个测试文件、192 个测试全部通过；v8 覆盖率 statements `88.12%`、branches `80.03%`、functions `97.44%`、lines `91.74%`（阈值 85/80/85/85 全部通过） |
-| `pnpm run build` | 0 | `tsc -p tsconfig.build.json` + `node scripts/copy-migrations.mjs`；`dist/` 含 ESM、`.d.ts`、source map、i18n JSON 与迁移 SQL |
-| `node -e "import('./dist/index.js')"` | 0 | 库入口加载成功，导出项见最终记录 |
-| `pnpm run rehearse:persistence` | 0 | 按 [PERSISTENCE.md](PERSISTENCE.md) 演练：v1→v2 备份校验（v1、integrity ok、nodes=2、SHA-256 校验）、备份复制恢复只读验证、当前版本重开 no-op 且不新增备份、损坏库字节不变且 WAL/SHM/备份哨兵保留、缺失库不创建 |
+| 命令                                  | 退出状态 | 实际结果摘要                                                                                                                                                                                                    |
+| ------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm install --frozen-lockfile`      | 0        | 锁文件最新（`resolution step is skipped`），仅根产品包；`pnpm-workspace.yaml` 与锁文件 settings 一致                                                                                                            |
+| `pnpm run check`                      | 0        | `tsc --noEmit` 与 `eslint .` 通过；**30 个测试文件通过、192 个测试通过**（无跳过）                                                                                                                              |
+| `pnpm run test:coverage`              | 0        | 30 个测试文件、192 个测试全部通过；v8 覆盖率 statements `88.12%`、branches `80.03%`、functions `97.44%`、lines `91.74%`（阈值 85/80/85/85 全部通过）                                                            |
+| `pnpm run build`                      | 0        | `tsc -p tsconfig.build.json` + `node scripts/copy-migrations.mjs`；`dist/` 含 ESM、`.d.ts`、source map、i18n JSON 与迁移 SQL                                                                                    |
+| `node -e "import('./dist/index.js')"` | 0        | 库入口加载成功，导出项见最终记录                                                                                                                                                                                |
+| `pnpm run rehearse:persistence`       | 0        | 按 [PERSISTENCE.md](PERSISTENCE.md) 演练：v1→v2 备份校验（v1、integrity ok、nodes=2、SHA-256 校验）、备份复制恢复只读验证、当前版本重开 no-op 且不新增备份、损坏库字节不变且 WAL/SHM/备份哨兵保留、缺失库不创建 |
 
 ### 最终执行记录
 
@@ -65,13 +65,13 @@
 
 ## 验收追踪
 
-| 验收/任务 | 覆盖类型 | 实际测试/操作 | 边界与结果 |
-|---|---|---|---|
-| T1-03 / AT-03 I | SQLite 集成 | `tests/integration/db/connection-schema.test.ts`（路径/PRAGMA/FK/回滚/busy/不可变关系/复制上下文/首选成员与 revision/部分唯一 Session/追加写/JSON 校验）；`global-index.test.ts`（root/path 唯一、缓存刷新不改 Workflow 权威数据、revision CAS）；`tests/integration/recovery/session-bindings.test.ts`（跨 Workflow 重复绑定拒绝、节点/全局状态与 revision、全局丢失/重建前拒绝新绑定、显式 rebuild/bootstrap 与冲突） | 通过；使用临时文件库和合成数据 |
-| T1-04 / AT-14 | SQLite 集成 | `tests/integration/db/migrations.test.ts`（真实冻结 v1 fixture 复制升级、备份与 provenance/实际行逐表核对、空库/顺序 0→2、当前版本 no-op、只开 A 不改 B、未来版本/校验和/账本/应用标识/损坏/缺失/空文件、WAL 已提交数据备份）；`tests/integration/db/migration-process.test.ts`（双 OS 进程同时打开同一 v1 库，恰一个迁移者和一个备份）；`cas-process.test.ts`（双 OS 进程同 revision 更新同一 node，仅一个提交成功、另一个 `CONFLICT_REVISION`，无部分写入且重试成功）；`rehearse-persistence-recovery.mjs` | 通过；不声明真实 Desktop 或 Node 24.22.3 结果 |
-| T1-04 / AT-15 | 故障注入（测试侧包装） | `migrations.test.ts`：备份前失败不迁移、真实 `backup()` 中途失败保留部分备份与失败 sidecar、备份校验失败写失败 sidecar 并保留诊断备份、DDL 中途失败（部分 002 对象已执行后注入）回滚、迁移后校验失败回滚、COMMIT 前失败回滚、COMMIT 后未知结果显式 `unknown_outcome` 且库保持一致完整 | 通过；故障由测试包装 backup/connection 注入（`OnlineBackupPort` 可注入），生产代码无故障开关 |
-| T1-06 / AT-15、AT-17 I | SQLite + fake 宿主/临时文件 | `tests/integration/recovery/operations.test.ts`：幂等同键同载荷/不同载荷、规范化信封摘要绑定 kind/workflow/node、revision CAS、状态机、并发同键仅一行 operation 且外部调用一次、同节点活动冲突、执行期间短事务可提交、结果先落盘、确认失败不成功、未知/异常 `recovery_required`、按 kind evidence 对账（performed/not_performed/unknown、重复运行幂等且不重复审计、审计写入失败回滚状态并可重试）、资源所有权与清理保护（无归属 staging 项报告到 `unowned`）、节点 guard/取消 accepted 后仍受阻、idle+writesClosed 后释放；`cas-process.test.ts` 覆盖双进程聚合 CAS | 通过；Host 使用 fake，文件端口仅临时 staging 最小适配，不等同真实 DSH/Session/Fork |
-| T1-08 数据库/CI 收尾 | 静态/单元/集成 | 错误目录 31 码与双语目录、架构边界允许 `home-paths` 仅路径模块、依赖/锁文件/第三方清单、build 复制迁移、CI 脚本定义；`pnpm install --frozen-lockfile`、`check`、`test:coverage`、`build` | 本地通过；远端 CI 未执行 |
+| 验收/任务              | 覆盖类型                    | 实际测试/操作                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | 边界与结果                                                                                   |
+| ---------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| T1-03 / AT-03 I        | SQLite 集成                 | `tests/integration/db/connection-schema.test.ts`（路径/PRAGMA/FK/回滚/busy/不可变关系/复制上下文/首选成员与 revision/部分唯一 Session/追加写/JSON 校验）；`global-index.test.ts`（root/path 唯一、缓存刷新不改 Workflow 权威数据、revision CAS）；`tests/integration/recovery/session-bindings.test.ts`（跨 Workflow 重复绑定拒绝、节点/全局状态与 revision、全局丢失/重建前拒绝新绑定、显式 rebuild/bootstrap 与冲突）                                                                                                                                             | 通过；使用临时文件库和合成数据                                                               |
+| T1-04 / AT-14          | SQLite 集成                 | `tests/integration/db/migrations.test.ts`（真实冻结 v1 fixture 复制升级、备份与 provenance/实际行逐表核对、空库/顺序 0→2、当前版本 no-op、只开 A 不改 B、未来版本/校验和/账本/应用标识/损坏/缺失/空文件、WAL 已提交数据备份）；`tests/integration/db/migration-process.test.ts`（双 OS 进程同时打开同一 v1 库，恰一个迁移者和一个备份）；`cas-process.test.ts`（双 OS 进程同 revision 更新同一 node，仅一个提交成功、另一个 `CONFLICT_REVISION`，无部分写入且重试成功）；`rehearse-persistence-recovery.mjs`                                                        | 通过；不声明真实 Desktop 或 Node 24.22.3 结果                                                |
+| T1-04 / AT-15          | 故障注入（测试侧包装）      | `migrations.test.ts`：备份前失败不迁移、真实 `backup()` 中途失败保留部分备份与失败 sidecar、备份校验失败写失败 sidecar 并保留诊断备份、DDL 中途失败（部分 002 对象已执行后注入）回滚、迁移后校验失败回滚、COMMIT 前失败回滚、COMMIT 后未知结果显式 `unknown_outcome` 且库保持一致完整                                                                                                                                                                                                                                                                               | 通过；故障由测试包装 backup/connection 注入（`OnlineBackupPort` 可注入），生产代码无故障开关 |
+| T1-06 / AT-15、AT-17 I | SQLite + fake 宿主/临时文件 | `tests/integration/recovery/operations.test.ts`：幂等同键同载荷/不同载荷、规范化信封摘要绑定 kind/workflow/node、revision CAS、状态机、并发同键仅一行 operation 且外部调用一次、同节点活动冲突、执行期间短事务可提交、结果先落盘、确认失败不成功、未知/异常 `recovery_required`、按 kind evidence 对账（performed/not_performed/unknown、重复运行幂等且不重复审计、审计写入失败回滚状态并可重试）、资源所有权与清理保护（无归属 staging 项报告到 `unowned`）、节点 guard/取消 accepted 后仍受阻、idle+writesClosed 后释放；`cas-process.test.ts` 覆盖双进程聚合 CAS | 通过；Host 使用 fake，文件端口仅临时 staging 最小适配，不等同真实 DSH/Session/Fork           |
+| T1-08 数据库/CI 收尾   | 静态/单元/集成              | 错误目录 31 码与双语目录、架构边界允许 `home-paths` 仅路径模块、依赖/锁文件/第三方清单、build 复制迁移、CI 脚本定义；`pnpm install --frozen-lockfile`、`check`、`test:coverage`、`build`                                                                                                                                                                                                                                                                                                                                                                            | 本地通过；远端 CI 未执行                                                                     |
 
 ## 未执行/未验证项与已知残余
 

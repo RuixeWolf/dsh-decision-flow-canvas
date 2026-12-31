@@ -3,5 +3,5 @@
  * Remote artifacts, the Host Gateway, and Client API implementations.
  * @module @deepseek-ai/dsh-typert-protocol/types
  */
-export {};
+export {}
 //# sourceMappingURL=types.js.map

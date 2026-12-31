@@ -57,14 +57,14 @@
 
 ### D3. fail-fast 波次与停止点
 
-| 波次 | 最小实验 | 能力 / 任务 | 未通过时 |
-|---|---|---|---|
-| W1 构建与桥接 | 最小包在 Desktop 安装、激活、出现诊断页、完成一次查询与幂等命令，启停/重启/卸载 | CAP-01/02/10；T0-01/02 | 若无法通过官方途径生成/加载/桥接，停止 P1 并报告构建/集成替代方案 |
-| W2 会话与边界 | 在一次性 Workspace 用宿主 ID 创建两个 Session；校验原生列表、提示/读取/等待/取消/跳转；切换工作目录；安装作用域工具并验证普通 Session 不泄露 | CAP-03/04/07 导航；T0-03/04 | 归属或边界失败则不提示模型继续；记录 H1/H2 分支与阻断 |
-| W3 写入安全 | 验证授权输出可写、所有暴露工具对原项目/其他节点/inputs/handoff/元数据/快照拒写，以及 completed 禁写禁执行 | CAP-08；T0-06 | 无封闭方案即核心安全阻断，禁止进入 P1 / 实施模式 |
-| W4 决策、Fork、嵌入 | `concludeTurn` 后等待、重启、显式提交一次恢复；静止切点 Fork 与快照匹配；正规内嵌/跳转验证 | CAP-05/06/07；T0-04/05 | CAP-05 不过阻断决策；CAP-06/07 不通过则记录限制并交用户决定范围 |
-| W5 存储与生命周期 | 宿主内 SQLite、事务/WAL/备份/重启；探针更新保数据与按需迁移；卸载保数据；原生删除检测；本地文件预览/导出 | CAP-09/11/12/13；T0-07 | CAP-09 无可用 driver 则阻断 P1；其余记录对应里程碑门禁与限制 |
-| W6 报告与门禁 | 汇总矩阵、证据、API 签名、adapter contract、限制、复现步骤；提出 GO/NO-GO 与需用户决定的范围问题 | T0-08 | 不自动 P1；按 spec 的 fail-closed gate 处理 |
+| 波次                | 最小实验                                                                                                                                     | 能力 / 任务                 | 未通过时                                                          |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- | ----------------------------------------------------------------- |
+| W1 构建与桥接       | 最小包在 Desktop 安装、激活、出现诊断页、完成一次查询与幂等命令，启停/重启/卸载                                                              | CAP-01/02/10；T0-01/02      | 若无法通过官方途径生成/加载/桥接，停止 P1 并报告构建/集成替代方案 |
+| W2 会话与边界       | 在一次性 Workspace 用宿主 ID 创建两个 Session；校验原生列表、提示/读取/等待/取消/跳转；切换工作目录；安装作用域工具并验证普通 Session 不泄露 | CAP-03/04/07 导航；T0-03/04 | 归属或边界失败则不提示模型继续；记录 H1/H2 分支与阻断             |
+| W3 写入安全         | 验证授权输出可写、所有暴露工具对原项目/其他节点/inputs/handoff/元数据/快照拒写，以及 completed 禁写禁执行                                    | CAP-08；T0-06               | 无封闭方案即核心安全阻断，禁止进入 P1 / 实施模式                  |
+| W4 决策、Fork、嵌入 | `concludeTurn` 后等待、重启、显式提交一次恢复；静止切点 Fork 与快照匹配；正规内嵌/跳转验证                                                   | CAP-05/06/07；T0-04/05      | CAP-05 不过阻断决策；CAP-06/07 不通过则记录限制并交用户决定范围   |
+| W5 存储与生命周期   | 宿主内 SQLite、事务/WAL/备份/重启；探针更新保数据与按需迁移；卸载保数据；原生删除检测；本地文件预览/导出                                     | CAP-09/11/12/13；T0-07      | CAP-09 无可用 driver 则阻断 P1；其余记录对应里程碑门禁与限制      |
+| W6 报告与门禁       | 汇总矩阵、证据、API 签名、adapter contract、限制、复现步骤；提出 GO/NO-GO 与需用户决定的范围问题                                             | T0-08                       | 不自动 P1；按 spec 的 fail-closed gate 处理                       |
 
 W1 最先执行；W2/W3 必须在投入复杂产品试验前验证，W4/W5 中互不依赖的实验可在 W1 通过后并行，但不得互相替代通过证据。某波出现核心失败后立即停止后续依赖它的实验，保留已完成证据与失败日志。
 
@@ -133,7 +133,7 @@ W1 最先执行；W2/W3 必须在投入复杂产品试验前验证，W4/W5 中�
 
 ## 实施后对账补充（2026-12-28）
 
-- **D2 Remote 面更新**：早期“只暴露两类最小能力”的描述已被实现取代；最终 Host 公开 8 个闭合 `@Remote` 方法：`report`、`marker`、`prepareWorkspace`、`createSessions`、`runPromptLab`、`prepareH1`、`verifyH1`、`runLab`。除报告与幂等 marker 外其余都是仅探针实验室使用的闭合输入/固定夹具方法，不接收任意路径、命令或 SQL，不构成产品业务接口；最终实际 tarball 已验证这些入口可加载。 
+- **D2 Remote 面更新**：早期“只暴露两类最小能力”的描述已被实现取代；最终 Host 公开 8 个闭合 `@Remote` 方法：`report`、`marker`、`prepareWorkspace`、`createSessions`、`runPromptLab`、`prepareH1`、`verifyH1`、`runLab`。除报告与幂等 marker 外其余都是仅探针实验室使用的闭合输入/固定夹具方法，不接收任意路径、命令或 SQL，不构成产品业务接口；最终实际 tarball 已验证这些入口可加载。
 - **目标与包版本**：最终探针身份固定为 `3.0.0`、`engines.dsh:"0.4.0-rc.1"`、cordis `~4.3.0`、Typert protocol/generator `0.4.0-rc.1`；原 0.3 证据仅保留为历史基线。最终 `npm pack --dry-run` 记录于 `docs/development/evidence/runtime-probe/retarget-0.4.0-rc.1/pack-dry-run-final.json`。
 - **W4 作用域/等待实现决策**：`runtime_probe_decide` 与探针写命令的工具参数改为标准 JSON Schema 顶层 `required` 数组（0.4/模型提供方拒绝属性级 `required:true`）。0.4 冷重启会恢复 Standard Agent 全工具面，因此 W4 每次 prepare/resolve 后用 `tools.restrict({allow:[]})` 隐藏继承工具、仅注册探针决策命令，并以 Agent 作用域 guard 明确只允许 `runtime_probe_decide`；`cua_run_code` 为宿主不可隐藏动态工具，仍列出但执行被 guard 拒绝（`allowedTools`/`unhiddenToolsDeniedByGuard` 记录）。对账只认唯一 `requestId` 标记，不用泛化提示文本，并在结果保留 `matchingEventSeqs`。这修正了早期失败尝试暴露的夹具工具面泄漏与一次假阳性；失败状态仅作为历史/已清理。
 - **H1 验证扩展**：为满足冷重启策略根取证，`verifyH1` 结果在原有投影 cwd/Workspace 成员/真实路径之外加入 `permissionAfterResume`、`policyModeAfterResume`、`policyRootAfterResume`、`policyRootMatchesEnclosure`；重建后合约测试保持通过。

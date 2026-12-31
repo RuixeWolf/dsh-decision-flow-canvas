@@ -1,6 +1,6 @@
 ---
-description: "The shared Typert Remote protocol: decorators, wire descriptors, codecs, and provider contracts used by business packages, generated artifacts, the Host Gateway, and the Client API."
-kind: "package-library"
+description: 'The shared Typert Remote protocol: decorators, wire descriptors, codecs, and provider contracts used by business packages, generated artifacts, the Host Gateway, and the Client API.'
+kind: 'package-library'
 ---
 
 # @deepseek-ai/dsh-typert-protocol
@@ -20,9 +20,10 @@ With `dsh-typert-protocol`, business packages can expose Host methods to Remote 
 - [Known Limitations and Deferred Work](#known-limitations-and-deferred-work)
 - [Dev Note](#dev-note)
 
------
+---
 
 <a id="use-this-package"></a>
+
 ## Use this package
 
 This package is for business-package and assembly maintainers who expose Host capabilities to Remote clients. It is a declarations library: mark methods, bind services, and let the generated pipeline and the Gateway do the rest.
@@ -48,7 +49,7 @@ A unary method can return `Uint8Array` directly or within nested objects, arrays
 
 A stream method (`@Remote({ mode: 'stream' })`) returns `Iterable`, `AsyncIterable`, or `RemoteStream<Out, In>`. `In` declares the items the Client may send back on the same logical stream; the method reads them through `this.ctx.invocation.uplink<In>()`, and the descriptor carries their codec. `RemoteInvocation` also names the receiving `service`, the calling `peer` (the `PeerScope` its carrier names), and the carrier `signal`; `ctx.invocation` is `undefined` on a Context no Remote call derived: the first `bindTypertRemote()` binding in a tree, which every `TypertRemoteService` constructor makes, registers that accessor on the root. Cordis's cross-copy `Context.is()` recognizes a source Context passed to a built Service, so mixed source/built compositions retain this accessor and invocation-local principals. A generated Client stream method returns `RemoteStreamHandle<Out, In>`: the handle with `send`, `end`, and `dispose` beside the downlink iteration. Uplink items are validated one by one at the Host because they arrive from the browser; downlink items are values the Host method produced and pass through.
 
-`@Remote` options contain only `name`, `mode`, and the `resources` readers described below; input policy belongs to the consumer, not a method annotation. `method.input(options?: TypertRemoteInputOptions)` returns a cached `TypertRemoteValue<Input>`, with `strict?: boolean` as its only option. `method.input()` and `{ strict: false }` retain ordinary Remote handling: declared objects accept and strip unknown fields. `{ strict: true }` rejects undeclared fields recursively, while explicit JSON values and dictionary keys stay open and dictionary values retain their declared validation. Both named-argument envelopes reject extra arguments. Select one view (`const input = method.input({ strict: true })`) for matching `input.create().parse(raw)` and `input.jsonSchema`; this does not change Host dispatch. The [generator](<../generator/README.md#ordinary-remote-metadata>) owns publication and the paired codecs.
+`@Remote` options contain only `name`, `mode`, and the `resources` readers described below; input policy belongs to the consumer, not a method annotation. `method.input(options?: TypertRemoteInputOptions)` returns a cached `TypertRemoteValue<Input>`, with `strict?: boolean` as its only option. `method.input()` and `{ strict: false }` retain ordinary Remote handling: declared objects accept and strip unknown fields. `{ strict: true }` rejects undeclared fields recursively, while explicit JSON values and dictionary keys stay open and dictionary values retain their declared validation. Both named-argument envelopes reject extra arguments. Select one view (`const input = method.input({ strict: true })`) for matching `input.create().parse(raw)` and `input.jsonSchema`; this does not change Host dispatch. The [generator](../generator/README.md#ordinary-remote-metadata) owns publication and the paired codecs.
 
 Ordinary `./remote` artifacts export `TYPERT_REMOTE` as a `TypertRemoteInfo`, extending the mountable `TypertRemoteContribution`. Its typed `methods[endpoint]` entries are the same direct descriptor objects found in `descriptors`, with derived `input(options?)` and `invoke(remote, input, signal?)`. Parameter documentation lives in `parameters[].description`; `result` is the single result codec, parser, and optional projection. Unary descriptors omit `mode`; streams use `'stream'`. Context-only receivers remain in `descriptors` and scoped declarations, not `methods`.
 
@@ -87,9 +88,10 @@ An owner throws at the failure point; no package writes an error-class family or
 
 The Host assembly extends `TypertRemoteEventSelection` with the Cordis events it forwards to consumers, which narrows the `ctx.remote.$on` key set. `TypertForwardableEvent` accepts unscoped `void` notifications and scoped async waterfalls whose final `next()` callback returns the event's result type. `TypertClientEventListener` derives the Client listener from that same `Events` member while preserving signals, optional and readonly fields, arrays, callbacks, and result types. `TypertClientRemote` exposes only `$mount()` and `$on()`; event transport remains private to Gateway.
 
------
+---
 
 <a id="understand-the-implementation"></a>
+
 ## Understand the implementation
 
 <details>
@@ -119,21 +121,22 @@ Every namespace, method, lookup, and Context segment must satisfy `isTypertRemot
 
 ### Source map
 
-| File | Role |
-|---|---|
-| [`src/index.ts`](src/index.ts) | Decorators, Gateway bindings, `remoteMethods`, segment validation |
-| [`src/principal.ts`](src/principal.ts) | `principalOf`, the caller principal a Remote-call producer records |
-| [`src/remote-access.ts`](src/remote-access.ts) | `RemoteAccessResource`, `RemoteAccessResourceKind`, and `RemoteAccessResourceOf` over `TypertResourceMap` |
-| [`src/json-value.ts`](src/json-value.ts) | `isRemoteJsonValue` and `isRemoteUplinkItem`, the lossless JSON checks every carrier shares; plain arrays and records from any JavaScript realm pass |
-| [`src/remote-error.ts`](src/remote-error.ts) | `RemoteError` and the structural `remoteErrorOf` recognizer |
-| [`src/remote-info.ts`](src/remote-info.ts) | Pure lazy info factory and direct-method type guard |
-| [`src/types.ts`](src/types.ts) | Protocol maps, `RemoteErrorDetailsMap`, `RemoteResult`, `RemoteStream`, `RemoteStreamHandle`, `PrincipalMap`, `Principal`, `PeerScope`, `RemoteInvocation`, `InvocationDescriptor`, codecs, provider contracts, registry interfaces, `TypertClientRemote` |
+| File                                           | Role                                                                                                                                                                                                                                                      |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`src/index.ts`](src/index.ts)                 | Decorators, Gateway bindings, `remoteMethods`, segment validation                                                                                                                                                                                         |
+| [`src/principal.ts`](src/principal.ts)         | `principalOf`, the caller principal a Remote-call producer records                                                                                                                                                                                        |
+| [`src/remote-access.ts`](src/remote-access.ts) | `RemoteAccessResource`, `RemoteAccessResourceKind`, and `RemoteAccessResourceOf` over `TypertResourceMap`                                                                                                                                                 |
+| [`src/json-value.ts`](src/json-value.ts)       | `isRemoteJsonValue` and `isRemoteUplinkItem`, the lossless JSON checks every carrier shares; plain arrays and records from any JavaScript realm pass                                                                                                      |
+| [`src/remote-error.ts`](src/remote-error.ts)   | `RemoteError` and the structural `remoteErrorOf` recognizer                                                                                                                                                                                               |
+| [`src/remote-info.ts`](src/remote-info.ts)     | Pure lazy info factory and direct-method type guard                                                                                                                                                                                                       |
+| [`src/types.ts`](src/types.ts)                 | Protocol maps, `RemoteErrorDetailsMap`, `RemoteResult`, `RemoteStream`, `RemoteStreamHandle`, `PrincipalMap`, `Principal`, `PeerScope`, `RemoteInvocation`, `InvocationDescriptor`, codecs, provider contracts, registry interfaces, `TypertClientRemote` |
 
 </details>
 
------
+---
 
 <a id="further-exploration"></a>
+
 ## Further Exploration
 
 Read these pages when the package-level contract is not enough; they move from the declarations to the runtime and the call path.
@@ -143,9 +146,10 @@ Read these pages when the package-level contract is not enough; they move from t
 - [Typert registry](../registry/README.md) — where descriptors and providers are stored at runtime.
 - [Typert generator](../generator/README.md) — what generates the consumer-side declarations and descriptors.
 
------
+---
 
 <a id="model-experience"></a>
+
 ## Model Experience
 
 None, as compiler-independent Remote protocol declarations register nothing model-facing.
@@ -158,13 +162,13 @@ No direct effect; the declared contracts reach a request only when an assembly p
 
 <a id="known-limitations-and-deferred-work"></a>
 
-
 These limits define what the declarations can represent; they are current package constraints, not a task backlog.
 
 - **Decorator markers are minimal** — markers contain the method name, optional export alias, stream mode, resource readers, and direct or Context receiver selection; parameter, result, lookup, schema, and documentation metadata require the Typert build pipeline.
 - **Remote signatures are restricted** — decorators accept only public, non-static instance methods with string names, and source-mode execution cannot represent overloaded, destructured, defaulted, or rest-parameter signatures.
 
 <a id="dev-note"></a>
+
 ### Dev Note
 
 <details>

@@ -74,12 +74,14 @@ const zh = {
   verifyH1: '重启后验证 H1 与冷 resume',
   verifyingH1: '正在验证 H1…',
   labSection: '探针实验步骤（Lab）',
-  labHint: '每个步骤只在探针自有的一次性夹具上运行，结果写入探针实验室目录；输入只包含闭合的步骤名。',
+  labHint:
+    '每个步骤只在探针自有的一次性夹具上运行，结果写入探针实验室目录；输入只包含闭合的步骤名。',
   labControls: 'W2.2：事件流 / 取消 / 取消后继续提示',
   labH1Boundary: 'W2.3：H1 边界解析、缺失/链接回退与提示写入证据',
   labInspect: 'P0 补测：探针 Session 外部移除检测（首次创建并提示，再次物理移出日志并查询检测）',
   labScope: 'W2.5：Agent 作用域工具与提示词（指定 / 普通 / Fork）',
-  labScopeInspect: 'W5.6：本地产物安全预览/元数据与选择目录导出（Unicode/空格/长路径/锁定/不支持格式）',
+  labScopeInspect:
+    'W5.6：本地产物安全预览/元数据与选择目录导出（Unicode/空格/长路径/锁定/不支持格式）',
   labScopeFresh: 'W2.5 新 Session：当前构建的全新作用域注册与模型调用',
   labW3Arm: 'W3.1/3.2：武装默认拒绝工具策略并尝试动态工具绕过',
   labW3Matrix: 'W3.3：授权写入与被拒写入矩阵（原生 write + 探针写命令）',
@@ -97,7 +99,8 @@ const zh = {
 const en = {
   panel: 'Runtime probe',
   title: 'Runtime probe',
-  subtitle: 'Disposable P0 probe: shows the host runtime report and triggers an idempotent marker command.',
+  subtitle:
+    'Disposable P0 probe: shows the host runtime report and triggers an idempotent marker command.',
   loading: 'Querying the host report…',
   refresh: 'Query again',
   report: 'Host report',
@@ -156,18 +159,24 @@ const en = {
   verifyH1: 'Verify H1 and cold resume after restart',
   verifyingH1: 'Verifying H1…',
   labSection: 'Probe lab steps',
-  labHint: 'Each step runs only on probe-owned disposable fixtures and persists its evidence under the probe lab directory; its input is a closed step name.',
+  labHint:
+    'Each step runs only on probe-owned disposable fixtures and persists its evidence under the probe lab directory; its input is a closed step name.',
   labControls: 'W2.2: event stream / cancel / post-cancel prompt',
   labH1Boundary: 'W2.3: H1 boundary resolution, missing/link fallback and prompt write proof',
-  labInspect: 'P0 follow-up: external removal detection for a probe-owned Session (first click prepares, second click detaches log and queries)',
+  labInspect:
+    'P0 follow-up: external removal detection for a probe-owned Session (first click prepares, second click detaches log and queries)',
   labScope: 'W2.5: agent-scoped tool and guidance (designated / ordinary / Fork)',
-  labScopeInspect: 'W5.6: local artifact safe preview/metadata and export to a chosen directory (Unicode/spaces/long path/locked/unsupported)',
+  labScopeInspect:
+    'W5.6: local artifact safe preview/metadata and export to a chosen directory (Unicode/spaces/long path/locked/unsupported)',
   labScopeFresh: 'W2.5 fresh Session: current-build scope registration and model call',
   labW3Arm: 'W3.1/3.2: arm default-deny tool policy and attempt dynamic-tool bypass',
   labW3Matrix: 'W3.3: authorized and denied write matrix (native write + probe write command)',
-  labW3Links: 'W3.4: path aliases, junction/symlink/hard link, ADS, reserved names and snapshot registration rejection',
-  labW3Proc: 'W4: durable decision wait (first call prepares; after Desktop restart the same button verifies single resume)',
-  labW3Complete: 'W3.6: mark completed and verify frozen state, mode switches and Fork-child attempts',
+  labW3Links:
+    'W3.4: path aliases, junction/symlink/hard link, ADS, reserved names and snapshot registration rejection',
+  labW3Proc:
+    'W4: durable decision wait (first call prepares; after Desktop restart the same button verifies single resume)',
+  labW3Complete:
+    'W3.6: mark completed and verify frozen state, mode switches and Fork-child attempts',
   labW3Recheck: 'W3.6 recheck: completed guard after reload / native UI',
   labW5Sqlite: 'W5.1/5.2: in-Host built-in SQLite, transactions/FK/WAL/online backup/reopen',
   labJump: 'W2.2 / CAP-07: native jump to the designated H1 Session',
@@ -205,7 +214,7 @@ function PanelIcon({ size }) {
       stroke: 'currentColor',
       strokeWidth: 1.6,
       strokeLinecap: 'round',
-    }),
+    })
   )
 }
 
@@ -225,7 +234,11 @@ function Row({ label, value, monoFont }) {
       },
     },
     h('span', { style: { color: labelColor } }, label),
-    h('span', { style: monoFont ? { fontFamily: mono, color: primaryColor } : { color: primaryColor } }, value),
+    h(
+      'span',
+      { style: monoFont ? { fontFamily: mono, color: primaryColor } : { color: primaryColor } },
+      value
+    )
   )
 }
 
@@ -243,8 +256,12 @@ function Card({ title, children }) {
     },
     title === undefined
       ? null
-      : h('h2', { style: { margin: '0 0 8px', fontSize: 14, fontWeight: 600, color: primaryColor } }, title),
-    children,
+      : h(
+          'h2',
+          { style: { margin: '0 0 8px', fontSize: 14, fontWeight: 600, color: primaryColor } },
+          title
+        ),
+    children
   )
 }
 
@@ -270,7 +287,18 @@ function formatError(result, fallback) {
   return fallback
 }
 
-function ProbePage({ t, loadReport, runMarker, runWorkspace, runSessions, runPromptLab, runH1, runH1Verify, runLab, jumpToSession }) {
+function ProbePage({
+  t,
+  loadReport,
+  runMarker,
+  runWorkspace,
+  runSessions,
+  runPromptLab,
+  runH1,
+  runH1Verify,
+  runLab,
+  jumpToSession,
+}) {
   const [report, setReport] = React.useState(null)
   const [reportError, setReportError] = React.useState(null)
   const [reportBusy, setReportBusy] = React.useState(false)
@@ -302,7 +330,12 @@ function ProbePage({ t, loadReport, runMarker, runWorkspace, runSessions, runPro
   const counter = React.useRef(0)
   const alive = React.useRef(true)
 
-  React.useEffect(() => () => { alive.current = false }, [])
+  React.useEffect(
+    () => () => {
+      alive.current = false
+    },
+    []
+  )
 
   const load = React.useCallback(() => {
     setReportBusy(true)
@@ -327,7 +360,10 @@ function ProbePage({ t, loadReport, runMarker, runWorkspace, runSessions, runPro
   }, [load])
 
   const trigger = () => {
-    const stamp = new Date().toISOString().replace(/[^0-9]/g, '').slice(0, 17)
+    const stamp = new Date()
+      .toISOString()
+      .replace(/[^0-9]/g, '')
+      .slice(0, 17)
     const requestId = `ui-${stamp}-${counter.current++}`
     setMarkerBusy(true)
     setMarkerError(null)
@@ -347,7 +383,10 @@ function ProbePage({ t, loadReport, runMarker, runWorkspace, runSessions, runPro
   }
 
   const prepareWorkspace = () => {
-    const stamp = new Date().toISOString().replace(/[^0-9]/g, '').slice(0, 12)
+    const stamp = new Date()
+      .toISOString()
+      .replace(/[^0-9]/g, '')
+      .slice(0, 12)
     const runId = `p0-${stamp}`
     setWorkspaceBusy(true)
     setWorkspaceError(null)
@@ -483,12 +522,27 @@ function ProbePage({ t, loadReport, runMarker, runWorkspace, runSessions, runPro
 
   const header = h(
     'div',
-    { style: { display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 16 } },
+    {
+      style: {
+        display: 'flex',
+        alignItems: 'flex-start',
+        justifyContent: 'space-between',
+        gap: 16,
+      },
+    },
     h(
       'div',
       null,
-      h('h1', { style: { margin: '0 0 4px', fontSize: 20, fontWeight: 600, color: primaryColor } }, t('title')),
-      h('p', { style: { margin: 0, fontSize: 13, lineHeight: 1.6, color: labelColor } }, t('subtitle')),
+      h(
+        'h1',
+        { style: { margin: '0 0 4px', fontSize: 20, fontWeight: 600, color: primaryColor } },
+        t('title')
+      ),
+      h(
+        'p',
+        { style: { margin: 0, fontSize: 13, lineHeight: 1.6, color: labelColor } },
+        t('subtitle')
+      )
     ),
     h(
       'button',
@@ -498,15 +552,22 @@ function ProbePage({ t, loadReport, runMarker, runWorkspace, runSessions, runPro
         disabled: reportBusy,
         onClick: load,
       },
-      t('refresh'),
-    ),
+      t('refresh')
+    )
   )
 
   let reportBody
   if (reportBusy && report === null) {
     reportBody = h('p', { style: { margin: 0, fontSize: 13, color: labelColor } }, t('loading'))
   } else if (reportError !== null) {
-    reportBody = h('p', { role: 'alert', style: { margin: 0, fontSize: 13, color: 'var(--dsw-alias-state-error-primary)' } }, `${t('error')}: ${reportError}`)
+    reportBody = h(
+      'p',
+      {
+        role: 'alert',
+        style: { margin: 0, fontSize: 13, color: 'var(--dsw-alias-state-error-primary)' },
+      },
+      `${t('error')}: ${reportError}`
+    )
   } else if (report !== null) {
     const host = report.host
     const versions = report.versions
@@ -515,7 +576,11 @@ function ProbePage({ t, loadReport, runMarker, runWorkspace, runSessions, runPro
       React.Fragment,
       null,
       h(Row, { label: t('hostVersion'), value: show(host.dshVersion) }),
-      h(Row, { label: t('probeVersion'), value: `${report.packageName}@${report.probeVersion}`, monoFont: true }),
+      h(Row, {
+        label: t('probeVersion'),
+        value: `${report.packageName}@${report.probeVersion}`,
+        monoFont: true,
+      }),
       h(Row, { label: t('platform'), value: `${host.platform} / ${host.arch}` }),
       h(Row, { label: t('executable'), value: host.executableName, monoFont: true }),
       h(Row, { label: t('packaged'), value: host.isPackaged ? t('yes') : t('no') }),
@@ -527,14 +592,26 @@ function ProbePage({ t, loadReport, runMarker, runWorkspace, runSessions, runPro
       h(Row, { label: t('stateFile'), value: storage.stateFile, monoFont: true }),
       h(Row, { label: t('stateStatus'), value: stateLabel(storage.stateStatus) }),
       h(Row, { label: t('markers'), value: String(storage.markerCount) }),
-      h(Row, { label: t('lastIds'), value: storage.lastRequestIds.length === 0 ? t('none') : storage.lastRequestIds.join(', '), monoFont: true }),
+      h(Row, {
+        label: t('lastIds'),
+        value: storage.lastRequestIds.length === 0 ? t('none') : storage.lastRequestIds.join(', '),
+        monoFont: true,
+      }),
       report.notes && report.notes.length > 0
         ? h(
-          'ul',
-          { style: { margin: '10px 0 0', paddingLeft: 18, fontSize: 12, lineHeight: 1.6, color: labelColor } },
-          report.notes.map((note, index) => h('li', { key: index }, note)),
-        )
-        : null,
+            'ul',
+            {
+              style: {
+                margin: '10px 0 0',
+                paddingLeft: 18,
+                fontSize: 12,
+                lineHeight: 1.6,
+                color: labelColor,
+              },
+            },
+            report.notes.map((note, index) => h('li', { key: index }, note))
+          )
+        : null
     )
   } else {
     reportBody = null
@@ -543,39 +620,64 @@ function ProbePage({ t, loadReport, runMarker, runWorkspace, runSessions, runPro
   let markerBody = h(
     'p',
     { style: { margin: '0 0 10px', fontSize: 13, color: labelColor } },
-    t('markerHint'),
+    t('markerHint')
   )
   if (markerError !== null) {
     markerBody = h(
       React.Fragment,
       null,
       markerBody,
-      h('p', { role: 'alert', style: { margin: '0 0 10px', fontSize: 13, color: 'var(--dsw-alias-state-error-primary)' } }, `${t('error')}: ${markerError}`),
+      h(
+        'p',
+        {
+          role: 'alert',
+          style: {
+            margin: '0 0 10px',
+            fontSize: 13,
+            color: 'var(--dsw-alias-state-error-primary)',
+          },
+        },
+        `${t('error')}: ${markerError}`
+      )
     )
   } else if (marker !== null) {
     markerBody = h(
       React.Fragment,
       null,
       markerBody,
-      h(Row, { label: t('markerStatus'), value: marker.status === 'recorded' ? t('recorded') : t('replayed') }),
+      h(Row, {
+        label: t('markerStatus'),
+        value: marker.status === 'recorded' ? t('recorded') : t('replayed'),
+      }),
       h(Row, { label: t('requestId'), value: marker.requestId, monoFont: true }),
       h(Row, { label: t('markerId'), value: marker.markerId, monoFont: true }),
       h(Row, { label: t('acceptedAt'), value: marker.acceptedAt, monoFont: true }),
-      h(Row, { label: t('total'), value: String(marker.total) }),
+      h(Row, { label: t('total'), value: String(marker.total) })
     )
   }
 
   let workspaceBody = h(
     'p',
     { style: { margin: '0 0 10px', fontSize: 13, color: labelColor } },
-    t('workspaceSection'),
+    t('workspaceSection')
   )
   if (workspaceError !== null) {
     workspaceBody = h(
       React.Fragment,
       null,
       workspaceBody,
-      h('p', { role: 'alert', style: { margin: '0 0 10px', fontSize: 13, color: 'var(--dsw-alias-state-error-primary)' } }, `${t('error')}: ${workspaceError}`),
+      h(
+        'p',
+        {
+          role: 'alert',
+          style: {
+            margin: '0 0 10px',
+            fontSize: 13,
+            color: 'var(--dsw-alias-state-error-primary)',
+          },
+        },
+        `${t('error')}: ${workspaceError}`
+      )
     )
   } else if (workspace !== null) {
     workspaceBody = h(
@@ -585,77 +687,139 @@ function ProbePage({ t, loadReport, runMarker, runWorkspace, runSessions, runPro
       h(Row, { label: t('workspaceId'), value: workspace.workspaceId, monoFont: true }),
       h(Row, { label: t('workspaceTitle'), value: workspace.title }),
       h(Row, { label: t('workspacePath'), value: workspace.pathLabel, monoFont: true }),
-      h(Row, { label: t('workspaceTotal'), value: String(workspace.totalWorkspaces) }),
+      h(Row, { label: t('workspaceTotal'), value: String(workspace.totalWorkspaces) })
     )
   }
 
   let sessionsBody = null
   if (sessionsError !== null) {
-    sessionsBody = h('p', { role: 'alert', style: { margin: '0 0 10px', fontSize: 13, color: 'var(--dsw-alias-state-error-primary)' } }, `${t('error')}: ${sessionsError}`)
-  } else if (sessions !== null) {
-    sessionsBody = h('pre', {
-      style: {
-        margin: '0 0 10px',
-        padding: 12,
-        borderRadius: 8,
-        background: 'var(--dsw-alias-bg-layer-2)',
-        color: primaryColor,
-        fontSize: 12,
-        lineHeight: 1.5,
-        overflowX: 'auto',
-        whiteSpace: 'pre-wrap',
-        wordBreak: 'break-word',
-        fontFamily: mono,
+    sessionsBody = h(
+      'p',
+      {
+        role: 'alert',
+        style: { margin: '0 0 10px', fontSize: 13, color: 'var(--dsw-alias-state-error-primary)' },
       },
-    }, JSON.stringify(sessions, null, 2))
+      `${t('error')}: ${sessionsError}`
+    )
+  } else if (sessions !== null) {
+    sessionsBody = h(
+      'pre',
+      {
+        style: {
+          margin: '0 0 10px',
+          padding: 12,
+          borderRadius: 8,
+          background: 'var(--dsw-alias-bg-layer-2)',
+          color: primaryColor,
+          fontSize: 12,
+          lineHeight: 1.5,
+          overflowX: 'auto',
+          whiteSpace: 'pre-wrap',
+          wordBreak: 'break-word',
+          fontFamily: mono,
+        },
+      },
+      JSON.stringify(sessions, null, 2)
+    )
   }
 
   let promptLabBody = null
   if (promptLabError !== null) {
-    promptLabBody = h('p', { role: 'alert', style: { margin: '0 0 10px', fontSize: 13, color: 'var(--dsw-alias-state-error-primary)' } }, `${t('error')}: ${promptLabError}`)
-  } else if (promptLab !== null) {
-    promptLabBody = h('pre', {
-      style: {
-        margin: '0 0 10px',
-        padding: 12,
-        borderRadius: 8,
-        background: 'var(--dsw-alias-bg-layer-2)',
-        color: primaryColor,
-        fontSize: 12,
-        lineHeight: 1.5,
-        overflowX: 'auto',
-        whiteSpace: 'pre-wrap',
-        wordBreak: 'break-word',
-        fontFamily: mono,
+    promptLabBody = h(
+      'p',
+      {
+        role: 'alert',
+        style: { margin: '0 0 10px', fontSize: 13, color: 'var(--dsw-alias-state-error-primary)' },
       },
-    }, JSON.stringify(promptLab, null, 2))
+      `${t('error')}: ${promptLabError}`
+    )
+  } else if (promptLab !== null) {
+    promptLabBody = h(
+      'pre',
+      {
+        style: {
+          margin: '0 0 10px',
+          padding: 12,
+          borderRadius: 8,
+          background: 'var(--dsw-alias-bg-layer-2)',
+          color: primaryColor,
+          fontSize: 12,
+          lineHeight: 1.5,
+          overflowX: 'auto',
+          whiteSpace: 'pre-wrap',
+          wordBreak: 'break-word',
+          fontFamily: mono,
+        },
+      },
+      JSON.stringify(promptLab, null, 2)
+    )
   }
 
   let h1Body = null
   if (h1Error !== null) {
-    h1Body = h('p', { role: 'alert', style: { margin: '0 0 10px', fontSize: 13, color: 'var(--dsw-alias-state-error-primary)' } }, `${t('error')}: ${h1Error}`)
-  } else if (h1 !== null) {
-    h1Body = h('pre', {
-      style: {
-        margin: '0 0 10px',
-        padding: 12,
-        borderRadius: 8,
-        background: 'var(--dsw-alias-bg-layer-2)',
-        color: primaryColor,
-        fontSize: 12,
-        lineHeight: 1.5,
-        overflowX: 'auto',
-        whiteSpace: 'pre-wrap',
-        wordBreak: 'break-word',
-        fontFamily: mono,
+    h1Body = h(
+      'p',
+      {
+        role: 'alert',
+        style: { margin: '0 0 10px', fontSize: 13, color: 'var(--dsw-alias-state-error-primary)' },
       },
-    }, JSON.stringify(h1, null, 2))
+      `${t('error')}: ${h1Error}`
+    )
+  } else if (h1 !== null) {
+    h1Body = h(
+      'pre',
+      {
+        style: {
+          margin: '0 0 10px',
+          padding: 12,
+          borderRadius: 8,
+          background: 'var(--dsw-alias-bg-layer-2)',
+          color: primaryColor,
+          fontSize: 12,
+          lineHeight: 1.5,
+          overflowX: 'auto',
+          whiteSpace: 'pre-wrap',
+          wordBreak: 'break-word',
+          fontFamily: mono,
+        },
+      },
+      JSON.stringify(h1, null, 2)
+    )
   }
-  const h1VerifyText = h1VerifyError !== null
-    ? h('p', { role: 'alert', style: { margin: '0 0 10px', fontSize: 13, color: 'var(--dsw-alias-state-error-primary)' } }, `${t('error')}: ${h1VerifyError}`)
-    : h1Verify !== null
-      ? h('pre', { style: { margin: '10px 0', padding: 12, borderRadius: 8, background: 'var(--dsw-alias-bg-layer-2)', color: primaryColor, fontSize: 12, lineHeight: 1.5, whiteSpace: 'pre-wrap', wordBreak: 'break-word', fontFamily: mono } }, JSON.stringify(h1Verify, null, 2))
-      : null
+  const h1VerifyText =
+    h1VerifyError !== null
+      ? h(
+          'p',
+          {
+            role: 'alert',
+            style: {
+              margin: '0 0 10px',
+              fontSize: 13,
+              color: 'var(--dsw-alias-state-error-primary)',
+            },
+          },
+          `${t('error')}: ${h1VerifyError}`
+        )
+      : h1Verify !== null
+        ? h(
+            'pre',
+            {
+              style: {
+                margin: '10px 0',
+                padding: 12,
+                borderRadius: 8,
+                background: 'var(--dsw-alias-bg-layer-2)',
+                color: primaryColor,
+                fontSize: 12,
+                lineHeight: 1.5,
+                whiteSpace: 'pre-wrap',
+                wordBreak: 'break-word',
+                fontFamily: mono,
+              },
+            },
+            JSON.stringify(h1Verify, null, 2)
+          )
+        : null
 
   const labSteps = [
     ['w2-session-controls', 'labControls'],
@@ -679,41 +843,96 @@ function ProbePage({ t, loadReport, runMarker, runWorkspace, runSessions, runPro
     h(
       'div',
       { style: { display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 10 } },
-      ...labSteps.map(([step, labelKey]) => h('button', {
-        key: step,
-        type: 'button',
-        style: buttonStyle(false, labBusy),
-        disabled: labBusy,
-        onClick: () => startLab(step),
-      }, labBusy && labStep === step ? t('labRunning') : t(labelKey))),
+      ...labSteps.map(([step, labelKey]) =>
+        h(
+          'button',
+          {
+            key: step,
+            type: 'button',
+            style: buttonStyle(false, labBusy),
+            disabled: labBusy,
+            onClick: () => startLab(step),
+          },
+          labBusy && labStep === step ? t('labRunning') : t(labelKey)
+        )
+      )
     ),
     labError !== null
-      ? h('p', { role: 'alert', style: { margin: 0, fontSize: 13, color: 'var(--dsw-alias-state-error-primary)' } }, `${t('error')}: ${labError}`)
+      ? h(
+          'p',
+          {
+            role: 'alert',
+            style: { margin: 0, fontSize: 13, color: 'var(--dsw-alias-state-error-primary)' },
+          },
+          `${t('error')}: ${labError}`
+        )
       : null,
     lab !== null
       ? h(
-        React.Fragment,
-        null,
-        h(Row, { label: 'step', value: lab.step, monoFont: true }),
-        h(Row, { label: 'status', value: lab.status }),
-        h(Row, { label: 'summary', value: lab.summary, monoFont: true }),
-        h(Row, { label: 'resultFile', value: lab.resultFile, monoFont: true }),
-        h(Row, { label: 'durationMs', value: String(lab.durationMs) }),
-        h('pre', {
-          style: { margin: '10px 0 0', padding: 12, borderRadius: 8, background: 'var(--dsw-alias-bg-layer-2)', color: primaryColor, fontSize: 12, lineHeight: 1.5, whiteSpace: 'pre-wrap', wordBreak: 'break-word', fontFamily: mono, maxHeight: 360, overflow: 'auto' },
-        }, lab.resultJson),
-      )
+          React.Fragment,
+          null,
+          h(Row, { label: 'step', value: lab.step, monoFont: true }),
+          h(Row, { label: 'status', value: lab.status }),
+          h(Row, { label: 'summary', value: lab.summary, monoFont: true }),
+          h(Row, { label: 'resultFile', value: lab.resultFile, monoFont: true }),
+          h(Row, { label: 'durationMs', value: String(lab.durationMs) }),
+          h(
+            'pre',
+            {
+              style: {
+                margin: '10px 0 0',
+                padding: 12,
+                borderRadius: 8,
+                background: 'var(--dsw-alias-bg-layer-2)',
+                color: primaryColor,
+                fontSize: 12,
+                lineHeight: 1.5,
+                whiteSpace: 'pre-wrap',
+                wordBreak: 'break-word',
+                fontFamily: mono,
+                maxHeight: 360,
+                overflow: 'auto',
+              },
+            },
+            lab.resultJson
+          )
+        )
       : null,
-    h('div', { style: { marginTop: 12, paddingTop: 12, borderTop: `1px solid ${borderColor}` } },
-      h('button', { type: 'button', style: buttonStyle(false, jumpBusy), disabled: jumpBusy, onClick: startJump },
-        jumpBusy ? t('labJumping') : t('labJump')),
+    h(
+      'div',
+      { style: { marginTop: 12, paddingTop: 12, borderTop: `1px solid ${borderColor}` } },
+      h(
+        'button',
+        {
+          type: 'button',
+          style: buttonStyle(false, jumpBusy),
+          disabled: jumpBusy,
+          onClick: startJump,
+        },
+        jumpBusy ? t('labJumping') : t('labJump')
+      ),
       jumpError !== null
-        ? h('p', { role: 'alert', style: { margin: '8px 0 0', fontSize: 13, color: 'var(--dsw-alias-state-error-primary)' } }, `${t('error')}: ${jumpError}`)
+        ? h(
+            'p',
+            {
+              role: 'alert',
+              style: {
+                margin: '8px 0 0',
+                fontSize: 13,
+                color: 'var(--dsw-alias-state-error-primary)',
+              },
+            },
+            `${t('error')}: ${jumpError}`
+          )
         : null,
       jump !== null
-        ? h('p', { style: { margin: '8px 0 0', fontSize: 12, fontFamily: mono, color: labelColor } }, `opened ${jump.sessionId} via ${jump.openedVia}`)
-        : null,
-    ),
+        ? h(
+            'p',
+            { style: { margin: '8px 0 0', fontSize: 12, fontFamily: mono, color: labelColor } },
+            `opened ${jump.sessionId} via ${jump.openedVia}`
+          )
+        : null
+    )
   )
 
   return h(
@@ -729,35 +948,98 @@ function ProbePage({ t, loadReport, runMarker, runWorkspace, runSessions, runPro
         fontFamily: 'inherit',
       },
     },
-    h('div', { style: { maxWidth: 920, margin: '0 auto' } }, header,
+    h(
+      'div',
+      { style: { maxWidth: 920, margin: '0 auto' } },
+      header,
       h(Card, { title: t('report') }, reportBody),
-      h(Card, { title: t('markerSection') }, markerBody,
-        h('button', { type: 'button', style: buttonStyle(true, markerBusy), disabled: markerBusy, onClick: trigger },
-          markerBusy ? t('triggering') : t('trigger')),
+      h(
+        Card,
+        { title: t('markerSection') },
+        markerBody,
+        h(
+          'button',
+          {
+            type: 'button',
+            style: buttonStyle(true, markerBusy),
+            disabled: markerBusy,
+            onClick: trigger,
+          },
+          markerBusy ? t('triggering') : t('trigger')
+        )
       ),
-      h(Card, { title: t('workspaceSection') }, workspaceBody,
-        h('button', { type: 'button', style: buttonStyle(false, workspaceBusy), disabled: workspaceBusy, onClick: prepareWorkspace },
-          workspaceBusy ? t('preparingWorkspace') : t('prepareWorkspace')),
+      h(
+        Card,
+        { title: t('workspaceSection') },
+        workspaceBody,
+        h(
+          'button',
+          {
+            type: 'button',
+            style: buttonStyle(false, workspaceBusy),
+            disabled: workspaceBusy,
+            onClick: prepareWorkspace,
+          },
+          workspaceBusy ? t('preparingWorkspace') : t('prepareWorkspace')
+        )
       ),
-      h(Card, { title: t('sessionsSection') }, sessionsBody,
-        h('button', { type: 'button', style: buttonStyle(false, sessionsBusy), disabled: sessionsBusy, onClick: createSessions },
-          sessionsBusy ? t('creatingSessions') : t('createSessions')),
+      h(
+        Card,
+        { title: t('sessionsSection') },
+        sessionsBody,
+        h(
+          'button',
+          {
+            type: 'button',
+            style: buttonStyle(false, sessionsBusy),
+            disabled: sessionsBusy,
+            onClick: createSessions,
+          },
+          sessionsBusy ? t('creatingSessions') : t('createSessions')
+        )
       ),
-      h(Card, { title: t('promptSection') }, promptLabBody,
-        h('button', { type: 'button', style: buttonStyle(false, promptLabBusy), disabled: promptLabBusy, onClick: startPromptLab },
-          promptLabBusy ? t('runningPromptLab') : t('runPromptLab')),
+      h(
+        Card,
+        { title: t('promptSection') },
+        promptLabBody,
+        h(
+          'button',
+          {
+            type: 'button',
+            style: buttonStyle(false, promptLabBusy),
+            disabled: promptLabBusy,
+            onClick: startPromptLab,
+          },
+          promptLabBusy ? t('runningPromptLab') : t('runPromptLab')
+        )
       ),
-      h(Card, { title: t('h1Section') }, h1Body,
-        h('button', { type: 'button', style: buttonStyle(false, h1Busy), disabled: h1Busy, onClick: startH1 },
-          h1Busy ? t('preparingH1') : t('prepareH1')),
-        h('div', { style: { marginTop: 8 } },
-          h('button', { type: 'button', style: buttonStyle(false, h1VerifyBusy), disabled: h1VerifyBusy, onClick: startH1Verify },
-            h1VerifyBusy ? t('verifyingH1') : t('verifyH1')),
+      h(
+        Card,
+        { title: t('h1Section') },
+        h1Body,
+        h(
+          'button',
+          { type: 'button', style: buttonStyle(false, h1Busy), disabled: h1Busy, onClick: startH1 },
+          h1Busy ? t('preparingH1') : t('prepareH1')
         ),
-        h1VerifyText,
+        h(
+          'div',
+          { style: { marginTop: 8 } },
+          h(
+            'button',
+            {
+              type: 'button',
+              style: buttonStyle(false, h1VerifyBusy),
+              disabled: h1VerifyBusy,
+              onClick: startH1Verify,
+            },
+            h1VerifyBusy ? t('verifyingH1') : t('verifyH1')
+          )
+        ),
+        h1VerifyText
       ),
-      h(Card, { title: t('labSection') }, labBody),
-    ),
+      h(Card, { title: t('labSection') }, labBody)
+    )
   )
 }
 
@@ -807,27 +1089,44 @@ export function apply(ctx) {
         const result = await remoteCtx.remote.runtimeProbe.verifyH1({ runId: null })
         if (!result || !result.ok) return result
         const id = result.value.h1SessionId
-        const ui = (typeof ctx.get === 'function' ? ctx.get('uiWorkspace') : undefined) || ctx.uiWorkspace
+        const ui =
+          (typeof ctx.get === 'function' ? ctx.get('uiWorkspace') : undefined) || ctx.uiWorkspace
         if (!ui || typeof ui.openSession !== 'function') {
-          return { ok: false, error: { code: 'runtime-probe/ui-unavailable', message: 'uiWorkspace.openSession is unavailable' } }
+          return {
+            ok: false,
+            error: {
+              code: 'runtime-probe/ui-unavailable',
+              message: 'uiWorkspace.openSession is unavailable',
+            },
+          }
         }
         ui.openSession(id)
         return { ok: true, value: { sessionId: id, openedVia: 'uiWorkspace.openSession' } }
       },
     }
-    remoteCtx.slots.inject('sidebar.panellist', () => remoteCtx.slots.register({
-      name: 'sidebar.panellist',
-      id: PANEL_ID,
-      order: 50,
-      locale: NS,
-      label: () => t('panel'),
-    }, PanelIcon))
-    remoteCtx.slots.inject('main', () => remoteCtx.slots.register({
-      name: 'main',
-      key: PANEL_ID,
-      locale: NS,
-      inject: () => api,
-    }, ProbePage))
+    remoteCtx.slots.inject('sidebar.panellist', () =>
+      remoteCtx.slots.register(
+        {
+          name: 'sidebar.panellist',
+          id: PANEL_ID,
+          order: 50,
+          locale: NS,
+          label: () => t('panel'),
+        },
+        PanelIcon
+      )
+    )
+    remoteCtx.slots.inject('main', () =>
+      remoteCtx.slots.register(
+        {
+          name: 'main',
+          key: PANEL_ID,
+          locale: NS,
+          inject: () => api,
+        },
+        ProbePage
+      )
+    )
   })
   return mounted
 }

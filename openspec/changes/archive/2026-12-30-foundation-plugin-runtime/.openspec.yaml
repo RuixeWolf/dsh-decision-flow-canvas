@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-30
+goal: Deliver a working, installable Decision Flow Canvas Host/Client plugin
+  foundation on rc.2 before building workflow features.

@@ -18,18 +18,18 @@
 
 所有用户路径是相对授权根的 POSIX 风格字符串（`/` 分段），先做纯语法校验，再访问文件系统。默认拒绝项（与 `tests/unit/file-path-policy.test.ts` 表驱动用例一致）：
 
-| 类别 | 拒绝原因（`PATH_UNSAFE`） |
-|---|---|
-| 非字符串、空字符串 | `invalid_type`、`empty` |
-| 绝对路径、盘符、UNC、反斜杠 | `absolute`、`drive_or_unc`、`backslash` |
-| 空段、`.`/`..` 遍历、尾随 `/` | `empty_segment`、`dot_segment` |
-| NUL / C0 控制字符 / DEL | `control_character` |
-| 冒号 / ADS | `ads_colon` |
-| Windows 禁止字符 `< > : " \| ? *` | `forbidden_character`（冒号单列为 `ads_colon`） |
-| 保留设备名（含扩展名与尾点/尾空格变体） | `reserved_name` |
-| 段尾点或尾空格 | `trailing_dot_or_space` |
-| 超过路径长度或深度限额 | `too_long`、`too_deep` |
-| 服务保留路径 `.staging` / `snapshots` | `reserved_service_path` |
+| 类别                                       | 拒绝原因（`PATH_UNSAFE`）                                                                                                                                                                 |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 非字符串、空字符串                         | `invalid_type`、`empty`                                                                                                                                                                   |
+| 绝对路径、盘符、UNC、反斜杠                | `absolute`、`drive_or_unc`、`backslash`                                                                                                                                                   |
+| 空段、`.`/`..` 遍历、尾随 `/`              | `empty_segment`、`dot_segment`                                                                                                                                                            |
+| NUL / C0 控制字符 / DEL                    | `control_character`                                                                                                                                                                       |
+| 冒号 / ADS                                 | `ads_colon`                                                                                                                                                                               |
+| Windows 禁止字符 `< > : " \| ? *`          | `forbidden_character`（冒号单列为 `ads_colon`）                                                                                                                                           |
+| 保留设备名（含扩展名与尾点/尾空格变体）    | `reserved_name`                                                                                                                                                                           |
+| 段尾点或尾空格                             | `trailing_dot_or_space`                                                                                                                                                                   |
+| 超过路径长度或深度限额                     | `too_long`、`too_deep`                                                                                                                                                                    |
+| 服务保留路径 `.staging` / `snapshots`      | `reserved_service_path`                                                                                                                                                                   |
 | 同一目录中 key 碰撞、越界、根/目标标识非法 | `collision`、`outside_root`、`forged_root`、`root_missing`、`root_not_directory`、`root_invalid`、`root_not_absolute`、`destination_invalid`、`snapshot_id_invalid`、`staging_id_invalid` |
 
 - 路径长度按 UTF-16 code unit 计数，默认最大 1,024；深度默认最大 32 段。合法 Unicode、空格和限额内长路径保持原显示名可用。
@@ -52,13 +52,13 @@
 
 `FileStoreLimits` 默认值（Q7）：
 
-| 限额 | 字段 | 默认值 |
-|---|---|---|
-| 单文件 | `maxFileBytes` | 256 MiB = 268,435,456 bytes |
-| 单 manifest/snapshot 总计 | `maxTotalBytes` | 2 GiB = 2,147,483,648 bytes |
-| 条目 | `maxEntries` | 20,000 |
-| 相对路径长度 | `maxPathUtf16CodeUnits` | 1,024 UTF-16 code units |
-| 深度 | `maxDepth` | 32 段 |
+| 限额                      | 字段                    | 默认值                      |
+| ------------------------- | ----------------------- | --------------------------- |
+| 单文件                    | `maxFileBytes`          | 256 MiB = 268,435,456 bytes |
+| 单 manifest/snapshot 总计 | `maxTotalBytes`         | 2 GiB = 2,147,483,648 bytes |
+| 条目                      | `maxEntries`            | 20,000                      |
+| 相对路径长度              | `maxPathUtf16CodeUnits` | 1,024 UTF-16 code units     |
+| 深度                      | `maxDepth`              | 32 段                       |
 
 - 构造 `SafeFileStore({ limits })` 可注入覆盖值；非法值（非正、等于或大于 `Number.MAX_SAFE_INTEGER`、非整数、NaN/无穷或错误类型）以 `INVALID_REQUEST` 拒绝，合法边界“等于允许、超过拒绝”。累计字节与文件大小采用 BigInt 差值比较，`FILE_LIMIT_EXCEEDED` 只携带安全数字参数（`limit`、`actual`、`maximum`）。
 - `scanDirectory(root, relativeDir)` 与 `scanSelection(root, relativePaths)` 会流式 SHA-256 每个选定文件，并在读取前后复核大小与身份；不把大文件整块读入内存。目录遍历或选择列表中的任何缺失、链接、硬链接、非普通文件、碰撞、超限项都会使整个操作失败，不返回部分 manifest。
@@ -123,14 +123,14 @@ Manifest 为固定 schema 的 JSON，条目按 `pathKey` 升序，路径 `displa
 
 Sidecar 为 strict JSON（`schemaVersion: 1`），字段固定：
 
-| 字段 | 含义 |
-|---|---|
-| `schemaVersion` | 固定 `1` |
-| `stagingId` | `stg-<32 hex>`，由 Store 随机生成 |
-| `operationId`、`marker` | operation 归属；marker 为 call marker |
-| `rootId`、`rootDev`、`rootIno` | 根身份；不记录绝对路径 |
-| `relativePath` | `.staging/<stagingId>` |
-| `createdAt` | 注入时钟的 UTC ISO 时间 |
+| 字段                                          | 含义                                                                                                                                                                                                                                                                                                                                                                                                        |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `schemaVersion`                               | 固定 `1`                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `stagingId`                                   | `stg-<32 hex>`，由 Store 随机生成                                                                                                                                                                                                                                                                                                                                                                           |
+| `operationId`、`marker`                       | operation 归属；marker 为 call marker                                                                                                                                                                                                                                                                                                                                                                       |
+| `rootId`、`rootDev`、`rootIno`                | 根身份；不记录绝对路径                                                                                                                                                                                                                                                                                                                                                                                      |
+| `relativePath`                                | `.staging/<stagingId>`                                                                                                                                                                                                                                                                                                                                                                                      |
+| `createdAt`                                   | 注入时钟的 UTC ISO 时间                                                                                                                                                                                                                                                                                                                                                                                     |
 | `expectedDestination`、`expectedManifestHash` | 预发布意图；初始均为 `null`，必须同时为 null 或同时有效；`expectedDestination` 还必须是合法发布路径（`snapshots/<snapshotId>` 或非保留相对路径）且长度 ≤1,024，否则归属校验及 handle 版 `publishStaging` 的 sidecar 解析均按 `sidecar_invalid` 报告 `STAGING_OWNERSHIP_INVALID`。Store、sidecar 与 journal DTO 统一固定持久化目标上限 1,024：更小的注入路径限额同样生效，更大的注入上限不会提升该持久化上限 |
 
 ### 5.2 操作步骤与失败语义
@@ -177,18 +177,18 @@ Sidecar 为 strict JSON（`schemaVersion: 1`），字段固定：
 
 目标路径或目标内部出现 junction/symlink 时 `verifyDestinationManifest` 返回 `FILE_LINK_UNSAFE`，`recover` 原样返回该错误并保持 operation 非终态，不产生 committed 证据；目标文件被占用/暂时不可读或扫描中变化时返回对应的 `FILE_LOCKED`/`FILE_IO_FAILED`/`FILE_CHANGED`，不误报为 `conflict`。显式 retry 的 rename 返回 `DESTINATION_EXISTS` 后重新验证目标时，若二次校验返回上述任一错误也原样传播，不落入 `conflict`。
 
-| 条件 | 结果/动作 | 对应集成测试名称（`tests/integration/fs/file-recovery.test.ts` 等） |
-|---|---|---|
-| 目标存在且 manifest hash 等于预期 | 视为已完成证据：`performed`/`committed`；非终态或 `recovery_required` 记录 `succeeded` 与恢复结果，不二次发布；已是 `succeeded` 返回 `already_committed`；已是终态 `failed` 时不再改状态，返回 `already_committed` 且 `operationUpdated:false`，不误报冲突；可在确认后移除 sidecar | `reconciles a crash after publish from target manifest evidence without republishing`；`marks a crash after publish as committed through explicit recovery and preserves the target`；`preserves a committed target when the operation is already failed` |
-| 目标不存在且完整 staging 存在 | 无显式 retry 时返回 `retry_required`，`in_progress` 转 `recovery_required`，保留 staging；只有 `recover(id,{retry:true})` 才在同一无覆盖/校验流程下重试 | `requires an explicit retry when target is absent and intact staging exists`；`moves in_progress to recovery_required when staging is intact but no retry was requested` |
-| journaled 快照在 `beforePublish` 已记录意图后发布失败（如 `EXDEV`） | 快照的 catch 不内联删除 staging/sidecar；operation 进入 `recovery_required`，`recover` 返回 `retry_required`，显式 `retry:true` 可重新校验并发布 | `preserves journaled snapshot staging after publish failure for explicit recovery retry` |
-| 终态 `failed`/`succeeded` 且目标不存在 | 返回 `not_applicable`（`operationUpdated:false`），不发布、不删除 staging、不改变终态；显式 retry 仅允许 `pending`/`in_progress`/`recovery_required` | `does not publish or mutate state when explicit retry is requested for terminal operations` |
-| 目标存在但 hash 不等或不是安全目录 | `conflict`：报告预期/观察 hash，保留目标与 staging，不改 operation，不覆盖/删除任何一方 | `reports a conflict and preserves both sides when an existing target hash differs`；`resolves a raced destination commit or conflict without overwriting the target` |
-| 目标缺失但 staging 内容/清单不完整或被篡改 | `integrity_invalid`（`FILE_INTEGRITY_MISMATCH`），保留 staging 以便诊断，不发布 | `reports integrity_invalid when staged content is tampered and ownership_invalid when sidecar is invalid` |
-| sidecar 缺失/损坏/与 journal 意图或 operation 不匹配/树不安全 | `ownership_invalid`（`STAGING_OWNERSHIP_INVALID`），不清理、不发布 | `reports integrity_invalid when staged content is tampered and ownership_invalid when sidecar is invalid`；`preserves tampered, missing, wrong-operation and wrong-root sidecars with STAGING_OWNERSHIP_INVALID`；`rejects a sidecar whose destination disagrees with journal intent and unsafe staging trees` |
-| 未提交 owned staging 清理 | 仅删除三重验证通过且不带 `publishIntent` 的 staging 与 sidecar，更新 operation owned resources 并追加 `operation_resources_cleaned` 审计；清理未知项报告到 `unowned` 不删除；校验失败的已记录引用进入 `ownershipIssues`（`STAGING_OWNERSHIP_INVALID`）；重复清理幂等 | `removes owned staging and sidecar, preserves unowned files and snapshots, and is idempotent`；`preserves tampered, missing, wrong-operation and wrong-root sidecars with STAGING_OWNERSHIP_INVALID` |
-| 未提交 publishIntent staging 自动清理 | 自动清理保留 staging/sidecar，并在 `preserved` 中报告 `publish_intent_requires_recovery`（sidecar-only 意图即使目标已存在也按此分类）；待 `SafeFileRecovery` 显式 retry 或人工处理，不自动删除证据 | `preserves publish-intent staging from automatic cleanup until explicit retry`；`preserves staging when sidecar has a publish intent absent from the journal resource`；`preserves sidecar-only intent as pending recovery even when the destination exists` |
-| 已发布快照 | 永不当作 staging 自动清理（带 publishIntent 时按上一条保留）；目标 hash 不匹配时报告冲突并保留双方 | `never cleans a published snapshot as staging` |
+| 条件                                                                | 结果/动作                                                                                                                                                                                                                                                                          | 对应集成测试名称（`tests/integration/fs/file-recovery.test.ts` 等）                                                                                                                                                                                                                                            |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 目标存在且 manifest hash 等于预期                                   | 视为已完成证据：`performed`/`committed`；非终态或 `recovery_required` 记录 `succeeded` 与恢复结果，不二次发布；已是 `succeeded` 返回 `already_committed`；已是终态 `failed` 时不再改状态，返回 `already_committed` 且 `operationUpdated:false`，不误报冲突；可在确认后移除 sidecar | `reconciles a crash after publish from target manifest evidence without republishing`；`marks a crash after publish as committed through explicit recovery and preserves the target`；`preserves a committed target when the operation is already failed`                                                      |
+| 目标不存在且完整 staging 存在                                       | 无显式 retry 时返回 `retry_required`，`in_progress` 转 `recovery_required`，保留 staging；只有 `recover(id,{retry:true})` 才在同一无覆盖/校验流程下重试                                                                                                                            | `requires an explicit retry when target is absent and intact staging exists`；`moves in_progress to recovery_required when staging is intact but no retry was requested`                                                                                                                                       |
+| journaled 快照在 `beforePublish` 已记录意图后发布失败（如 `EXDEV`） | 快照的 catch 不内联删除 staging/sidecar；operation 进入 `recovery_required`，`recover` 返回 `retry_required`，显式 `retry:true` 可重新校验并发布                                                                                                                                   | `preserves journaled snapshot staging after publish failure for explicit recovery retry`                                                                                                                                                                                                                       |
+| 终态 `failed`/`succeeded` 且目标不存在                              | 返回 `not_applicable`（`operationUpdated:false`），不发布、不删除 staging、不改变终态；显式 retry 仅允许 `pending`/`in_progress`/`recovery_required`                                                                                                                               | `does not publish or mutate state when explicit retry is requested for terminal operations`                                                                                                                                                                                                                    |
+| 目标存在但 hash 不等或不是安全目录                                  | `conflict`：报告预期/观察 hash，保留目标与 staging，不改 operation，不覆盖/删除任何一方                                                                                                                                                                                            | `reports a conflict and preserves both sides when an existing target hash differs`；`resolves a raced destination commit or conflict without overwriting the target`                                                                                                                                           |
+| 目标缺失但 staging 内容/清单不完整或被篡改                          | `integrity_invalid`（`FILE_INTEGRITY_MISMATCH`），保留 staging 以便诊断，不发布                                                                                                                                                                                                    | `reports integrity_invalid when staged content is tampered and ownership_invalid when sidecar is invalid`                                                                                                                                                                                                      |
+| sidecar 缺失/损坏/与 journal 意图或 operation 不匹配/树不安全       | `ownership_invalid`（`STAGING_OWNERSHIP_INVALID`），不清理、不发布                                                                                                                                                                                                                 | `reports integrity_invalid when staged content is tampered and ownership_invalid when sidecar is invalid`；`preserves tampered, missing, wrong-operation and wrong-root sidecars with STAGING_OWNERSHIP_INVALID`；`rejects a sidecar whose destination disagrees with journal intent and unsafe staging trees` |
+| 未提交 owned staging 清理                                           | 仅删除三重验证通过且不带 `publishIntent` 的 staging 与 sidecar，更新 operation owned resources 并追加 `operation_resources_cleaned` 审计；清理未知项报告到 `unowned` 不删除；校验失败的已记录引用进入 `ownershipIssues`（`STAGING_OWNERSHIP_INVALID`）；重复清理幂等               | `removes owned staging and sidecar, preserves unowned files and snapshots, and is idempotent`；`preserves tampered, missing, wrong-operation and wrong-root sidecars with STAGING_OWNERSHIP_INVALID`                                                                                                           |
+| 未提交 publishIntent staging 自动清理                               | 自动清理保留 staging/sidecar，并在 `preserved` 中报告 `publish_intent_requires_recovery`（sidecar-only 意图即使目标已存在也按此分类）；待 `SafeFileRecovery` 显式 retry 或人工处理，不自动删除证据                                                                                 | `preserves publish-intent staging from automatic cleanup until explicit retry`；`preserves staging when sidecar has a publish intent absent from the journal resource`；`preserves sidecar-only intent as pending recovery even when the destination exists`                                                   |
+| 已发布快照                                                          | 永不当作 staging 自动清理（带 publishIntent 时按上一条保留）；目标 hash 不匹配时报告冲突并保留双方                                                                                                                                                                                 | `never cleans a published snapshot as staging`                                                                                                                                                                                                                                                                 |
 
 ### 6.4 人工冲突处理
 
@@ -199,3 +199,11 @@ Sidecar 为 strict JSON（`schemaVersion: 1`），字段固定：
 - 自动化测试使用系统临时目录、合成文件与临时 SQLite 数据库；不访问 `probes/runtime/`、宿主数据或真实用户目录。
 - `tests/unit/file-path-policy.test.ts`、`file-manifest.test.ts`、`file-system.test.ts` 与 `tests/integration/fs/` 覆盖路径、限额、canonical/manifest、授权根、链接/硬链接、扫描注入、staging/sidecar、原子发布/无覆盖/跨卷、快照、锁定、journal/恢复/清理各分支。
 - 实际执行环境、通过/跳过项、Linux/Node 版本结果与未验证残余见 [P1-SAFE-FILES-REPORT.md](P1-SAFE-FILES-REPORT.md)。本手册不把 Windows 文件符号链接权限限制、TOCTOU 残余或本地测试声称为 DSH Desktop 实机 D 部分验收通过。
+
+## 8. P2 受控工作流/节点目录树（`workflow-board-sessions` 使用的 `DirectoryTreeService`）
+
+- P2 新增 `src/infrastructure/fs/directory-tree-service.ts` 与 `workspace-directory.ts`，在既有 `SafeFileStore` 上增加受控目录树能力：只接受已授权根；`.decision-flow` 容器按受控方式建立/校验；staging 树在同一个受控 `.staging` 下创建，目录创建/写入通过 `SafeFileStore` 完成；发布前核对 staging 清单与树安全（拒绝链接/重解析点/越界/大小写与 NFC 折叠碰撞等），同卷无覆盖发布（`rename`），发布后复核目标树/清单哈希；只清理能从 sidecar/归属证据确认属于当前 operation 的 staging。
+- 布局：工作流创建在 Workspace 的 `.decision-flow/.staging/<stagingId>` 初始化后发布到 `.decision-flow/workflows/<workflowId>`（含 `workflow.sqlite`）；工作流根下 `.staging` 用于节点树 staging，`nodes/<nodeId>` 为节点目录。D5 节点布局实测顶层为 `agent`、`handoff`、`inputs`，`agent` 下为 `artifacts` 与 `work`；当前实现不创建 `outputs` 目录。宿主原生的只读 Session 以封闭目录（`nodes/<nodeId>/agent`）准备，但**不**把工作流/节点目录宣称为 P4 的 Agent 工具或写入 guard；P4 前只读是宿主公开权限预设的复核。
+- 进程重启后的 staging 恢复：`SafeFileStore.recoverStagingHandle(root, { stagingId, operationId, marker })` 重新校验根身份/ownership sidecar/树安全后，从 sidecar 建立新的句柄；`DirectoryTreeService` 的内存句柄表为空时授权根并调用它，再执行目录创建/发布意图/发布；缺失 staging、链接/不安全树、错误 operation/marker 或错误根路径仍以 `STAGING_OWNERSHIP_INVALID` 拒绝。`finalizeCommittedSidecar`、`removeOwnedStaging`、`retryPublishFromRecovery`、发布树/清单校验本身不依赖内存句柄。
+- 错误与恢复：缺失/不安全根、未知 staging、目标已存在/冲突、跨卷发布、清单/哈希不一致、链接/重解析点或不安全树以稳定文件错误码（如 `PATH_UNSAFE`、`DESTINATION_EXISTS`、`FILE_LINK_UNSAFE`、`FILE_INTEGRITY_MISMATCH`、`FILE_CHANGED`、`FILE_IO_FAILED` 等）报告；不覆盖既有目标、不删除未知/非归属文件。工作流创建恢复使用的 staging 证据（`staging_id`、`publish_manifest_hash` 等）持久化在全局库创建意图中，不借用 P1 operation journal 的 owned resource 记录。
+- 测试：`tests/integration/fs/directory-tree.test.ts` 覆盖合法树、链接/越界/已存在目标/跨卷、发布后清单复核与归属 staging 清理；`tests/integration/workflows/workflow-creation.test.ts`、`root-provisioning.test.ts` 覆盖创建/根 provisioning 下的崩溃点与恢复；真实 rc.2 上根节点目录/文件实测结果见 [P2-WORKFLOW-BOARD-REPORT.md](P2-WORKFLOW-BOARD-REPORT.md)。

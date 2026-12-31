@@ -1,0 +1,20 @@
+{
+  "name": "@local/dsh-p2-foundation-check",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Disposable rc.2 Host verification bundle for the foundation Host integration port.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "dsh": "0.4.0-rc.2"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -33,7 +33,11 @@ export type { TypertOwnedValue } from './owned-value.ts'
 export { isRemoteJsonValue, isRemoteUplinkItem } from './json-value.ts'
 export { createTypertRemoteInfo, isTypertRemoteMethod } from './remote-info.ts'
 export { principalOf } from './principal.ts'
-export type { RemoteAccessResource, RemoteAccessResourceKind, RemoteAccessResourceOf } from './remote-access.ts'
+export type {
+  RemoteAccessResource,
+  RemoteAccessResourceKind,
+  RemoteAccessResourceOf,
+} from './remote-access.ts'
 
 const TYPERT_REMOTE_SEGMENT_PATTERN = /^[A-Za-z0-9_$.-]+$/
 
@@ -136,8 +140,7 @@ export interface TypertGatewayBinding<Service extends object = object> {
 
 /** Invocation mode recorded by a Remote method decorator. */
 export type RemoteInvocationMarker =
-  | { readonly kind: 'direct' }
-  | { readonly kind: 'context'; readonly context: string }
+  { readonly kind: 'direct' } | { readonly kind: 'context'; readonly context: string }
 
 /** One decorator marker discovered for a live Service instance. */
 export interface RemoteMethodMarker {
@@ -189,7 +192,9 @@ export interface RemoteScopeOptions<WireArgs extends readonly unknown[] = never>
  * @template WireArgs - the decorated method's positional parameters as the
  *   wire carries them; the default `never` admits readers of any tuple.
  */
-export interface RemoteMethodOptions<WireArgs extends readonly unknown[] = never> extends RemoteScopeOptions<WireArgs> {
+export interface RemoteMethodOptions<
+  WireArgs extends readonly unknown[] = never,
+> extends RemoteScopeOptions<WireArgs> {
   /** `stream`: deliver each Iterable item over the shared logical-stream carrier. */
   readonly mode?: 'stream'
 }
@@ -197,12 +202,12 @@ export interface RemoteMethodOptions<WireArgs extends readonly unknown[] = never
 /** A decorator whose `resources` readers were checked against the decorated method's parameters. */
 type RemoteTypedMethodDecorator<This extends object, Args extends unknown[], Result> = (
   method: (this: This, ...args: Args) => Result,
-  context: ClassMethodDecoratorContext<This, (this: This, ...args: Args) => Result>,
+  context: ClassMethodDecoratorContext<This, (this: This, ...args: Args) => Result>
 ) => void
 
 type RemoteMethodDecorator = <This extends object, Args extends unknown[], Result>(
   method: (this: This, ...args: Args) => Result,
-  context: ClassMethodDecoratorContext<This, (this: This, ...args: Args) => Result>,
+  context: ClassMethodDecoratorContext<This, (this: This, ...args: Args) => Result>
 ) => void
 
 interface RemoteInitializerContext<This extends object> {
@@ -250,7 +255,7 @@ const REMOTE_METHOD_DESCRIPTOR = '@deepseek-ai/dsh-typert-protocol/remote-method
 export function bindTypertRemote<Service extends object>(
   service: Service,
   serviceKey: string,
-  options: TypertGatewayBindingOptions = {},
+  options: TypertGatewayBindingOptions = {}
 ): TypertGatewayBinding<Service> {
   validateName('service key', serviceKey)
   const namespace = options.namespace ?? serviceKey
@@ -271,7 +276,11 @@ export abstract class TypertRemoteService<out T = never> extends Service<T> {
    * @param serviceKey - exact Cordis service key and default wire namespace.
    * @param options - optional wire namespace.
    */
-  protected constructor(ctx: Context, serviceKey: string, options: TypertGatewayBindingOptions = {}) {
+  protected constructor(
+    ctx: Context,
+    serviceKey: string,
+    options: TypertGatewayBindingOptions = {}
+  ) {
     super(ctx, serviceKey)
     this.typertRemote = bindTypertRemote(this, this.name, options)
   }
@@ -295,7 +304,7 @@ function provideInvocationAccessor(ctx: Context): void {
  */
 export function Remote<This extends object, Args extends unknown[], Result>(
   _method: (this: This, ...args: Args) => Result,
-  context: ClassMethodDecoratorContext<This, (this: This, ...args: Args) => Result>,
+  context: ClassMethodDecoratorContext<This, (this: This, ...args: Args) => Result>
 ): void
 /**
  * Mark one public instance method with an endpoint name.
@@ -309,24 +318,28 @@ export function Remote(name: string): RemoteMethodDecorator
  * @returns a standard method decorator.
  */
 export function Remote<This extends object, Args extends unknown[], Result>(
-  options: NoInfer<RemoteMethodOptions<RemoteWireArgs<Args>>>,
+  options: NoInfer<RemoteMethodOptions<RemoteWireArgs<Args>>>
 ): RemoteTypedMethodDecorator<This, Args, Result>
 export function Remote<This extends object, Args extends unknown[], Result>(
   methodExportOrOptions: string | RemoteMethodOptions | ((this: This, ...args: Args) => Result),
-  context?: ClassMethodDecoratorContext<This, (this: This, ...args: Args) => Result>,
+  context?: ClassMethodDecoratorContext<This, (this: This, ...args: Args) => Result>
 ): void | RemoteMethodDecorator {
   if (typeof methodExportOrOptions === 'string') {
     validateName('Remote export name', methodExportOrOptions)
     return remoteDecorator({ kind: 'direct' }, { exportName: methodExportOrOptions })
   }
   if (typeof methodExportOrOptions === 'object') {
-    return remoteDecorator({ kind: 'direct' }, markerOptions(
-      methodExportOrOptions,
-      REMOTE_OPTION_KEYS,
-      'Remote options require name, mode: "stream", or resources',
-    ))
+    return remoteDecorator(
+      { kind: 'direct' },
+      markerOptions(
+        methodExportOrOptions,
+        REMOTE_OPTION_KEYS,
+        'Remote options require name, mode: "stream", or resources'
+      )
+    )
   }
-  if (context === undefined) throw new TypeError('typert-protocol: Remote decorator context is missing')
+  if (context === undefined)
+    throw new TypeError('typert-protocol: Remote decorator context is missing')
   addMarkerInitializer(context, { kind: 'direct' })
 }
 
@@ -334,10 +347,17 @@ const REMOTE_OPTION_KEYS: ReadonlySet<string> = new Set(['name', 'mode', 'resour
 const REMOTE_SCOPE_OPTION_KEYS: ReadonlySet<string> = new Set(['name', 'resources'])
 
 /** Validate one decorator options object against its accepted keys and select the marker fields. */
-function markerOptions(options: RemoteMethodOptions, accepted: ReadonlySet<string>, requirement: string): RemoteMarkerOptions {
+function markerOptions(
+  options: RemoteMethodOptions,
+  accepted: ReadonlySet<string>,
+  requirement: string
+): RemoteMarkerOptions {
   const keys = Reflect.ownKeys(options)
-  if (keys.length === 0 || keys.some(key => typeof key !== 'string' || !accepted.has(key))
-    || (Object.hasOwn(options, 'mode') && options.mode !== 'stream')) {
+  if (
+    keys.length === 0 ||
+    keys.some((key) => typeof key !== 'string' || !accepted.has(key)) ||
+    (Object.hasOwn(options, 'mode') && options.mode !== 'stream')
+  ) {
     throw new TypeError(`typert-protocol: ${requirement}`)
   }
   const { mode, name, resources } = options
@@ -358,17 +378,18 @@ function resourceReaders(resources: object): Readonly<Record<string, TypertResou
     }
     readers[kind] = reader as TypertResourceReader
   }
-  if (Object.keys(readers).length === 0) throw new TypeError('typert-protocol: Remote resources require at least one reader')
+  if (Object.keys(readers).length === 0)
+    throw new TypeError('typert-protocol: Remote resources require at least one reader')
   return Object.freeze(readers)
 }
 
 function remoteDecorator(
   invocation: RemoteInvocationMarker,
-  options: RemoteMarkerOptions = {},
+  options: RemoteMarkerOptions = {}
 ): RemoteMethodDecorator {
   return function <This extends object, Args extends unknown[], Result>(
     _method: (this: This, ...args: Args) => Result,
-    context: ClassMethodDecoratorContext<This, (this: This, ...args: Args) => Result>,
+    context: ClassMethodDecoratorContext<This, (this: This, ...args: Args) => Result>
   ): void {
     addMarkerInitializer(context, invocation, options)
   }
@@ -380,7 +401,10 @@ function remoteDecorator(
  * @param name - optional Remote export name; defaults to the method name.
  * @returns a standard method decorator that records a versioned prototype descriptor.
  */
-export function RemoteScope(key: Extract<keyof TypertContextMap, string>, name?: string): RemoteMethodDecorator
+export function RemoteScope(
+  key: Extract<keyof TypertContextMap, string>,
+  name?: string
+): RemoteMethodDecorator
 /**
  * Create a decorator for a Remote Scope method with endpoint or resource options.
  * @param key - scope key declared through the Context map.
@@ -389,11 +413,11 @@ export function RemoteScope(key: Extract<keyof TypertContextMap, string>, name?:
  */
 export function RemoteScope<This extends object, Args extends unknown[], Result>(
   key: Extract<keyof TypertContextMap, string>,
-  options: NoInfer<RemoteScopeOptions<RemoteWireArgs<Args>>>,
+  options: NoInfer<RemoteScopeOptions<RemoteWireArgs<Args>>>
 ): RemoteTypedMethodDecorator<This, Args, Result>
 export function RemoteScope(
   key: Extract<keyof TypertContextMap, string>,
-  option?: string | RemoteScopeOptions,
+  option?: string | RemoteScopeOptions
 ): RemoteMethodDecorator {
   validateName('Scope key', key)
   const invocation: RemoteInvocationMarker = { kind: 'context', context: key }
@@ -402,11 +426,10 @@ export function RemoteScope(
     validateName('Remote export name', option)
     return remoteDecorator(invocation, { exportName: option })
   }
-  return remoteDecorator(invocation, markerOptions(
-    option,
-    REMOTE_SCOPE_OPTION_KEYS,
-    'RemoteScope options require name or resources',
-  ))
+  return remoteDecorator(
+    invocation,
+    markerOptions(option, REMOTE_SCOPE_OPTION_KEYS, 'RemoteScope options require name or resources')
+  )
 }
 
 /**
@@ -418,7 +441,7 @@ export function RemoteScope(
 export function remoteMethods(service: object): readonly RemoteMethodMarker[] {
   const prototype = Object.getPrototypeOf(service) as object | null
   if (prototype === null) return []
-  return (readRemoteMethodDescriptor(prototype)?.methods ?? []).map(marker => ({ ...marker }))
+  return (readRemoteMethodDescriptor(prototype)?.methods ?? []).map((marker) => ({ ...marker }))
 }
 
 function readRemoteMethodDescriptor(prototype: object): RemoteMethodDescriptorV1 | undefined {
@@ -430,7 +453,9 @@ function readRemoteMethodDescriptor(prototype: object): RemoteMethodDescriptorV1
   }
   const version: unknown = Reflect.get(descriptor, 'version')
   if (version !== 1) {
-    throw new TypeError(`typert-protocol: unsupported Remote method descriptor version ${String(version)}`)
+    throw new TypeError(
+      `typert-protocol: unsupported Remote method descriptor version ${String(version)}`
+    )
   }
   const methods: unknown = Reflect.get(descriptor, 'methods')
   if (!Array.isArray(methods)) {
@@ -442,16 +467,20 @@ function readRemoteMethodDescriptor(prototype: object): RemoteMethodDescriptorV1
 function addMarkerInitializer<This extends object>(
   context: RemoteInitializerContext<This>,
   invocation: RemoteInvocationMarker,
-  options: RemoteMarkerOptions = {},
+  options: RemoteMarkerOptions = {}
 ): void {
   if (context.private || context.static || typeof context.name !== 'string') {
-    throw new TypeError('typert-protocol: Remote decorators require a public instance method with a string name')
+    throw new TypeError(
+      'typert-protocol: Remote decorators require a public instance method with a string name'
+    )
   }
   const method = context.name
   context.addInitializer(function (this: This) {
     const prototype = Object.getPrototypeOf(this) as object | null
     if (prototype === null) {
-      throw new TypeError(`typert-protocol: cannot mark Remote method "${method}" on an object without a prototype`)
+      throw new TypeError(
+        `typert-protocol: cannot mark Remote method "${method}" on an object without a prototype`
+      )
     }
     mark(prototype, method, invocation, options)
   })
@@ -461,7 +490,7 @@ function mark(
   prototype: object,
   method: string,
   invocation: RemoteInvocationMarker,
-  { mode, exportName, resources }: RemoteMarkerOptions,
+  { mode, exportName, resources }: RemoteMarkerOptions
 ): void {
   const descriptor = readRemoteMethodDescriptor(prototype)
   const marker: StoredRemoteMethod = Object.freeze({
@@ -471,13 +500,16 @@ function mark(
     invocation: Object.freeze(invocation),
     ...(resources === undefined ? {} : { resources }),
   })
-  const current = descriptor?.methods.find(candidate => candidate.method === method)
+  const current = descriptor?.methods.find((candidate) => candidate.method === method)
   if (current !== undefined) {
     // One decorator application owns one frozen reader record, so identity marks the same declaration.
-    if (current.exportName === marker.exportName
-      && current.mode === marker.mode
-      && current.resources === marker.resources
-      && sameInvocation(current.invocation, invocation)) return
+    if (
+      current.exportName === marker.exportName &&
+      current.mode === marker.mode &&
+      current.resources === marker.resources &&
+      sameInvocation(current.invocation, invocation)
+    )
+      return
     throw new Error(`typert-protocol: Remote method "${method}" has conflicting invocation markers`)
   }
   Object.defineProperty(prototype, REMOTE_METHOD_DESCRIPTOR, {
@@ -497,6 +529,8 @@ function sameInvocation(left: RemoteInvocationMarker, right: RemoteInvocationMar
 
 function validateName(subject: string, value: string): void {
   if (!isTypertRemoteSegment(value)) {
-    throw new TypeError(`typert-protocol: ${subject} must contain only RPC endpoint segment characters`)
+    throw new TypeError(
+      `typert-protocol: ${subject} must contain only RPC endpoint segment characters`
+    )
   }
 }

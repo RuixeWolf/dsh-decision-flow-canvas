@@ -8,17 +8,10 @@
     "registered": true,
     "restricted": true,
     "guardInstalled": true,
-    "visibleTools": [
-      "runtime_probe_decide",
-      "cua_run_code"
-    ],
+    "visibleTools": ["runtime_probe_decide", "cua_run_code"],
     "decisionToolListed": true,
-    "allowedTools": [
-      "runtime_probe_decide"
-    ],
-    "unhiddenToolsDeniedByGuard": [
-      "cua_run_code"
-    ],
+    "allowedTools": ["runtime_probe_decide"],
+    "unhiddenToolsDeniedByGuard": ["cua_run_code"],
     "installed": true
   },
   "batchStateAfterTool": {
@@ -70,9 +63,7 @@
     "snapshotFilesMatchSnapshotRecord": false,
     "snapshotFilesUnchangedAfterFork": true,
     "childResolved": true,
-    "childSeedEventTypes": [
-      "session/end-seed"
-    ],
+    "childSeedEventTypes": ["session/end-seed"],
     "consistent": false
   },
   "modelCall": {
@@ -159,11 +150,7 @@
         "seq": 21,
         "type": "tool/result",
         "isError": false,
-        "dataKeys": [
-          "turn",
-          "step",
-          "message"
-        ]
+        "dataKeys": ["turn", "step", "message"]
       },
       {
         "seq": 22,
@@ -185,11 +172,7 @@
     "toolResults": [
       {
         "isError": false,
-        "dataKeys": [
-          "turn",
-          "step",
-          "message"
-        ],
+        "dataKeys": ["turn", "step", "message"],
         "content": "decision batch w4-batch-1 is waiting; resumeKey=resume-key-w4-batch-1"
       }
     ]
@@ -205,17 +188,10 @@
     "registered": true,
     "restricted": true,
     "guardInstalled": true,
-    "visibleTools": [
-      "runtime_probe_decide",
-      "cua_run_code"
-    ],
+    "visibleTools": ["runtime_probe_decide", "cua_run_code"],
     "decisionToolListed": true,
-    "allowedTools": [
-      "runtime_probe_decide"
-    ],
-    "unhiddenToolsDeniedByGuard": [
-      "cua_run_code"
-    ],
+    "allowedTools": ["runtime_probe_decide"],
+    "unhiddenToolsDeniedByGuard": ["cua_run_code"],
     "installed": true
   },
   "afterRestart": {
@@ -326,9 +302,7 @@
     "toolResults": [],
     "userResumePromptCount": 3,
     "turnStarts": 1,
-    "turnEnds": [
-      "completed"
-    ],
+    "turnEnds": ["completed"],
     "resumedExactlyOnce": true
   },
   "lateDuplicate": {

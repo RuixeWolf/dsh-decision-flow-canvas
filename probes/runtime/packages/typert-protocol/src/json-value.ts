@@ -45,7 +45,8 @@ function visitJsonValue(value: unknown, ancestors: Set<object>): boolean {
     for (const key of Reflect.ownKeys(value)) {
       if (typeof key !== 'string') return false
       const descriptor = Object.getOwnPropertyDescriptor(value, key)
-      if (descriptor?.enumerable !== true || !visitJsonValue(Reflect.get(value, key), ancestors)) return false
+      if (descriptor?.enumerable !== true || !visitJsonValue(Reflect.get(value, key), ancestors))
+        return false
     }
     return true
   } finally {

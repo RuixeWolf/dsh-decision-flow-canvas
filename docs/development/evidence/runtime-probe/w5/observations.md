@@ -17,17 +17,17 @@ Host 进程内调用 `runW5SqliteLab(ctx)`；其详细结构化结果独立写�
 
 `lab/w5-sqlite.json`（`capturedAt 2026-12-25T12:03:45Z`，`totalMs 91`）：
 
-| 检查 | 实测 |
-|---|---|
-| 驱动 | `await import('node:sqlite')` 在真实 Host 进程内成功；导出 `DatabaseSync, Session, StatementSync, backup, constants` |
-| 宿主进程 | `process.versions`: Node `24.22.3`、Electron `44.11.5`、ABI(modules) `149`、sqlite `3.54.1`；Host PID `9524`（非开发机 Node、非 `:memory:`） |
-| 文件库 | `DSH_HOME/probes/runtime-probe/lab/w5/cap09.db`（探针自有 lab，非产品库） |
-| 版本 | `select sqlite_version()` = `3.54.1` |
-| 外键 | `PRAGMA foreign_keys = ON` 后查询 `{foreign_keys:1}`；插入不存在 node 的 marker 抛 `ERR_SQLITE_ERROR` / `errcode 787` / `FOREIGN KEY constraint failed`，行数保持 1 |
-| busy timeout | `PRAGMA busy_timeout = 5000` 后查询 `{timeout:5000}` |
-| 事务 | `BEGIN IMMEDIATE` 插入并 `COMMIT` 后 markers=1；再 `BEGIN IMMEDIATE` 插入后 `ROLLBACK` 仍为 1（回滚移除了该行） |
-| WAL | `PRAGMA journal_mode = WAL` 返回 `{journal_mode:'wal'}`，随后查询仍 `wal`；打开期间 `cap09.db-wal`（45,352 B）与 `-shm` 存在，主库 4,096 B（存在未检查点 WAL 页） |
-| 关闭重开 | `db.close()` 后重新 `new DatabaseSync(cap09.db)`：nodes=1、markers=1、labels `['commit-1']`、`user_version=1`、journal_mode 仍 `wal`（`markerRowsSurviveReopen:true`） |
+| 检查         | 实测                                                                                                                                                                   |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 驱动         | `await import('node:sqlite')` 在真实 Host 进程内成功；导出 `DatabaseSync, Session, StatementSync, backup, constants`                                                   |
+| 宿主进程     | `process.versions`: Node `24.22.3`、Electron `44.11.5`、ABI(modules) `149`、sqlite `3.54.1`；Host PID `9524`（非开发机 Node、非 `:memory:`）                           |
+| 文件库       | `DSH_HOME/probes/runtime-probe/lab/w5/cap09.db`（探针自有 lab，非产品库）                                                                                              |
+| 版本         | `select sqlite_version()` = `3.54.1`                                                                                                                                   |
+| 外键         | `PRAGMA foreign_keys = ON` 后查询 `{foreign_keys:1}`；插入不存在 node 的 marker 抛 `ERR_SQLITE_ERROR` / `errcode 787` / `FOREIGN KEY constraint failed`，行数保持 1    |
+| busy timeout | `PRAGMA busy_timeout = 5000` 后查询 `{timeout:5000}`                                                                                                                   |
+| 事务         | `BEGIN IMMEDIATE` 插入并 `COMMIT` 后 markers=1；再 `BEGIN IMMEDIATE` 插入后 `ROLLBACK` 仍为 1（回滚移除了该行）                                                        |
+| WAL          | `PRAGMA journal_mode = WAL` 返回 `{journal_mode:'wal'}`，随后查询仍 `wal`；打开期间 `cap09.db-wal`（45,352 B）与 `-shm` 存在，主库 4,096 B（存在未检查点 WAL 页）      |
+| 关闭重开     | `db.close()` 后重新 `new DatabaseSync(cap09.db)`：nodes=1、markers=1、labels `['commit-1']`、`user_version=1`、journal_mode 仍 `wal`（`markerRowsSurviveReopen:true`） |
 
 ### 冷重启复核（2026-12-26 06:25:38Z；Desktop 再次重启，新 GUI 端口 `127.0.0.1:7862`，Host PID `9936`）
 

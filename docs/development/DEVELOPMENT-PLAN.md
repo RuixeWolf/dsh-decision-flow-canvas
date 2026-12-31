@@ -4,16 +4,16 @@
 
 ## 里程碑
 
-| 阶段 | 目标/建议 change slug       | 前置 | 验收出口                                      |
-| ---- | --------------------------- | ---- | --------------------------------------------- |
-| P0   | runtime-probe               | 无   | 真机能力报告、最小插件安装、核心 CAP 通过     |
+| 阶段 | 目标/建议 change slug                                                        | 前置 | 验收出口                                      |
+| ---- | ---------------------------------------------------------------------------- | ---- | --------------------------------------------- |
+| P0   | runtime-probe                                                                | 无   | 真机能力报告、最小插件安装、核心 CAP 通过     |
 | P1   | foundation-domain-contracts / foundation-persistence / foundation-safe-files | P0   | 领域/SQLite/迁移/文件/adapter 基础、测试夹具  |
-| P2   | workflow-board-sessions     | P1   | Workflows、原生 Session 创建、画布与详情/导航 |
-| P3   | structured-decisions        | P2   | 自研结构化决策、批次、恢复、继承模型          |
-| P4   | implementation-acceptance   | P3   | 双门禁、独立产物、交接、冻结及恢复            |
-| P5   | branch-inherit-compare      | P4   | 两类复制、严格子级、候选组、决策/产物对比     |
-| P6   | templates-lifecycle-release | P5   | 模板、归档安全删除、发布及重开                |
-| P7   | desktop-release-hardening   | P6   | 完整实机测试、跨平台设计、安装更新、发布准备  |
+| P2   | workflow-board-sessions                                                      | P1   | Workflows、原生 Session 创建、画布与详情/导航 |
+| P3   | structured-decisions                                                         | P2   | 自研结构化决策、批次、恢复、继承模型          |
+| P4   | implementation-acceptance                                                    | P3   | 双门禁、独立产物、交接、冻结及恢复            |
+| P5   | branch-inherit-compare                                                       | P4   | 两类复制、严格子级、候选组、决策/产物对比     |
+| P6   | templates-lifecycle-release                                                  | P5   | 模板、归档安全删除、发布及重开                |
+| P7   | desktop-release-hardening                                                    | P6   | 完整实机测试、跨平台设计、安装更新、发布准备  |
 
 ## P0：运行时验证，不先做大型 UI
 
@@ -32,14 +32,14 @@
 
 P1 为库级基础：交付纯领域契约、SQLite/迁移/恢复与文件安全库，不包含可安装 Cordis 插件、Remote API 或 UI。用户接受 P0 残余限制后，P0 已重评为带明示限制的 GO（见 [RUNTIME-REPORT.md](RUNTIME-REPORT.md)），并授权以该库级基础推进 P1。本阶段按依赖顺序拆分为 `foundation-domain-contracts`（领域契约、DTO、HostAdapter 端口/fake/skeleton、日志）、`foundation-persistence`（SQLite、迁移与恢复）、`foundation-safe-files`（SafeFileStore 与文件安全）；后两者依赖前者验证并归档后再应用。
 
-- [ ] T1-01 TS strict、npm scripts、测试/lint、锁文件、MIT/LICENSE、目录及 i18n 骨架；host runtime 依赖按 P0。
-- [ ] T1-02 Domain IDs、模型与状态 guard、两类边计算、候选组约束、revision、错误码（FR-02/03/04/05）。
-- [ ] T1-03 Global index、per-workflow SQLite repositories、唯一约束/索引、schema_migrations、初始化 SQL（FR-08）。
-- [ ] T1-04 按需迁移、WAL-aware backup、版本拒绝、失败恢复与真实旧 schema fixture（FR-08）。
-- [ ] T1-05 SafeFileStore：归属根、path validation、junction/link/大小写、manifest/hash、staging/rename、限额、快照（FR-06）。
-- [ ] T1-06 Operation journal、idempotency、optimistic compare-and-swap、故障注入、恢复/对账服务（FR-08）。
-- [ ] T1-07 HostAdapter interface、fake 及真实 driver skeleton；结构化日志（最小敏感内容）、权限错误（FR-07）。
-- [ ] T1-08 UI/API DTO schema 与 capability flags，单元/集成 CI；验收迁移与文件隔离检查。
+- [x] T1-01 TS strict、npm scripts、测试/lint、锁文件、MIT/LICENSE、目录及 i18n 骨架；host runtime 依赖按 P0。
+- [x] T1-02 Domain IDs、模型与状态 guard、两类边计算、候选组约束、revision、错误码（FR-02/03/04/05）。
+- [x] T1-03 Global index、per-workflow SQLite repositories、唯一约束/索引、schema_migrations、初始化 SQL（FR-08）。
+- [x] T1-04 按需迁移、WAL-aware backup、版本拒绝、失败恢复与真实旧 schema fixture（FR-08）。
+- [x] T1-05 SafeFileStore：归属根、path validation、junction/link/大小写、manifest/hash、staging/rename、限额、快照（FR-06）。
+- [x] T1-06 Operation journal、idempotency、optimistic compare-and-swap、故障注入、恢复/对账服务（FR-08）。
+- [x] T1-07 HostAdapter interface、fake 及真实 driver skeleton；结构化日志（最小敏感内容）、权限错误（FR-07）。
+- [x] T1-08 UI/API DTO schema 与 capability flags，单元/集成 CI；验收迁移与文件隔离检查。
 
 门禁：AT-02、AT-03、AT-13、AT-14、AT-15、AT-17、AT-26。基础 I/O 单元测试使用临时隔离目录。
 
@@ -47,14 +47,16 @@ P1 门禁说明（2026-12-29 对账）：AT-26 在 P1 仅执行非 Desktop 检�
 
 ## P2：工作流、看板与原生会话
 
-- [ ] T2-01 Workspace 选择（独立/已有）、工作流创建/列表/详情、工作根确认、空白创建（FR-01）。
-- [ ] T2-02 createRoot command + provisioning saga，建立 Session 与节点目录绑定，重复命令/失败可恢复（FR-03）。
-- [ ] T2-03 DSH client slot/sidebar/main、remote API、列表/画布查询，不在客户端访问 DB（FR-02/07）。
-- [ ] T2-04 图布局与边图例、节点卡、缩放/过滤/定位/键盘选中，节点详情基础（FR-02）。
-- [ ] T2-05 原生跳转、Session 状态映射、缺失提示；内嵌会话 P0 支持时接入真实原生视图（FR-07）。
-- [ ] T2-06 实机创建/重启/连续操作，zh-CN/en 字典覆盖当前界面。
+P2 拆为两步：先以 `foundation-plugin-runtime` 变更交付可安装的 `0.4.0-rc.2` Host/Client bundle、只读 Remote、公开 Host 集成端口、Client 外壳与 React Flow 兼容性画布并完成实机复核；该变更通过并归档后，再由 `workflow-board-sessions` 实现下列工作流/节点/Session 业务。基础层不声称 P2 产品验收通过；`foundation-plugin-runtime` 的 rc.2 证据与限制见 [P2-FOUNDATION-REPORT.md](P2-FOUNDATION-REPORT.md)。`workflow-board-sessions` 已实现 T2-01～T2-06 的代码、自动测试与真实 rc.2 Desktop 实机验收（用户真实重启 Desktop 后完成 UI 新建、根创建、列表/筛选、故障→Retry、键盘/缩放、详情、原生跳转、zh-CN/浅色切换；修复 Remote 服务代理私有成员、主按钮 token、重启后 Host 服务过早捕获问题）；边界：最终 lazy 修复后未做第二次 Desktop 重启、packed tarball 未激活、远端 CI/macOS/Linux 未验证，详见 [P2-WORKFLOW-BOARD-REPORT.md](P2-WORKFLOW-BOARD-REPORT.md)。
 
-门禁：AT-01、AT-02、AT-03、AT-12、AT-16。此阶段可用空白/fixture 展示分支边，真实分支 P5。
+- [x] T2-01 Workspace 选择（独立/已有）、工作流创建/列表/详情、工作根确认、空白创建（FR-01）。（逻辑与 UI 已实现；真实 Host 创建/注册与 UI 表单渲染已验证，UI 内完整新建流程未实机端到端执行，见报告。）
+- [x] T2-02 createRoot command + provisioning saga，建立 Session 与节点目录绑定，重复命令/失败可恢复（FR-03）。（真实 rc.2 成功路径/幂等/唯一根拒绝已验证；失败/未知/候选/重试由故障注入测试覆盖。）
+- [x] T2-03 DSH client slot/sidebar/main、remote API、列表/画布查询，不在客户端访问 DB（FR-02/07）。（真实 Desktop 列表面板/看板加载/详情已验证；Remote 代理调用问题已修复并回归。）
+- [x] T2-04 图布局与边图例、节点卡、缩放/过滤/定位/键盘选中，节点详情基础（FR-02）。（已实现并由纯函数/组件测试覆盖；实机确认看板/节点卡/详情/图例/控件渲染与点击选中，键盘/筛选/缩放操作未实机逐项执行。）
+- [x] T2-05 原生跳转、Session 状态映射、缺失提示；内嵌会话 P0 支持时接入真实原生视图（FR-07）。（真实 Desktop 原生跳转同一只读 Session 已验证；状态映射/缺失/漂移由测试覆盖；P0 不支持内嵌，AT-16 内嵌保持未达。）
+- [x] T2-06 实机创建/重启/连续操作，zh-CN/en 字典覆盖当前界面。（已在真实 rc.2 Desktop（含用户真实重启）完成：Host/Client 实机创建、已有/专用 Workspace UI 新建、根创建进度与失败→Retry、跨 Workspace 列表/搜索/筛选、键盘/缩放/重新布局、详情、原生跳转、中文+浅色与英文+深色切换（恢复原设置）；双语字典测试通过。边界：最终 lazy 修复后未做第二次 Desktop 重启、packed tarball 未激活、远端 CI/macOS/Linux 未验证；见 [P2-WORKFLOW-BOARD-REPORT.md](P2-WORKFLOW-BOARD-REPORT.md)。）
+
+门禁：AT-01、AT-02、AT-03、AT-12、AT-16。此阶段可用空白/fixture 展示分支边，真实分支 P5。`workflow-board-sessions` 的验收追踪（真实重启后补齐实机矩阵）：AT-01 本阶段实机通过（真实重启后数据/UI 重开、已有/专用 Workspace UI 新建、跨 Workspace 列表/筛选、根创建；边界：最终 lazy 修复后未做第二次 Desktop 重启、packed tarball 未激活）；AT-02 只读看板/详情/筛选/键盘/缩放布局/图例实机 + fixture 边与布局覆盖（真实分支 P5，实机仅根节点）；AT-03 成功路径、安全拒绝、隔离 junction 目录失败→Retry 实机，其余故障由 fake Host 测试覆盖；AT-12 仅只读预设复核（完整写入隔离 P4）；AT-16 仅原生跳转两次实机（内嵌未达）；AT-17/AT-26 适用部分有实机/自动证据（中文+浅色、英文+深色实机并恢复），未执行项（packed tarball、远端 CI、macOS/Linux）见报告。
 
 ## P3：自定义结构化决策
 

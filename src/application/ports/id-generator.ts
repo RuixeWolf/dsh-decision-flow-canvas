@@ -1,4 +1,4 @@
-import type { BusinessIdByKind, BusinessIdKind } from '../../shared/ids.js';
+import type { BusinessIdByKind, BusinessIdKind } from '../../shared/ids.js'
 
 /**
  * Injected generator for branded business identifiers. Implementations must
@@ -6,5 +6,5 @@ import type { BusinessIdByKind, BusinessIdKind } from '../../shared/ids.js';
  * never come from this port.
  */
 export interface IdGenerator {
-  next<K extends BusinessIdKind>(kind: K): BusinessIdByKind[K];
+  next<K extends BusinessIdKind>(kind: K): BusinessIdByKind[K]
 }

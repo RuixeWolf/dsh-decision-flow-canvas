@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "hostVersion": "0.4.0-rc.2",
+  "capturedAt": "2026-12-30T09:19:00Z",
+  "window": "DeepSeek Harness Desktop main window (dsh-app://app/), Developer Tools console DOM query",
+  "plugin": "dsh-decision-flow-canvas@0.1.0 (linked local bundle via official plugin manager)",
+  "checks": {
+    "initialPanelAfterReload": {
+      "styleElements": [
+        ["node_modules/@xyflow/react/dist/style.css", 18383],
+        ["src/client/styles/panel.css", 4555]
+      ],
+      "reactFlowInstances": 1,
+      "reactFlowNodes": 0,
+      "reactFlowEdges": 0,
+      "controlAriaLabels": ["Zoom in", "Zoom out", "Fit view"],
+      "viewportBefore": "translate(0px, 0px) scale(1)",
+      "statusGeneration": "d644788d-f7ce-490d-a6c6-710757f0c249",
+      "statusReady": true
+    },
+    "zoomInInteraction": {
+      "viewportAfter": "translate(-95.8px, -32px) scale(1.2)"
+    },
+    "afterDisable": {
+      "styleElements": 0,
+      "reactFlowInstances": 0,
+      "panel": false,
+      "sidebarEntryButtons": 0
+    },
+    "afterReEnable": {
+      "styleElements": 2,
+      "reactFlowInstances": 1,
+      "panel": true,
+      "sidebarEntryButtons": 1,
+      "statusGeneration": "1fd5633e-b586-45dc-8436-3ccf389ad0c5",
+      "generationChanged": true
+    }
+  },
+  "limits": [
+    "Live locale switching between zh-CN and en and live light/dark theme switching were not executed in the Desktop window; dictionary completeness and host-theme-token usage are covered by unit tests and static checks.",
+    "Desktop restart was not executed because restarting the running Desktop would terminate the active implementation session; disable/enable, renderer reload and uninstall of the disposable verification bundle were executed.",
+    "Invalid-request rejection, stale-generation rejection and reconnect behaviour are covered by unit/contract tests, not by live network-interruption probes."
+  ]
+}

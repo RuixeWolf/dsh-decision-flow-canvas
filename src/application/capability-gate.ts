@@ -1,13 +1,13 @@
-import type { CapabilityAssessment, CapabilityKey, CapabilityReport } from '../shared/capability.js';
-import { appError, type AppResult } from '../shared/errors/index.js';
-import { err, ok } from '../shared/result.js';
-import type { HostOperation } from '../shared/vocabulary.js';
+import type { CapabilityAssessment, CapabilityKey, CapabilityReport } from '../shared/capability.js'
+import { appError, type AppResult } from '../shared/errors/index.js'
+import { err, ok } from '../shared/result.js'
+import type { HostOperation } from '../shared/vocabulary.js'
 
 export function findCapability(
   report: CapabilityReport,
-  key: CapabilityKey,
+  key: CapabilityKey
 ): CapabilityAssessment | null {
-  return report.capabilities.find((entry) => entry.key === key) ?? null;
+  return report.capabilities.find((entry) => entry.key === key) ?? null
 }
 
 /**
@@ -20,17 +20,17 @@ export function requireHostCapability(
   report: CapabilityReport,
   key: CapabilityKey,
   operation: HostOperation,
-  options: { readonly acceptPartial?: boolean } = {},
+  options: { readonly acceptPartial?: boolean } = {}
 ): AppResult<CapabilityAssessment> {
-  const entry = findCapability(report, key);
+  const entry = findCapability(report, key)
   if (entry === null || entry.status === 'no' || entry.status === 'unknown') {
     return err(
       appError('CAPABILITY_UNAVAILABLE', {
         capability: key,
         operation,
         reason: 'capability_not_verified',
-      }),
-    );
+      })
+    )
   }
   if (entry.status === 'partial' && options.acceptPartial !== true) {
     return err(
@@ -38,8 +38,8 @@ export function requireHostCapability(
         capability: key,
         operation,
         reason: 'capability_not_verified',
-      }),
-    );
+      })
+    )
   }
-  return ok(entry);
+  return ok(entry)
 }

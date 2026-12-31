@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "runId": "2026-12-30T08-59-30-879Z",
+  "capturedAt": "2026-12-30T08:59:30.880Z",
+  "host": {
+    "dshVersion": "0.4.0-rc.2",
+    "platform": "win32",
+    "arch": "x64",
+    "node": "24.22.3",
+    "electron": "44.11.5"
+  },
+  "services": {
+    "workspaceRegistry": true,
+    "sessionController": true,
+    "workingDirectory": true,
+    "permissionPresets": true,
+    "sandboxPolicy": true
+  },
+  "steps": {
+    "listWorkspacesBefore": {
+      "ok": true,
+      "count": 23
+    },
+    "registerWorkspace": {
+      "ok": true,
+      "created": true,
+      "hasMainDirectory": true,
+      "sessionCount": 0
+    },
+    "workspaceMainDirectoryMatches": {
+      "ok": true,
+      "matches": true
+    },
+    "enclosureLinkRejected": {
+      "rejected": true,
+      "reason": "enclosure-link"
+    },
+    "provisionSession": {
+      "status": "ready",
+      "sessionId": "session-60c5be2b-835b-4f8f-9cbe-00e8a71e5b82",
+      "created": true,
+      "enclosureLabel": "nodes/node-p2-foundation-check/agent",
+      "readOnlyApplied": true,
+      "readOnlyVerified": true,
+      "workingDirectoryVerified": true,
+      "sandboxRootVerified": true,
+      "promptSent": false
+    },
+    "listSessionsAfter": {
+      "ok": true,
+      "total": 517,
+      "sessionListed": true,
+      "session": {
+        "sessionId": "session-60c5be2b-835b-4f8f-9cbe-00e8a71e5b82",
+        "running": false,
+        "blank": true,
+        "agentAvailable": true,
+        "updatedAt": 1798621170998
+      }
+    },
+    "readSessionState": {
+      "ok": true,
+      "state": {
+        "active": true,
+        "running": false,
+        "pendingInput": [],
+        "queueSize": 1
+      }
+    },
+    "applyReadOnlyOnExisting": {
+      "ok": true,
+      "alreadyReadOnlyVerified": true,
+      "notReadyReason": null
+    },
+    "prepareRecheck": {
+      "ok": true,
+      "ready": true,
+      "enclosureLabel": "nodes/node-p2-foundation-check/agent",
+      "readOnlyVerified": true,
+      "workingDirectoryVerified": true,
+      "sandboxRootVerified": true
+    }
+  },
+  "workspaceId": "5ec67c1d-cdbf-4293-8e77-bf925af30757"
+}

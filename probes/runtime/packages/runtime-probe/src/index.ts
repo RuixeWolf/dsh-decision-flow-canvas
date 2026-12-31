@@ -24,16 +24,19 @@ import { homedir } from 'node:os'
 import { basename, join } from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
 import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
+import { attachGuardManager } from './lab/guard.ts'
+import { runLabStep } from './lab/index.ts'
+import { attachScopeManager } from './lab/scope.ts'
 import type {
-  ProbeMarkerRequest,
-  ProbeMarkerResult,
-  ProbeLabRequest,
-  ProbeLabResult,
-  ProbeLabStep,
   ProbeH1Request,
   ProbeH1Result,
   ProbeH1VerifyRequest,
   ProbeH1VerifyResult,
+  ProbeLabRequest,
+  ProbeLabResult,
+  ProbeLabStep,
+  ProbeMarkerRequest,
+  ProbeMarkerResult,
   ProbePromptLabRequest,
   ProbePromptLabResult,
   ProbePromptLabSession,
@@ -47,9 +50,6 @@ import type {
   RuntimeProbeStorage,
   RuntimeVersions,
 } from './types.ts'
-import { runLabStep } from './lab/index.ts'
-import { attachScopeManager } from './lab/scope.ts'
-import { attachGuardManager } from './lab/guard.ts'
 
 export type {
   ProbeMarkerRequest,
@@ -130,7 +130,7 @@ const MAX_MARKERS = 500
 function probePackageVersion(): string {
   try {
     const manifest = JSON.parse(
-      readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
+      readFileSync(new URL('../package.json', import.meta.url), 'utf8')
     ) as { version?: unknown }
     if (typeof manifest.version === 'string') return manifest.version
   } catch {
@@ -232,11 +232,11 @@ function parseState(raw: string): PersistedState | undefined {
     }
     const item = candidate as Record<string, unknown>
     if (
-      typeof item.requestId !== 'string'
-      || typeof item.label !== 'string'
-      || typeof item.markerId !== 'string'
-      || typeof item.acceptedAt !== 'string'
-      || typeof item.sequence !== 'number'
+      typeof item.requestId !== 'string' ||
+      typeof item.label !== 'string' ||
+      typeof item.markerId !== 'string' ||
+      typeof item.acceptedAt !== 'string' ||
+      typeof item.sequence !== 'number'
     ) {
       return undefined
     }
@@ -251,7 +251,10 @@ function parseState(raw: string): PersistedState | undefined {
   return { schemaVersion: 1, markers }
 }
 
-function loadState(): { status: RuntimeProbeStorage['stateStatus']; state: PersistedState | undefined } {
+function loadState(): {
+  status: RuntimeProbeStorage['stateStatus']
+  state: PersistedState | undefined
+} {
   let raw: string
   try {
     raw = readFileSync(statePath(), 'utf8')
@@ -261,9 +264,7 @@ function loadState(): { status: RuntimeProbeStorage['stateStatus']; state: Persi
     return { status: 'unreadable', state: undefined }
   }
   const state = parseState(raw)
-  return state === undefined
-    ? { status: 'unreadable', state: undefined }
-    : { status: 'ok', state }
+  return state === undefined ? { status: 'unreadable', state: undefined } : { status: 'ok', state }
 }
 
 function writeStateAtomic(state: PersistedState): void {
@@ -288,12 +289,12 @@ function markerIdOf(requestId: string): string {
 
 function invalid(
   field: 'request' | 'requestId' | 'label',
-  reason: 'not-object' | 'unknown-field' | 'missing' | 'pattern' | 'too-long',
+  reason: 'not-object' | 'unknown-field' | 'missing' | 'pattern' | 'too-long'
 ): never {
   throw new RemoteError(
     'runtime-probe/invalid-request',
     `runtime probe: invalid ${field} (${reason})`,
-    { field, reason },
+    { field, reason }
   )
 }
 
@@ -351,7 +352,7 @@ export default class RuntimeProbeService extends TypertRemoteService {
         stateFile: STATE_RELATIVE,
         stateStatus: status,
         markerCount: markers.length,
-        lastRequestIds: markers.slice(-5).map(marker => marker.requestId),
+        lastRequestIds: markers.slice(-5).map((marker) => marker.requestId),
       },
       notes: [
         status === 'missing'
@@ -378,16 +379,16 @@ export default class RuntimeProbeService extends TypertRemoteService {
       throw new RemoteError(
         'runtime-probe/state-unavailable',
         'runtime probe: state file is unreadable',
-        { reason: 'unreadable' },
+        { reason: 'unreadable' }
       )
     }
-    const existing = state.markers.find(marker => marker.requestId === valid.requestId)
+    const existing = state.markers.find((marker) => marker.requestId === valid.requestId)
     if (existing !== undefined) {
       if (existing.label !== valid.label) {
         throw new RemoteError(
           'runtime-probe/id-conflict',
           `runtime probe: requestId "${valid.requestId}" was already recorded with another label`,
-          { requestId: valid.requestId },
+          { requestId: valid.requestId }
         )
       }
       return {
@@ -418,7 +419,7 @@ export default class RuntimeProbeService extends TypertRemoteService {
       throw new RemoteError(
         'runtime-probe/state-unavailable',
         'runtime probe: state file could not be written',
-        { reason: 'write-failed' },
+        { reason: 'write-failed' }
       )
     }
     return {
@@ -449,17 +450,33 @@ export default class RuntimeProbeService extends TypertRemoteService {
     }
     const runId = record.runId
     if (typeof runId !== 'string' || runId.length === 0) {
-      throw new RemoteError('runtime-probe/workspace-unavailable', 'runtime probe: runId is required', { reason: 'invalid-run-id' })
+      throw new RemoteError(
+        'runtime-probe/workspace-unavailable',
+        'runtime probe: runId is required',
+        { reason: 'invalid-run-id' }
+      )
     }
     if (!WORKSPACE_RUN_ID_PATTERN.test(runId)) {
-      throw new RemoteError('runtime-probe/workspace-unavailable', 'runtime probe: runId must match the restricted pattern', { reason: 'invalid-run-id' })
+      throw new RemoteError(
+        'runtime-probe/workspace-unavailable',
+        'runtime probe: runId must match the restricted pattern',
+        { reason: 'invalid-run-id' }
+      )
     }
-    const registry = (this.ctx as unknown as { get(name: string): unknown }).get('workspaceRegistry') as {
-      create(path: string, title?: string): Promise<{ id: unknown; title: unknown }>
-      list(): readonly unknown[]
-    } | undefined
+    const registry = (this.ctx as unknown as { get(name: string): unknown }).get(
+      'workspaceRegistry'
+    ) as
+      | {
+          create(path: string, title?: string): Promise<{ id: unknown; title: unknown }>
+          list(): readonly unknown[]
+        }
+      | undefined
     if (registry === undefined) {
-      throw new RemoteError('runtime-probe/workspace-unavailable', 'runtime probe: workspaceRegistry service is unavailable', { reason: 'service-missing' })
+      throw new RemoteError(
+        'runtime-probe/workspace-unavailable',
+        'runtime probe: workspaceRegistry service is unavailable',
+        { reason: 'service-missing' }
+      )
     }
     const directory = join(stateDir(), 'lab', runId, 'workspace')
     mkdirSync(directory, { recursive: true })
@@ -473,7 +490,11 @@ export default class RuntimeProbeService extends TypertRemoteService {
       }
     } catch (error) {
       this.ctx.logger.warn(error)
-      throw new RemoteError('runtime-probe/workspace-unavailable', 'runtime probe: workspace creation failed', { reason: 'create-failed' })
+      throw new RemoteError(
+        'runtime-probe/workspace-unavailable',
+        'runtime probe: workspace creation failed',
+        { reason: 'create-failed' }
+      )
     }
   }
 
@@ -495,30 +516,70 @@ export default class RuntimeProbeService extends TypertRemoteService {
       if (key !== 'runId') invalid('request', 'unknown-field')
     }
     const rawRunId = record.runId
-    if (rawRunId !== null && (typeof rawRunId !== 'string' || !WORKSPACE_RUN_ID_PATTERN.test(rawRunId))) {
-      throw new RemoteError('runtime-probe/workspace-unavailable', 'runtime probe: runId must be null or match the restricted pattern', { reason: 'invalid-run-id' })
+    if (
+      rawRunId !== null &&
+      (typeof rawRunId !== 'string' || !WORKSPACE_RUN_ID_PATTERN.test(rawRunId))
+    ) {
+      throw new RemoteError(
+        'runtime-probe/workspace-unavailable',
+        'runtime probe: runId must be null or match the restricted pattern',
+        { reason: 'invalid-run-id' }
+      )
     }
-    const registry = (this.ctx as unknown as { get(name: string): unknown }).get('workspaceRegistry') as {
-      create(path: string, title?: string): Promise<{ id: unknown; path?: unknown; title?: unknown; defaultEnvironmentId?: unknown }>
-      list(): readonly { id: unknown; path?: unknown; title?: unknown; defaultEnvironmentId?: unknown }[]
-      environments?: { mainDirectory(id: unknown): string }
-    } | undefined
-    const mainDirectory = (candidate: { path?: unknown; defaultEnvironmentId?: unknown }): string | undefined => {
+    const registry = (this.ctx as unknown as { get(name: string): unknown }).get(
+      'workspaceRegistry'
+    ) as
+      | {
+          create(
+            path: string,
+            title?: string
+          ): Promise<{
+            id: unknown
+            path?: unknown
+            title?: unknown
+            defaultEnvironmentId?: unknown
+          }>
+          list(): readonly {
+            id: unknown
+            path?: unknown
+            title?: unknown
+            defaultEnvironmentId?: unknown
+          }[]
+          environments?: { mainDirectory(id: unknown): string }
+        }
+      | undefined
+    const mainDirectory = (candidate: {
+      path?: unknown
+      defaultEnvironmentId?: unknown
+    }): string | undefined => {
       try {
         if (registry?.environments !== undefined && candidate.defaultEnvironmentId !== undefined) {
           return registry.environments.mainDirectory(candidate.defaultEnvironmentId)
         }
-      } catch { /* fall through */ }
+      } catch {
+        /* fall through */
+      }
       return typeof candidate.path === 'string' ? candidate.path : undefined
     }
-    const controller = (this.ctx as unknown as { get(name: string): unknown }).get('sessionController') as {
-      create(request: { workspaceId?: string }): Promise<{ sessionId: string }>
-      list(request: Record<string, never>, signal: AbortSignal): Promise<{
-        items: readonly { sessionId: string; cwd?: string; blank: boolean }[]
-      }>
-    } | undefined
+    const controller = (this.ctx as unknown as { get(name: string): unknown }).get(
+      'sessionController'
+    ) as
+      | {
+          create(request: { workspaceId?: string }): Promise<{ sessionId: string }>
+          list(
+            request: Record<string, never>,
+            signal: AbortSignal
+          ): Promise<{
+            items: readonly { sessionId: string; cwd?: string; blank: boolean }[]
+          }>
+        }
+      | undefined
     if (registry === undefined || controller === undefined) {
-      throw new RemoteError('runtime-probe/workspace-unavailable', 'runtime probe: workspaceRegistry or sessionController is unavailable', { reason: 'service-missing' })
+      throw new RemoteError(
+        'runtime-probe/workspace-unavailable',
+        'runtime probe: workspaceRegistry or sessionController is unavailable',
+        { reason: 'service-missing' }
+      )
     }
     try {
       let workspace: { id: unknown; path?: unknown; title?: unknown } | undefined
@@ -526,14 +587,20 @@ export default class RuntimeProbeService extends TypertRemoteService {
       if (rawRunId === null) {
         workspace = registry.list().find((candidate) => {
           const directory = mainDirectory(candidate)
-          return typeof candidate.title === 'string'
-            && candidate.title.startsWith('Runtime probe workspace ')
-            && typeof directory === 'string'
-            && directory.includes('probes')
-            && directory.includes('runtime-probe')
+          return (
+            typeof candidate.title === 'string' &&
+            candidate.title.startsWith('Runtime probe workspace ') &&
+            typeof directory === 'string' &&
+            directory.includes('probes') &&
+            directory.includes('runtime-probe')
+          )
         })
         if (workspace === undefined) {
-          throw new RemoteError('runtime-probe/workspace-unavailable', 'runtime probe: no disposable test Workspace exists', { reason: 'missing-workspace' })
+          throw new RemoteError(
+            'runtime-probe/workspace-unavailable',
+            'runtime probe: no disposable test Workspace exists',
+            { reason: 'missing-workspace' }
+          )
         }
         workspaceIdLabel = `existing:${String(workspace.title)}`
       } else {
@@ -547,15 +614,35 @@ export default class RuntimeProbeService extends TypertRemoteService {
       const second = await controller.create({ workspaceId })
       const signal = new AbortController().signal
       const listed = await controller.list({}, signal)
-      const workspaceAfter = registry.list().find(candidate => String(candidate.id) === workspaceId)
-      const workspaceIds: readonly string[] = (workspaceAfter as unknown as { sessionIds?: readonly string[] } | undefined)?.sessionIds ?? []
-      const headers: readonly { id?: unknown; cwd?: unknown; agentPreset?: unknown }[] = (workspaceAfter as unknown as { getSessionHeaders?: () => readonly { id?: unknown; cwd?: unknown; agentPreset?: unknown }[] } | undefined)?.getSessionHeaders?.() ?? []
+      const workspaceAfter = registry
+        .list()
+        .find((candidate) => String(candidate.id) === workspaceId)
+      const workspaceIds: readonly string[] =
+        (workspaceAfter as unknown as { sessionIds?: readonly string[] } | undefined)?.sessionIds ??
+        []
+      const headers: readonly { id?: unknown; cwd?: unknown; agentPreset?: unknown }[] =
+        (
+          workspaceAfter as unknown as
+            | {
+                getSessionHeaders?: () => readonly {
+                  id?: unknown
+                  cwd?: unknown
+                  agentPreset?: unknown
+                }[]
+              }
+            | undefined
+        )?.getSessionHeaders?.() ?? []
       const recordOf = (sessionId: string): ProbeSessionRecord => {
-        const summary = listed.items.find(item => item.sessionId === sessionId)
-        const header = headers.find(item => String(item.id) === sessionId)
+        const summary = listed.items.find((item) => item.sessionId === sessionId)
+        const header = headers.find((item) => String(item.id) === sessionId)
         return {
           sessionId,
-          cwd: typeof header?.cwd === 'string' ? header.cwd : (typeof summary?.cwd === 'string' ? summary.cwd : null),
+          cwd:
+            typeof header?.cwd === 'string'
+              ? header.cwd
+              : typeof summary?.cwd === 'string'
+                ? summary.cwd
+                : null,
           agentPreset: typeof header?.agentPreset === 'string' ? header.agentPreset : null,
           inNativeList: summary !== undefined,
           inWorkspace: workspaceIds.includes(sessionId),
@@ -574,7 +661,11 @@ export default class RuntimeProbeService extends TypertRemoteService {
       if (error instanceof RemoteError) throw error
       const reason = error instanceof Error ? error.message : String(error)
       this.ctx.logger.warn(error)
-      throw new RemoteError('runtime-probe/session-lab-failed', `runtime probe: session lab failed: ${reason}`, { reason: reason.slice(0, 200) })
+      throw new RemoteError(
+        'runtime-probe/session-lab-failed',
+        `runtime probe: session lab failed: ${reason}`,
+        { reason: reason.slice(0, 200) }
+      )
     }
   }
 
@@ -597,42 +688,79 @@ export default class RuntimeProbeService extends TypertRemoteService {
       if (key !== 'runId') invalid('request', 'unknown-field')
     }
     const rawRunId = record.runId
-    if (rawRunId !== null && (typeof rawRunId !== 'string' || !WORKSPACE_RUN_ID_PATTERN.test(rawRunId))) {
-      throw new RemoteError('runtime-probe/workspace-unavailable', 'runtime probe: runId must be null or match the restricted pattern', { reason: 'invalid-run-id' })
+    if (
+      rawRunId !== null &&
+      (typeof rawRunId !== 'string' || !WORKSPACE_RUN_ID_PATTERN.test(rawRunId))
+    ) {
+      throw new RemoteError(
+        'runtime-probe/workspace-unavailable',
+        'runtime probe: runId must be null or match the restricted pattern',
+        { reason: 'invalid-run-id' }
+      )
     }
-    const registry = (this.ctx as unknown as { get(name: string): unknown }).get('workspaceRegistry') as {
-      list(): readonly { id: unknown; path?: unknown; title?: unknown; sessionIds?: readonly string[]; defaultEnvironmentId?: unknown }[]
-      environments?: { mainDirectory(id: unknown): string }
-    } | undefined
-    const mainDirectory = (candidate: { path?: unknown; defaultEnvironmentId?: unknown }): string | undefined => {
+    const registry = (this.ctx as unknown as { get(name: string): unknown }).get(
+      'workspaceRegistry'
+    ) as
+      | {
+          list(): readonly {
+            id: unknown
+            path?: unknown
+            title?: unknown
+            sessionIds?: readonly string[]
+            defaultEnvironmentId?: unknown
+          }[]
+          environments?: { mainDirectory(id: unknown): string }
+        }
+      | undefined
+    const mainDirectory = (candidate: {
+      path?: unknown
+      defaultEnvironmentId?: unknown
+    }): string | undefined => {
       try {
         if (registry?.environments !== undefined && candidate.defaultEnvironmentId !== undefined) {
           return registry.environments.mainDirectory(candidate.defaultEnvironmentId)
         }
-      } catch { /* fall through */ }
+      } catch {
+        /* fall through */
+      }
       return typeof candidate.path === 'string' ? candidate.path : undefined
     }
-    const controller = (this.ctx as unknown as { get(name: string): unknown }).get('sessionController') as {
-      projections(request: { sessionId: string }, signal: AbortSignal): Promise<unknown>
-      state(request: { sessionId: string }, signal: AbortSignal): Promise<unknown>
-      prompt(request: {
-        requestId: string
-        sessionId: string
-        mode: 'queue' | 'steer'
-        content: readonly { type: 'text'; text: string }[]
-      }, signal: AbortSignal): Promise<{ accepted: true }>
-      wait(request: { sessionId: string; timeoutMs?: number; maxMessages?: number }, signal: AbortSignal): Promise<{
-        reason: string
-        state: { running: boolean }
-        output: { records: readonly unknown[] }
-      }>
-    } | undefined
+    const controller = (this.ctx as unknown as { get(name: string): unknown }).get(
+      'sessionController'
+    ) as
+      | {
+          projections(request: { sessionId: string }, signal: AbortSignal): Promise<unknown>
+          state(request: { sessionId: string }, signal: AbortSignal): Promise<unknown>
+          prompt(
+            request: {
+              requestId: string
+              sessionId: string
+              mode: 'queue' | 'steer'
+              content: readonly { type: 'text'; text: string }[]
+            },
+            signal: AbortSignal
+          ): Promise<{ accepted: true }>
+          wait(
+            request: { sessionId: string; timeoutMs?: number; maxMessages?: number },
+            signal: AbortSignal
+          ): Promise<{
+            reason: string
+            state: { running: boolean }
+            output: { records: readonly unknown[] }
+          }>
+        }
+      | undefined
     if (registry === undefined || controller === undefined) {
-      throw new RemoteError('runtime-probe/workspace-unavailable', 'runtime probe: workspaceRegistry or sessionController is unavailable', { reason: 'service-missing' })
+      throw new RemoteError(
+        'runtime-probe/workspace-unavailable',
+        'runtime probe: workspaceRegistry or sessionController is unavailable',
+        { reason: 'service-missing' }
+      )
     }
     const started = Date.now()
     try {
-      let workspace: { id: unknown; sessionIds?: readonly string[]; title?: unknown; path?: unknown } | undefined
+      let workspace:
+        { id: unknown; sessionIds?: readonly string[]; title?: unknown; path?: unknown } | undefined
       if (rawRunId !== null) {
         const directory = join(stateDir(), 'lab', rawRunId, 'workspace')
         workspace = registry.list().find((candidate) => {
@@ -642,18 +770,28 @@ export default class RuntimeProbeService extends TypertRemoteService {
       } else {
         workspace = registry.list().find((candidate) => {
           const main = mainDirectory(candidate)
-          return typeof candidate.title === 'string'
-            && candidate.title.startsWith('Runtime probe workspace ')
-            && typeof main === 'string'
-            && main.includes('runtime-probe')
+          return (
+            typeof candidate.title === 'string' &&
+            candidate.title.startsWith('Runtime probe workspace ') &&
+            typeof main === 'string' &&
+            main.includes('runtime-probe')
+          )
         })
       }
       if (workspace === undefined) {
-        throw new RemoteError('runtime-probe/workspace-unavailable', 'runtime probe: no disposable test Workspace exists', { reason: 'missing-workspace' })
+        throw new RemoteError(
+          'runtime-probe/workspace-unavailable',
+          'runtime probe: no disposable test Workspace exists',
+          { reason: 'missing-workspace' }
+        )
       }
       const sessionIds = (workspace.sessionIds ?? []).slice(0, 2)
       if (sessionIds.length !== 2) {
-        throw new RemoteError('runtime-probe/session-lab-failed', `runtime probe: expected two fixture Sessions, found ${sessionIds.length}`, { reason: 'expected-two-sessions' })
+        throw new RemoteError(
+          'runtime-probe/session-lab-failed',
+          `runtime probe: expected two fixture Sessions, found ${sessionIds.length}`,
+          { reason: 'expected-two-sessions' }
+        )
       }
       const sessions: ProbePromptLabSession[] = []
       for (const sessionId of sessionIds) {
@@ -670,34 +808,54 @@ export default class RuntimeProbeService extends TypertRemoteService {
           error: null,
         }
         try {
-          const projection = await controller.projections({ sessionId }, new AbortController().signal)
+          const projection = await controller.projections(
+            { sessionId },
+            new AbortController().signal
+          )
           outcome.projectionSummary = JSON.stringify(projection).slice(0, 1200)
           const before = await controller.state({ sessionId }, new AbortController().signal)
           outcome.stateSummaryBefore = JSON.stringify(before).slice(0, 400)
           const promptRequestId = `w2-${sessionId.slice(-8)}-${Date.now()}`
-          const accepted = await controller.prompt({
-            requestId: promptRequestId,
-            sessionId,
-            mode: 'queue',
-            content: [{ type: 'text', text: 'Synthetic P0 runtime probe check. Reply with exactly PROBE_OK and do not call any tools.' }],
-          }, new AbortController().signal)
+          const accepted = await controller.prompt(
+            {
+              requestId: promptRequestId,
+              sessionId,
+              mode: 'queue',
+              content: [
+                {
+                  type: 'text',
+                  text: 'Synthetic P0 runtime probe check. Reply with exactly PROBE_OK and do not call any tools.',
+                },
+              ],
+            },
+            new AbortController().signal
+          )
           outcome.promptAccepted = accepted.accepted === true
-          const waited = await controller.wait({ sessionId, timeoutMs: 90000, maxMessages: 40 }, AbortSignal.timeout(120000))
+          const waited = await controller.wait(
+            { sessionId, timeoutMs: 90000, maxMessages: 40 },
+            AbortSignal.timeout(120000)
+          )
           outcome.waitReason = String(waited.reason)
           outcome.runningAfter = waited.state.running === true
           const records = waited.output.records as readonly {
             type?: string
-            event?: { type?: string; data?: { message?: { content?: { type?: string; text?: string }[] } } }
+            event?: {
+              type?: string
+              data?: { message?: { content?: { type?: string; text?: string }[] } }
+            }
           }[]
           outcome.recordCount = records.length
-          outcome.recordTypes = records.map(item => String(item.event?.type ?? item.type ?? 'unknown'))
+          outcome.recordTypes = records.map((item) =>
+            String(item.event?.type ?? item.type ?? 'unknown')
+          )
           const texts: string[] = []
           for (const item of records) {
             if (item.event?.type !== 'assistant/message') continue
             const content = item.event.data?.message?.content
             if (!Array.isArray(content)) continue
             for (const block of content) {
-              if (block && block.type === 'text' && typeof block.text === 'string') texts.push(block.text)
+              if (block && block.type === 'text' && typeof block.text === 'string')
+                texts.push(block.text)
             }
           }
           outcome.assistantText = texts.join(' ').slice(0, 500)
@@ -709,13 +867,21 @@ export default class RuntimeProbeService extends TypertRemoteService {
       const result: ProbePromptLabResult = { sessions, totalDurationMs: Date.now() - started }
       const labDir = join(stateDir(), 'lab')
       mkdirSync(labDir, { recursive: true })
-      writeFileSync(join(labDir, 'w2-prompt-lab.json'), `${JSON.stringify(result, null, 2)}\n`, 'utf8')
+      writeFileSync(
+        join(labDir, 'w2-prompt-lab.json'),
+        `${JSON.stringify(result, null, 2)}\n`,
+        'utf8'
+      )
       return result
     } catch (error) {
       if (error instanceof RemoteError) throw error
       const reason = error instanceof Error ? error.message : String(error)
       this.ctx.logger.warn(error)
-      throw new RemoteError('runtime-probe/session-lab-failed', `runtime probe: prompt lab failed: ${reason}`, { reason: reason.slice(0, 200) })
+      throw new RemoteError(
+        'runtime-probe/session-lab-failed',
+        `runtime probe: prompt lab failed: ${reason}`,
+        { reason: reason.slice(0, 200) }
+      )
     }
   }
 
@@ -738,86 +904,155 @@ export default class RuntimeProbeService extends TypertRemoteService {
       if (key !== 'runId') invalid('request', 'unknown-field')
     }
     const rawRunId = record.runId
-    if (rawRunId !== null && (typeof rawRunId !== 'string' || !WORKSPACE_RUN_ID_PATTERN.test(rawRunId))) {
-      throw new RemoteError('runtime-probe/workspace-unavailable', 'runtime probe: runId must be null or match the restricted pattern', { reason: 'invalid-run-id' })
+    if (
+      rawRunId !== null &&
+      (typeof rawRunId !== 'string' || !WORKSPACE_RUN_ID_PATTERN.test(rawRunId))
+    ) {
+      throw new RemoteError(
+        'runtime-probe/workspace-unavailable',
+        'runtime probe: runId must be null or match the restricted pattern',
+        { reason: 'invalid-run-id' }
+      )
     }
-    const registry = (this.ctx as unknown as { get(name: string): unknown }).get('workspaceRegistry') as {
-      list(): readonly { id: unknown; path?: unknown; title?: unknown; sessionIds?: readonly string[]; defaultEnvironmentId?: unknown }[]
-      environments?: { mainDirectory(id: unknown): string }
-    } | undefined
-    const mainDirectory = (candidate: { path?: unknown; defaultEnvironmentId?: unknown }): string | undefined => {
+    const registry = (this.ctx as unknown as { get(name: string): unknown }).get(
+      'workspaceRegistry'
+    ) as
+      | {
+          list(): readonly {
+            id: unknown
+            path?: unknown
+            title?: unknown
+            sessionIds?: readonly string[]
+            defaultEnvironmentId?: unknown
+          }[]
+          environments?: { mainDirectory(id: unknown): string }
+        }
+      | undefined
+    const mainDirectory = (candidate: {
+      path?: unknown
+      defaultEnvironmentId?: unknown
+    }): string | undefined => {
       try {
         if (registry?.environments !== undefined && candidate.defaultEnvironmentId !== undefined) {
           return registry.environments.mainDirectory(candidate.defaultEnvironmentId)
         }
-      } catch { /* fall through */ }
+      } catch {
+        /* fall through */
+      }
       return typeof candidate.path === 'string' ? candidate.path : undefined
     }
-    const controller = (this.ctx as unknown as { get(name: string): unknown }).get('sessionController') as {
-      create(request: { workspaceId?: string }): Promise<{ sessionId: string }>
-      resolveAgent(sessionId: string): Promise<{ agent?: unknown; error?: unknown }>
-      projections(request: { sessionId: string }, signal: AbortSignal): Promise<unknown>
-    } | undefined
-    const directories = (this.ctx as unknown as { get(name: string): unknown }).get('workingDirectory') as {
-      set(agent: unknown, path: string): Promise<string>
-    } | undefined
+    const controller = (this.ctx as unknown as { get(name: string): unknown }).get(
+      'sessionController'
+    ) as
+      | {
+          create(request: { workspaceId?: string }): Promise<{ sessionId: string }>
+          resolveAgent(sessionId: string): Promise<{ agent?: unknown; error?: unknown }>
+          projections(request: { sessionId: string }, signal: AbortSignal): Promise<unknown>
+        }
+      | undefined
+    const directories = (this.ctx as unknown as { get(name: string): unknown }).get(
+      'workingDirectory'
+    ) as
+      | {
+          set(agent: unknown, path: string): Promise<string>
+        }
+      | undefined
     if (registry === undefined || controller === undefined || directories === undefined) {
-      throw new RemoteError('runtime-probe/workspace-unavailable', 'runtime probe: workspaceRegistry, sessionController or workingDirectory is unavailable', { reason: 'service-missing' })
+      throw new RemoteError(
+        'runtime-probe/workspace-unavailable',
+        'runtime probe: workspaceRegistry, sessionController or workingDirectory is unavailable',
+        { reason: 'service-missing' }
+      )
     }
     try {
       const workspace = registry.list().find((candidate) => {
         const main = mainDirectory(candidate)
-        return typeof candidate.title === 'string'
-          && candidate.title.startsWith('Runtime probe workspace ')
-          && typeof main === 'string'
-          && main.includes('runtime-probe')
+        return (
+          typeof candidate.title === 'string' &&
+          candidate.title.startsWith('Runtime probe workspace ') &&
+          typeof main === 'string' &&
+          main.includes('runtime-probe')
+        )
       })
       const workspacePath = workspace === undefined ? undefined : mainDirectory(workspace)
       if (workspace === undefined || workspacePath === undefined) {
-        throw new RemoteError('runtime-probe/workspace-unavailable', 'runtime probe: no disposable test Workspace exists', { reason: 'missing-workspace' })
+        throw new RemoteError(
+          'runtime-probe/workspace-unavailable',
+          'runtime probe: no disposable test Workspace exists',
+          { reason: 'missing-workspace' }
+        )
       }
       const workspaceId = String(workspace.id)
       const nodeRoot = join(workspacePath, 'nodes', 'node-h1')
       const enclosure = join(nodeRoot, 'agent')
-      for (const relative of ['artifacts', 'work']) mkdirSync(join(enclosure, relative), { recursive: true })
-      for (const relative of ['inputs', 'handoff', '.staging', 'snapshots']) mkdirSync(join(nodeRoot, relative), { recursive: true })
+      for (const relative of ['artifacts', 'work'])
+        mkdirSync(join(enclosure, relative), { recursive: true })
+      for (const relative of ['inputs', 'handoff', '.staging', 'snapshots'])
+        mkdirSync(join(nodeRoot, relative), { recursive: true })
       const created = await controller.create({ workspaceId })
       const resolved = await controller.resolveAgent(created.sessionId)
       if (resolved.agent === undefined) {
         throw new Error(`resolveAgent failed: ${JSON.stringify(resolved.error)}`)
       }
       const moved = await directories.set(resolved.agent, enclosure)
-      const projection = await controller.projections({ sessionId: created.sessionId }, new AbortController().signal) as {
+      const projection = (await controller.projections(
+        { sessionId: created.sessionId },
+        new AbortController().signal
+      )) as {
         values?: { workingDirectory?: unknown; agentPreset?: unknown }
       }
-      const workspaceAfter = registry.list().find(candidate => String(candidate.id) === workspaceId)
+      const workspaceAfter = registry
+        .list()
+        .find((candidate) => String(candidate.id) === workspaceId)
       const result: ProbeH1Result = {
         sessionId: created.sessionId,
         workspaceId,
         enclosureLabel: 'nodes/node-h1/agent',
-        workingDirectoryAfter: moved.startsWith(workspacePath) ? `<workspace>${moved.slice(workspacePath.length)}` : moved,
+        workingDirectoryAfter: moved.startsWith(workspacePath)
+          ? `<workspace>${moved.slice(workspacePath.length)}`
+          : moved,
         inWorkspace: workspaceAfter?.sessionIds?.includes(created.sessionId) ?? false,
-        agentPreset: typeof projection.values?.agentPreset === 'string' ? projection.values.agentPreset : null,
-        nodeDirectories: ['agent/artifacts', 'agent/work', 'inputs', 'handoff', '.staging', 'snapshots'],
+        agentPreset:
+          typeof projection.values?.agentPreset === 'string' ? projection.values.agentPreset : null,
+        nodeDirectories: [
+          'agent/artifacts',
+          'agent/work',
+          'inputs',
+          'handoff',
+          '.staging',
+          'snapshots',
+        ],
         restartRequired: true,
       }
       const labDir = join(stateDir(), 'lab')
       mkdirSync(labDir, { recursive: true })
-      writeFileSync(join(labDir, 'h1-state.json'), `${JSON.stringify({
-        savedAt: new Date().toISOString(),
-        workspaceId,
-        workspacePath,
-        sessionId: created.sessionId,
-        enclosurePath: moved,
-        w2SessionIds: workspaceAfter?.sessionIds ?? [],
-        result,
-      }, null, 2)}\n`, 'utf8')
+      writeFileSync(
+        join(labDir, 'h1-state.json'),
+        `${JSON.stringify(
+          {
+            savedAt: new Date().toISOString(),
+            workspaceId,
+            workspacePath,
+            sessionId: created.sessionId,
+            enclosurePath: moved,
+            w2SessionIds: workspaceAfter?.sessionIds ?? [],
+            result,
+          },
+          null,
+          2
+        )}\n`,
+        'utf8'
+      )
       return result
     } catch (error) {
       if (error instanceof RemoteError) throw error
       const reason = error instanceof Error ? error.message : String(error)
       this.ctx.logger.warn(error)
-      throw new RemoteError('runtime-probe/session-lab-failed', `runtime probe: H1 preparation failed: ${reason}`, { reason: reason.slice(0, 200) })
+      throw new RemoteError(
+        'runtime-probe/session-lab-failed',
+        `runtime probe: H1 preparation failed: ${reason}`,
+        { reason: reason.slice(0, 200) }
+      )
     }
   }
 
@@ -830,7 +1065,8 @@ export default class RuntimeProbeService extends TypertRemoteService {
    */
   @Remote
   async verifyH1(request: ProbeH1VerifyRequest): Promise<ProbeH1VerifyResult> {
-    if (typeof request !== 'object' || request === null || Array.isArray(request)) invalid('request', 'not-object')
+    if (typeof request !== 'object' || request === null || Array.isArray(request))
+      invalid('request', 'not-object')
     const statePath = join(stateDir(), 'lab', 'h1-state.json')
     const state = JSON.parse(readFileSync(statePath, 'utf8')) as {
       workspaceId: string
@@ -839,44 +1075,81 @@ export default class RuntimeProbeService extends TypertRemoteService {
       workspacePath: string
       w2SessionIds: string[]
     }
-    const registry = (this.ctx as unknown as { get(name: string): unknown }).get('workspaceRegistry') as {
-      list(): readonly { id: unknown; sessionIds?: readonly string[] }[]
-    } | undefined
-    const controller = (this.ctx as unknown as { get(name: string): unknown }).get('sessionController') as {
-      resolveAgent(sessionId: string): Promise<{ agent?: unknown; error?: unknown }>
-      projections(request: { sessionId: string }, signal: AbortSignal): Promise<{ values?: { workingDirectory?: unknown } }>
-    } | undefined
+    const registry = (this.ctx as unknown as { get(name: string): unknown }).get(
+      'workspaceRegistry'
+    ) as
+      | {
+          list(): readonly { id: unknown; sessionIds?: readonly string[] }[]
+        }
+      | undefined
+    const controller = (this.ctx as unknown as { get(name: string): unknown }).get(
+      'sessionController'
+    ) as
+      | {
+          resolveAgent(sessionId: string): Promise<{ agent?: unknown; error?: unknown }>
+          projections(
+            request: { sessionId: string },
+            signal: AbortSignal
+          ): Promise<{ values?: { workingDirectory?: unknown } }>
+        }
+      | undefined
     if (registry === undefined || controller === undefined) {
-      throw new RemoteError('runtime-probe/workspace-unavailable', 'runtime probe: workspaceRegistry or sessionController is unavailable', { reason: 'service-missing' })
+      throw new RemoteError(
+        'runtime-probe/workspace-unavailable',
+        'runtime probe: workspaceRegistry or sessionController is unavailable',
+        { reason: 'service-missing' }
+      )
     }
     try {
-      const workspace = registry.list().find(candidate => String(candidate.id) === state.workspaceId)
+      const workspace = registry
+        .list()
+        .find((candidate) => String(candidate.id) === state.workspaceId)
       const enclosure = state.enclosurePath
       const exists = existsSync(enclosure)
       const stat = exists ? lstatSync(enclosure) : undefined
       const expectedReal = join(realpathSync(state.workspacePath), 'nodes', 'node-h1', 'agent')
-      const realPathMatches = exists && realpathSync(enclosure).toLowerCase() === expectedReal.toLowerCase()
-      const projBefore = await controller.projections({ sessionId: state.sessionId }, new AbortController().signal)
+      const realPathMatches =
+        exists && realpathSync(enclosure).toLowerCase() === expectedReal.toLowerCase()
+      const projBefore = await controller.projections(
+        { sessionId: state.sessionId },
+        new AbortController().signal
+      )
       const resumed = await controller.resolveAgent(state.sessionId)
-      const projAfter = await controller.projections({ sessionId: state.sessionId }, new AbortController().signal)
-      const clean = (value: unknown): string => typeof value === 'string'
-        ? (value.startsWith(state.workspacePath) ? `<workspace>${value.slice(state.workspacePath.length)}` : value)
-        : '<missing>'
+      const projAfter = await controller.projections(
+        { sessionId: state.sessionId },
+        new AbortController().signal
+      )
+      const clean = (value: unknown): string =>
+        typeof value === 'string'
+          ? value.startsWith(state.workspacePath)
+            ? `<workspace>${value.slice(state.workspacePath.length)}`
+            : value
+          : '<missing>'
       const resumedAgent = (resumed as any).agent
       const resumedSession = resumedAgent?.session
       let permissionAfterResume: string | null = null
       let rawPolicy: { mode?: unknown; workspaceRoot?: unknown } | undefined
       try {
         const presets = (this.ctx as any).get?.('permissionPresets')
-        if (resumedSession !== undefined && typeof presets?.current === 'function') permissionAfterResume = String(presets.current(resumedSession))
-      } catch { /* record null when service unavailable */ }
+        if (resumedSession !== undefined && typeof presets?.current === 'function')
+          permissionAfterResume = String(presets.current(resumedSession))
+      } catch {
+        /* record null when service unavailable */
+      }
       try {
         const policyService = (this.ctx as any).get?.('sandboxPolicy')
-        if (resumedSession !== undefined && typeof policyService?.resolve === 'function') rawPolicy = policyService.resolve({ session: resumedSession })
-      } catch { /* record null when service unavailable */ }
-      const rawPolicyRoot = typeof rawPolicy?.workspaceRoot === 'string' ? rawPolicy.workspaceRoot : null
-      const policyRootMatchesEnclosure = rawPolicyRoot !== null && exists && realpathSync(rawPolicyRoot).toLowerCase() === realpathSync(enclosure).toLowerCase()
-      const w2Ids = (state.w2SessionIds ?? []).filter(id => id !== state.sessionId)
+        if (resumedSession !== undefined && typeof policyService?.resolve === 'function')
+          rawPolicy = policyService.resolve({ session: resumedSession })
+      } catch {
+        /* record null when service unavailable */
+      }
+      const rawPolicyRoot =
+        typeof rawPolicy?.workspaceRoot === 'string' ? rawPolicy.workspaceRoot : null
+      const policyRootMatchesEnclosure =
+        rawPolicyRoot !== null &&
+        exists &&
+        realpathSync(rawPolicyRoot).toLowerCase() === realpathSync(enclosure).toLowerCase()
+      const w2Ids = (state.w2SessionIds ?? []).filter((id) => id !== state.sessionId)
       const w2ResumedIds: string[] = []
       for (const id of w2Ids) {
         const result = await controller.resolveAgent(id)
@@ -899,13 +1172,21 @@ export default class RuntimeProbeService extends TypertRemoteService {
         policyRootMatchesEnclosure,
         w2ResumedIds,
       }
-      writeFileSync(join(stateDir(), 'lab', 'h1-verify.json'), `${JSON.stringify(result, null, 2)}\n`, 'utf8')
+      writeFileSync(
+        join(stateDir(), 'lab', 'h1-verify.json'),
+        `${JSON.stringify(result, null, 2)}\n`,
+        'utf8'
+      )
       return result
     } catch (error) {
       if (error instanceof RemoteError) throw error
       const reason = error instanceof Error ? error.message : String(error)
       this.ctx.logger.warn(error)
-      throw new RemoteError('runtime-probe/session-lab-failed', `runtime probe: H1 verification failed: ${reason}`, { reason: reason.slice(0, 200) })
+      throw new RemoteError(
+        'runtime-probe/session-lab-failed',
+        `runtime probe: H1 verification failed: ${reason}`,
+        { reason: reason.slice(0, 200) }
+      )
     }
   }
 
@@ -919,15 +1200,32 @@ export default class RuntimeProbeService extends TypertRemoteService {
    */
   @Remote
   async runLab(request: ProbeLabRequest): Promise<ProbeLabResult> {
-    if (typeof request !== 'object' || request === null || Array.isArray(request)) invalid('request', 'not-object')
+    if (typeof request !== 'object' || request === null || Array.isArray(request))
+      invalid('request', 'not-object')
     const record = request as unknown as Record<string, unknown>
     for (const key of Object.keys(record)) {
       if (key !== 'step') invalid('request', 'unknown-field')
     }
     const step = record.step
-    const steps: readonly string[] = ['w2-session-controls', 'w2-h1-boundary', 'w2-session-inspect', 'w2-scope-tools', 'w2-scope-inspect', 'w2-scope-fresh', 'w3-arm-policy', 'w3-write-matrix', 'w3-alias-links', 'w3-process-sandbox', 'w3-complete-verify', 'w3-verify-completed', 'w5-sqlite']
+    const steps: readonly string[] = [
+      'w2-session-controls',
+      'w2-h1-boundary',
+      'w2-session-inspect',
+      'w2-scope-tools',
+      'w2-scope-inspect',
+      'w2-scope-fresh',
+      'w3-arm-policy',
+      'w3-write-matrix',
+      'w3-alias-links',
+      'w3-process-sandbox',
+      'w3-complete-verify',
+      'w3-verify-completed',
+      'w5-sqlite',
+    ]
     if (typeof step !== 'string' || !steps.includes(step)) {
-      throw new RemoteError('runtime-probe/lab-failed', 'runtime probe: unknown lab step', { reason: 'unknown-step' })
+      throw new RemoteError('runtime-probe/lab-failed', 'runtime probe: unknown lab step', {
+        reason: 'unknown-step',
+      })
     }
     const started = Date.now()
     const outcome = await runLabStep(this.ctx, step as ProbeLabStep)

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "hostVersion": "0.4.0-rc.2",
+  "capturedAt": "2026-12-30T10:26:00Z",
+  "method": "official plugin_manager actions on the DSH Desktop profile plus DSH Desktop window UI Automation / DOM observations",
+  "steps": [
+    {
+      "step": "install-linked-local-bundle",
+      "tool": "plugin_manager install_bundle (absolute directory)",
+      "result": "application: applied; warnings: []",
+      "observed": "unique sidebar entry and matching main panel; decisionFlow.status ready"
+    },
+    {
+      "step": "disable",
+      "tool": "plugin_manager set_plugin (include:decision-flow-canvas, enabled: false)",
+      "result": "application: applied; changed: true",
+      "observed": "injected styles 0, React Flow instances 0, panel false, sidebar entry buttons 0"
+    },
+    {
+      "step": "re-enable",
+      "tool": "plugin_manager set_plugin (include:decision-flow-canvas, enabled: true)",
+      "result": "application: applied; changed: true",
+      "observed": "injected styles 2 (no duplicates), React Flow instances 1, panel true, sidebar entry buttons 1, status generation changed d644788d-f7ce-490d-a6c6-710757f0c249 -> 1fd5633e-b586-45dc-8436-3ccf389ad0c5"
+    },
+    {
+      "step": "page-reload",
+      "tool": "DSH Desktop renderer reload",
+      "result": "page re-booted",
+      "observed": "panel re-queried status with a fresh Host generation; no duplicate entries or style nodes"
+    },
+    {
+      "step": "product-uninstall",
+      "tool": "plugin_manager remove_bundle (dsh-decision-flow-canvas)",
+      "result": "application: applied; changed: true",
+      "observed": "no sidebar entry, no panel, no Zoom in control, no Foundation self-check text; profile dependencies no longer list dsh-decision-flow-canvas"
+    },
+    {
+      "step": "packed-tarball-install-attempt",
+      "tool": "plugin_manager install_bundle (absolute .tgz path)",
+      "result": "application: failed; ERR_PNPM_EPERM symlink in the Desktop profile node_modules; profile package.json rolled back cleanly",
+      "observed": "packed tarball install remains NOT verified; install verification uses the official linked local directory"
+    },
+    {
+      "step": "reinstall-linked-local-bundle",
+      "tool": "plugin_manager install_bundle (absolute directory)",
+      "result": "application: applied; warnings: []",
+      "observed": "sidebar entry, Refresh status button and Zoom in control restored; renderer-unavailable alert absent (React Flow canvas mounted); final panel screenshot captured from this build"
+    }
+  ],
+  "limits": [
+    "Desktop process restart was not executed because restarting the running Desktop would terminate the active implementation session.",
+    "Packed tarball install was attempted but failed on a profile node_modules symlink permission (ERR_PNPM_EPERM); no packed-tarball activation is claimed.",
+    "Product uninstall and reinstall were verified on the linked local bundle."
+  ]
+}

@@ -1,0 +1,4 @@
+- insert:
+    - id: p2-workflow-board-check
+      name: '@local/dsh-p2-workflow-board-check'
+      config: {}

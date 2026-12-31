@@ -3,9 +3,7 @@
   "promptAccepted": true,
   "waitReason": "idle",
   "toolCalled": true,
-  "toolCalls": [
-    "runtime_probe_decide"
-  ],
+  "toolCalls": ["runtime_probe_decide"],
   "toolResults": [
     {
       "isError": false,
@@ -13,9 +11,7 @@
     }
   ],
   "eventCount": 16,
-  "turnEnds": [
-    "completed"
-  ],
+  "turnEnds": ["completed"],
   "batchStatusAfterTool": "open",
   "cancelTransition": {
     "status": "cancelled",

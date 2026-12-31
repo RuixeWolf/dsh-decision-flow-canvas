@@ -21,16 +21,16 @@
 目标 Session：`session-8415ae45-54f5-4909-a7ed-52141ed46955`（一次性测试 Workspace 内的第二个原生
 Session；`workspaceMember: true`；此前默认权限投影为 `danger-full-access`，仅记录，不作安全证据）。
 
-| 项目 | 观察 |
-|---|---|
-| 提示前冷 resume | `resolveAgent` 返回存活 Agent（`resumedBeforePrompt: true`），此前同一 Session 已在 Desktop 重启后被冷 resume 验证（[h1-verify.json](h1-verify.json)） |
-| 提示前事件页 | `sessionController.events` 返回 91 条事件、`cursor: 90`（页面含此前校准轮次的合成历史） |
-| 事件流订阅 | `sessionController.observeEvent({address:{kind:'session',sessionId}},…)` 返回 `ready`；取消前后收到 9 帧：`agent/inbox/spliced#91`、`turn/start#92`、`agent/inbox/spliced#93`、`step/start#94`、`user/message#95`、`session/title-llm-request#96`、`assistant/attempt#97`、`step/end#98`、`turn/end#99`（`reason.kind = aborted`）；无订阅错误 |
-| 长提示准入 | requestId `w2c-20261225103241602`，`prompt({mode:'queue'})` 返回 `accepted: true`；轮询在 318 ms 后观察到 `user/message#95` 已提交（`promptAdmittedBeforeCancel: true`） |
-| 取消 | 准入后 100 ms 调用 `sessionController.cancel({sessionId})` → `accepted: true`；`wait` 在 6 ms 后返回 `reason: idle`、`running: false`、`cursor: 99`、`queueLength: 0` |
-| 取消轮事件 | `step/start#94`、`user/message#95`、`session/title-llm-request#96`、`assistant/attempt#97`、`step/end#98`、`turn/end#99`；`turn/end` 原因为 `aborted`；**没有** `assistant/message` 提交，取消轮 assistant 文本为空；队列清空，没有残留提示继续运行 |
-| 取消后继续提示 | requestId `w2r-20261225103242112` → `accepted: true`；`wait` 返回 `idle`；新增事件 `agent/inbox/spliced#100`、`turn/start#101`、`agent/inbox/spliced#102`、`step/start#103`、`user/message#104`、`session/title-llm-request#105`、`session/title#106`、`assistant/message#107`（文本 `PROBE_OK`）、`step/end#108`、`turn/end#109`（`completed`） |
-| 最终状态 | `stateAfter = {cursor:109, active:true, running:false, queue:[], pendingInput:[]}` |
+| 项目            | 观察                                                                                                                                                                                                                                                                                                                                             |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 提示前冷 resume | `resolveAgent` 返回存活 Agent（`resumedBeforePrompt: true`），此前同一 Session 已在 Desktop 重启后被冷 resume 验证（[h1-verify.json](h1-verify.json)）                                                                                                                                                                                           |
+| 提示前事件页    | `sessionController.events` 返回 91 条事件、`cursor: 90`（页面含此前校准轮次的合成历史）                                                                                                                                                                                                                                                          |
+| 事件流订阅      | `sessionController.observeEvent({address:{kind:'session',sessionId}},…)` 返回 `ready`；取消前后收到 9 帧：`agent/inbox/spliced#91`、`turn/start#92`、`agent/inbox/spliced#93`、`step/start#94`、`user/message#95`、`session/title-llm-request#96`、`assistant/attempt#97`、`step/end#98`、`turn/end#99`（`reason.kind = aborted`）；无订阅错误   |
+| 长提示准入      | requestId `w2c-20261225103241602`，`prompt({mode:'queue'})` 返回 `accepted: true`；轮询在 318 ms 后观察到 `user/message#95` 已提交（`promptAdmittedBeforeCancel: true`）                                                                                                                                                                         |
+| 取消            | 准入后 100 ms 调用 `sessionController.cancel({sessionId})` → `accepted: true`；`wait` 在 6 ms 后返回 `reason: idle`、`running: false`、`cursor: 99`、`queueLength: 0`                                                                                                                                                                            |
+| 取消轮事件      | `step/start#94`、`user/message#95`、`session/title-llm-request#96`、`assistant/attempt#97`、`step/end#98`、`turn/end#99`；`turn/end` 原因为 `aborted`；**没有** `assistant/message` 提交，取消轮 assistant 文本为空；队列清空，没有残留提示继续运行                                                                                              |
+| 取消后继续提示  | requestId `w2r-20261225103242112` → `accepted: true`；`wait` 返回 `idle`；新增事件 `agent/inbox/spliced#100`、`turn/start#101`、`agent/inbox/spliced#102`、`step/start#103`、`user/message#104`、`session/title-llm-request#105`、`session/title#106`、`assistant/message#107`（文本 `PROBE_OK`）、`step/end#108`、`turn/end#109`（`completed`） |
+| 最终状态        | `stateAfter = {cursor:109, active:true, running:false, queue:[], pendingInput:[]}`                                                                                                                                                                                                                                                               |
 
 ## 结论与限制
 

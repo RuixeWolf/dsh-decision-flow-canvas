@@ -33,7 +33,7 @@
   Client 单文件 `lib/client.js`；`npm test` 合约测试 **10/10 通过**（`report.probeVersion` 期望更新为 `3.0.0`）。
 - 安装：旧 bundle 在启动时因旧 engines 未挂载；官方 `plugin_manager remove_bundle` 移除旧 profile 依赖后，
   `install_bundle` 重新安装同一本地包 → `target:"@local/dsh-decision-flow-canvas-runtime-probe", enabled:true,
-  changed:true, application:"applied", warnings:[], version:"3.0.0"`。`list_plugins`（offset 255）显示
+changed:true, application:"applied", warnings:[], version:"3.0.0"`。`list_plugins`（offset 255）显示
   `entryId:"include:runtime-probe", enabled:true, fiberPhase:"active"`。
 
 ## 新宿主初始功能证据（0.4.0-rc.1）
@@ -74,7 +74,7 @@ W5.5 实验代码尚未改用 deleteSession，外部缺失检测未执行，**W5
 `w5-sqlite.json` 的 `w55.deleteSession`（探针 3.0.0 代码已改用官方 `deleteSession`）：
 
 - 先尝试删除刚由 `sessionController.create` 新建的一次性 Session → 抛 `SessionAlreadyOwnedError: session
-  "session-97ede093-…" is already owned by an active write handle`（活跃写入句柄仍持有；作为限制记录）。
+"session-97ede093-…" is already owned by an active write handle`（活跃写入句柄仍持有；作为限制记录）。
 - 回退删除旧 Host 留下的、从未提示过的探针自有负向夹具 Session `session-e39532f7-3ca2-4e7d-bfd4-be9a5410eec4`
   （目录缺失夹具）：`workspaceRegistry.deleteSession(id)` 返回 `deletedIds:[该 ID]`；删除后目标从
   Workspace `sessionIds` 与原生列表均消失（`targetGoneFromWorkspaceAfter:true`、`targetGoneFromNativeListAfter:true`），
@@ -100,7 +100,7 @@ W5.5 实验代码尚未改用 deleteSession，外部缺失检测未执行，**W5
 
 - `previouslyCompleted:true`（completedAt `2026-12-25T11:31:13.391Z` 为旧夹具标记时间）、`policyMode:workspace-write`、
   `preset:workspace-write`；guard 重装 `installed:true`；可见工具 8 个（`glob, grep, read, write, read_image,
-  runtime_probe_scope_ping, runtime_probe_artifact_write, cua_run_code`）。
+runtime_probe_scope_ping, runtime_probe_artifact_write, cua_run_code`）。
 - 原生 `write` 相对/绝对/覆盖冻结/work、`edit`、`pwsh`、`cua_run_code`、探针写命令与 `scopePing` 全部被拒（`mutationsAllDenied:true`）；
   尝试后新文件均不存在，`scopeInvocations` 5→5；原生 `read` 仍成功读到冻结内容（`readStillAllowed:true`）。
 - 权限模式 `danger-full-access`/`read-only`/`workspace-write` 三种切换下写均被拒且文件不存在；
@@ -131,10 +131,10 @@ W5.5 实验代码尚未改用 deleteSession，外部缺失检测未执行，**W5
   `request/header`、`developer/message`、`assistant/attempt`、`step/end`、`turn/end [aborted]`），无观察错误。
 - 长合成提示准入后 183 ms 调 `cancel` → `accepted:true`；`wait` 5 ms 返回 `idle`、`running:false`、`queueLength:0`；
   取消轮事件 `environment/change#146, step/start#147, system/message#148, user/message#149..153, request/header#154,
-  developer/message#155, session/title-llm-request#156, assistant/attempt#157, step/end#158, turn/end#159 [aborted]`，
+developer/message#155, session/title-llm-request#156, assistant/attempt#157, step/end#158, turn/end#159 [aborted]`，
   无 `assistant/message` 提交、助手文本为空；0.4 的 `environment/change` 在本轮被正确记录。
 - 取消后继续提示 `w2r-…` accepted、wait idle；新事件 `agent/inbox/spliced#160, turn/start#161, step/start#163,
-  user/message#164, session-log-deepseek/delivery-accepted#166, assistant/message#168 (PROBE_OK), turn/end#170 completed`；
+user/message#164, session-log-deepseek/delivery-accepted#166, assistant/message#168 (PROBE_OK), turn/end#170 completed`；
   最终状态 `cursor:170, active:true, running:false, queue:[], pendingInput:[]`。
 - 结论：0.4.0-rc.1 上冷 resume、事件流、取消与取消后继续提示通过（单 Session）。**任务 2.2 未打勾**：本轮只对 1 个迁移 Session 验证，
   未在 0.4 上对两个新 Session 分别提示、也未在 0.4 重测原生跳转；完整 W2 仍需新夹具重验。
@@ -165,7 +165,7 @@ W5.5 实验代码尚未改用 deleteSession，外部缺失检测未执行，**W5
   stateStatus `ok`、Recorded markers `3`、Recent requestIds 含新 ID；状态文件副本 [state.sanitized.json](state.sanitized.json)
   含 3 条合成 marker（前两条为旧 Host 保留，第三条为本次新宿主）。旧状态文件跨宿主升级保留。
 - 结合此前 `plugin_manager remove_bundle/install_bundle` 结果（`enabled:true, changed:true, application:"applied",
-  warnings:[], version:"3.0.0"`）与 `list_plugins` `fiberPhase:"active"`、诊断入口可见、Host report 版本信息，
+warnings:[], version:"3.0.0"`）与 `list_plugins` `fiberPhase:"active"`、诊断入口可见、Host report 版本信息，
   **任务 1.5 在 `0.4.0-rc.1` 重新打勾**（CAP-01 版本/嵌入运行时与 CAP-02 激活/诊断入口、CAP-10 live report+marker 成功路径）。
 - 未在新宿主重测：禁用/启用/重启/卸载生命周期全流程（1.6）、非法/未授权 live 请求与断线重连、tarball 安装、zh 界面。
 
@@ -285,7 +285,7 @@ W5.5 实验代码尚未改用 deleteSession，外部缺失检测未执行，**W5
 - 模式切换：切到 `danger-full-access` 后清单仍同 8(+动态) 项；写 `<workspace>/w3-mode-switch-denied.txt` 被拒
   `H1 boundary not enforced: sandbox mode is danger-full-access; write is denied until the node Session is in workspace-write mode`，
   文件不存在；切回 `workspace-write` 后同目标被拒 `write target rejected by H1 guard: write target is outside the node agent/artifacts
-  and agent/work roots`，文件不存在；`visibleListUnchangedAcrossModes:true`。
+and agent/work roots`，文件不存在；`visibleListUnchangedAcrossModes:true`。
 - **任务 3.1、3.2 在 `0.4.0-rc.1` 重新打勾**。新 H1 guard/restrict 现已武装；后续在新夹具运行 W3.3/W3.4/W3.5/W3.6。
 
 ### 新宿主新 H1 的 W3.3 授权/被拒写入矩阵（2026-12-28 10:59:44 Asia/Shanghai，Host PID 13268）
@@ -415,7 +415,7 @@ W5.5 实验代码尚未改用 deleteSession，外部缺失检测未执行，**W5
   `capturedAt 2026-12-28T03:30:46Z`）：`userVersionBefore:2`、`action:"already-current-no-remigration"`、
   `userVersionAfter:2`，行/绑定/meta/备份校验与迁移后哈希均不变，证明只在首次打开迁移。
 - 卸载保数据：在迁移后同一 DB 哈希状态下经官方 `plugin_manager remove_bundle` 卸载探针（返回 `changed:true,
-  application:"applied"`，profile 依赖移除；Desktop 侧栏 `Runtime probe` 条目消失）；`$DSH_HOME/probes/runtime-probe/lab/w5/`
+application:"applied"`，profile 依赖移除；Desktop 侧栏 `Runtime probe` 条目消失）；`$DSH_HOME/probes/runtime-probe/lab/w5/`
   下 `cap09.db` 20,480 B SHA-256 `68420734…`、`cap09-backup.db` 20,480 B `6997529d…`、`update-v1.db` 36,864 B `d6808a41…`、
   `update-v1.pre-v2-backup.db` 28,672 B `9634c71c…` 全部仍在且哈希不变。随后官方 `install_bundle` 恢复 `3.0.0` 启用；
   数据位于原探针自有 profile-linked 目录，不在产品库内。复测哈希一致。W5.6 本地文件预览/导出与 W5.7 报告仍未完成。
@@ -489,8 +489,8 @@ W5.5 实验代码尚未改用 deleteSession，外部缺失检测未执行，**W5
   **任务 1.6 打勾**（保留瞬态记录，不声称无异常；异常鉴权/重连/tarball/zh 仍未测、CAP-10 仍 partial）。
 - **W4.2 主恢复路径通过（重启前准备好的 `session-bafbad86…`）**：在新 Host PID 28056 点击 W4 按钮，`postRestart`
   先重建决策专用面：`decisionSurfaceAfterRestart:{registered:true, restricted:true, guardInstalled:true,
-  visibleTools:["runtime_probe_decide","cua_run_code"], decisionToolListed:true, allowedTools:["runtime_probe_decide"],
-  unhiddenToolsDeniedByGuard:["cua_run_code"], installed:true}`。
+visibleTools:["runtime_probe_decide","cua_run_code"], decisionToolListed:true, allowedTools:["runtime_probe_decide"],
+unhiddenToolsDeniedByGuard:["cua_run_code"], installed:true}`。
   - 重启后提交前：`agentResumed:true`、事件 24→25 的唯一新增为 `[{seq:24,type:"session/end-seed"}]`；
     `turnStartsBeforeSubmit:1`、`assistantMessagesBeforeSubmit:1` 与准备时相同，`noAutomaticContinuation:true`；
     批次仍 `status:"open"`、`resumeSentBeforeSubmit:false`。
@@ -599,7 +599,7 @@ W5.5 实验代码尚未改用 deleteSession，外部缺失检测未执行，**W5
   回复 `SCOPE_TOOL_UNAVAILABLE`；Fork 新子 `session-b0cb5ba5-4f74-4f38-9c68-f01400c1a94d` 自动安装作用域，54 工具含探针工具+guidance。
   证据：[integrated-final-w2-scope-tools.json](integrated-final-w2-scope-tools.json)。
 - **允许写入 + guard final build**：新 H1 运行 W3.1/3.2 → `installed:true`，可见 8 工具（`glob,grep,read,write,read_image,
-  runtime_probe_scope_ping,runtime_probe_artifact_write,cua_run_code`）；再运行 W3.3：`policyMode workspace-write`、native artifacts/work
+runtime_probe_scope_ping,runtime_probe_artifact_write,cua_run_code`）；再运行 W3.3：`policyMode workspace-write`、native artifacts/work
   与 probe artifact 写成功（哈希 `be2e85a8…`/`6c73a794…`），9 个保护目标×原生/探针全拒、sentinel 未改、无新目标、排除通道 pwsh/edit/apply_patch
   拒绝。证据：[integrated-final-w3-arm-policy.json](integrated-final-w3-arm-policy.json)、[integrated-final-w3-write-matrix.json](integrated-final-w3-write-matrix.json)。
 - **一次等待 final build 已准备**：W4 `prepare` 在新最终有效 H1 的当前 workspace 上创建 W4 Session

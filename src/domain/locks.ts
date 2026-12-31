@@ -1,15 +1,15 @@
-import { appError, type AppResult } from '../shared/errors/index.js';
-import type { NodeId } from '../shared/ids.js';
-import { err, ok } from '../shared/result.js';
+import { appError, type AppResult } from '../shared/errors/index.js'
+import type { NodeId } from '../shared/ids.js'
+import { err, ok } from '../shared/result.js'
 import {
-  NODE_MUTATION_ACTIONS,
   includesValue,
+  NODE_MUTATION_ACTIONS,
   type NodeMutationAction,
   type NodePhase,
   type NodeReadOnlyAction,
-} from '../shared/vocabulary.js';
+} from '../shared/vocabulary.js'
 
-export type NodeAction = NodeMutationAction | NodeReadOnlyAction;
+export type NodeAction = NodeMutationAction | NodeReadOnlyAction
 
 /**
  * Completed nodes reject in-place business mutations (decisions,
@@ -18,21 +18,21 @@ export type NodeAction = NodeMutationAction | NodeReadOnlyAction;
  */
 export function assertNodeActionAllowed(
   node: { readonly id: NodeId; readonly phase: NodePhase },
-  action: NodeAction,
+  action: NodeAction
 ): AppResult<void> {
   if (node.phase === 'completed' && includesValue(NODE_MUTATION_ACTIONS, action)) {
-    return err(appError('NODE_LOCKED', { nodeId: node.id, action }));
+    return err(appError('NODE_LOCKED', { nodeId: node.id, action }))
   }
-  return ok(undefined);
+  return ok(undefined)
 }
 
 export function assertNodeMutable(
   node: { readonly id: NodeId; readonly phase: NodePhase },
-  action: NodeMutationAction,
+  action: NodeMutationAction
 ): AppResult<void> {
-  return assertNodeActionAllowed(node, action);
+  return assertNodeActionAllowed(node, action)
 }
 
 export function isNodeLocked(node: { readonly phase: NodePhase }): boolean {
-  return node.phase === 'completed';
+  return node.phase === 'completed'
 }

@@ -89,12 +89,12 @@
 - `FileStoreLimits` 测试小值（例如单文件 64 B、总 128 B、2 条目）而默认值另测不受覆盖；整棵扫描在遇到超限条目后必须不再发布任何目标。
 - CI 定义覆盖 Windows/Linux、Node 24.22.3/26.x；本地已实际在 Windows x64 与 Linux（WSL2 Ubuntu）的 Node 24.22.3/26.8.2 上运行同一套件，记录实际通过/跳过与原因（见 `docs/development/P1-SAFE-FILES-REPORT.md`）；不把这些测试称为 DSH Desktop 实机验收。
 
-| 交付 | 任务 | 验收/测试 |
-|---|---|---|
-| 根句柄、路径校验、身份/链接检查、错误映射 | T1-05 | AT-13 I 的路径/别名/链接/占用场景 |
-| manifest、staging、无覆盖发布、快照、限额 | T1-05 | AT-13 I；表驱动大小/数量/失败注入 |
-| journal 所有权、恢复/未知发布 | T1-06 文件部分、T1-08 | AT-15 文件 staging/恢复；无归属资源保留 |
-| 跨平台 CI 与文档 | T1-08 | Windows/Linux 矩阵、跳过项记录、命令可复现 |
+| 交付                                      | 任务                  | 验收/测试                                  |
+| ----------------------------------------- | --------------------- | ------------------------------------------ |
+| 根句柄、路径校验、身份/链接检查、错误映射 | T1-05                 | AT-13 I 的路径/别名/链接/占用场景          |
+| manifest、staging、无覆盖发布、快照、限额 | T1-05                 | AT-13 I；表驱动大小/数量/失败注入          |
+| journal 所有权、恢复/未知发布             | T1-06 文件部分、T1-08 | AT-15 文件 staging/恢复；无归属资源保留    |
+| 跨平台 CI 与文档                          | T1-08                 | Windows/Linux 矩阵、跳过项记录、命令可复现 |
 
 ## Risks / Trade-offs
 
@@ -108,6 +108,7 @@
 ## Migration Plan
 
 本变更不新增数据库 schema 迁移，复用上一变更已创建的 `operations.owned_resources_json` 与审计；不修改已有用户文件。实现顺序必须在 `foundation-domain-contracts` 与 `foundation-persistence` 之后：
+
 1. 先实现路径策略、AuthorizedRoot 与错误码/DTO；用纯单测与临时根集成测试固定 fail-closed 行为。
 2. 实现 manifest、staging、限额和目录发布；再实现快照及源/目标复核；每步在测试中注入失败，禁止破坏已发布目录。
 3. 最后接入 operation journal 的 ownership/recovery 端口，用 fake/临时库验证未知发布结果与重启清理。

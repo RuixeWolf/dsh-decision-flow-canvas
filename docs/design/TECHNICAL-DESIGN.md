@@ -65,31 +65,31 @@ dsh-decision-flow-canvas/
 
 推荐全局索引 DB 只保存定位/模板与用户设置，每个 Workflow 独立 SQLite DB。事务内使用 foreign_keys=ON（每连接）、WAL 若实机验证适用、busy_timeout、合理索引；每个 DB 单写队列，无共享连接跨线程。ID 用 UUID，时间 UTC ISO8601，显示本地时区；hash SHA-256。索引 DB 不是业务权威；文件移动后指针修复，不按名称猜测。
 
-| 表 | 关键字段/约束 |
-|---|---|
-| workflow_index（全局） | workflow_id PK, workspace_id, root_path, label_cache, lifecycle_cache, last_opened_at; 路径唯一；缓存可重建 |
-| templates（全局） | template_id PK, revision, name, schema_version, payload_json, timestamps; JSON schema validate |
-| schema_migrations（每 DB） | version PK, name, checksum, applied_at |
-| workflows | id PK, workspace_id, title, description, template_snapshot_json, implementation_mode, acceptance_mode, lifecycle(active/completed), archived_at nullable, revision, created_at, updated_at |
-| stages | id PK, workflow_id FK, name, order_index, goal, suggested_task, constraints_json |
-| candidate_groups | id PK, workflow_id FK, parent_node_id nullable, stage_id nullable, task_title, preferred_node_id nullable（事务验证成员） |
-| nodes | id PK, workflow_id FK, group_id FK, stage_id nullable FK, parent_node_id nullable FK, source_node_id nullable FK, native_session_id UNIQUE nullable（限 provisioning），native_fork_ref_json, title, goal, constraints, copy_mode, phase, health, archive_at, revision, current_decision_revision, active_manifest_id, completed_snapshot_id, implementation_mode_override, acceptance_mode_override, created_at, updated_at |
-| decisions | id PK, node_id FK, logical_key, source_decision_snapshot_id nullable, requirement(required/optional), blocking, status, title, context, options_json, recommended_option_id, answer_json, note, dependencies_json, revision, removed_at; unique(node_id,logical_key) |
-| decision_versions | id PK, decision_id FK, revision, payload_json, actor, reason, timestamp; append-only unique(decision_id,revision) |
-| decision_batches | id PK, node_id FK, request_id UNIQUE, decision_ids_json, state(open/submitted/cancelled), created_at, submitted_at, response_hash |
-| snapshots | id PK, node_id FK, type (copy/inheritance/completed/checkpoint), node_revision, decision_payload_json, manifest_id, handoff_id nullable, native_checkpoint_ref nullable, hash, created_at; append-only |
-| inherited_decisions | node_id FK, source_snapshot_id FK, origin_node_id FK, logical_key, payload_json; read-only copies |
-| manifests | id PK, node_id FK, version, status(current/stale/frozen), root_kind, hash, created_at |
-| manifest_entries | manifest_id FK, path_key, display_path, artifact_id, size, sha256, mime, source_entry_ref nullable; unique(manifest_id,path_key) |
-| handoffs | id PK, node_id FK, revision, source_snapshot_id nullable, summary_json, manifest_id FK, state(draft/valid/frozen), md_path, hash |
-| inherit_items | id PK, child_node_id FK, parent_snapshot_id FK, parent_manifest_id FK, source_entry_key, destination_path, required, selected, reason, sha256; selected list frozen after provisioning |
-| runs | id PK, node_id FK, kind(analysis/implementation/review), native_run_ref nullable, state, attempt, based_on_revision, checkpoint_json, error_code, created_at, ended_at |
-| gate_requests | id PK, node_id FK, run_id nullable, kind(implementation/acceptance), decision_revision, manifest_id nullable, payload_json, status, acted_by, acted_at |
-| releases | id PK, workflow_id FK, number UNIQUE, label, export_manifest_json, export_path, sha256, status, created_at; published versions immutable |
-| release_nodes | release_id FK, node_id FK, snapshot_id FK, role(final/ancestor), export_entry_json |
-| operations | id PK, idempotency_key UNIQUE, kind, workflow_id, node_id nullable, stage, payload_json, native_ref nullable, last_error, created_at, updated_at |
-| audit_events | id PK, node_id nullable, actor, action, before_ref, after_ref, details_json, timestamp; append-only |
-| event_cursor | native_session_id PK, cursor nullable, last_seen_at; only if host offers stable cursor |
+| 表                         | 关键字段/约束                                                                                                                                                                                                                                                                                                                                                                                                                |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| workflow_index（全局）     | workflow_id PK, workspace_id, root_path, label_cache, lifecycle_cache, last_opened_at; 路径唯一；缓存可重建                                                                                                                                                                                                                                                                                                                  |
+| templates（全局）          | template_id PK, revision, name, schema_version, payload_json, timestamps; JSON schema validate                                                                                                                                                                                                                                                                                                                               |
+| schema_migrations（每 DB） | version PK, name, checksum, applied_at                                                                                                                                                                                                                                                                                                                                                                                       |
+| workflows                  | id PK, workspace_id, title, description, template_snapshot_json, implementation_mode, acceptance_mode, lifecycle(active/completed), archived_at nullable, revision, created_at, updated_at                                                                                                                                                                                                                                   |
+| stages                     | id PK, workflow_id FK, name, order_index, goal, suggested_task, constraints_json                                                                                                                                                                                                                                                                                                                                             |
+| candidate_groups           | id PK, workflow_id FK, parent_node_id nullable, stage_id nullable, task_title, preferred_node_id nullable（事务验证成员）                                                                                                                                                                                                                                                                                                    |
+| nodes                      | id PK, workflow_id FK, group_id FK, stage_id nullable FK, parent_node_id nullable FK, source_node_id nullable FK, native_session_id UNIQUE nullable（限 provisioning），native_fork_ref_json, title, goal, constraints, copy_mode, phase, health, archive_at, revision, current_decision_revision, active_manifest_id, completed_snapshot_id, implementation_mode_override, acceptance_mode_override, created_at, updated_at |
+| decisions                  | id PK, node_id FK, logical_key, source_decision_snapshot_id nullable, requirement(required/optional), blocking, status, title, context, options_json, recommended_option_id, answer_json, note, dependencies_json, revision, removed_at; unique(node_id,logical_key)                                                                                                                                                         |
+| decision_versions          | id PK, decision_id FK, revision, payload_json, actor, reason, timestamp; append-only unique(decision_id,revision)                                                                                                                                                                                                                                                                                                            |
+| decision_batches           | id PK, node_id FK, request_id UNIQUE, decision_ids_json, state(open/submitted/cancelled), created_at, submitted_at, response_hash                                                                                                                                                                                                                                                                                            |
+| snapshots                  | id PK, node_id FK, type (copy/inheritance/completed/checkpoint), node_revision, decision_payload_json, manifest_id, handoff_id nullable, native_checkpoint_ref nullable, hash, created_at; append-only                                                                                                                                                                                                                       |
+| inherited_decisions        | node_id FK, source_snapshot_id FK, origin_node_id FK, logical_key, payload_json; read-only copies                                                                                                                                                                                                                                                                                                                            |
+| manifests                  | id PK, node_id FK, version, status(current/stale/frozen), root_kind, hash, created_at                                                                                                                                                                                                                                                                                                                                        |
+| manifest_entries           | manifest_id FK, path_key, display_path, artifact_id, size, sha256, mime, source_entry_ref nullable; unique(manifest_id,path_key)                                                                                                                                                                                                                                                                                             |
+| handoffs                   | id PK, node_id FK, revision, source_snapshot_id nullable, summary_json, manifest_id FK, state(draft/valid/frozen), md_path, hash                                                                                                                                                                                                                                                                                             |
+| inherit_items              | id PK, child_node_id FK, parent_snapshot_id FK, parent_manifest_id FK, source_entry_key, destination_path, required, selected, reason, sha256; selected list frozen after provisioning                                                                                                                                                                                                                                       |
+| runs                       | id PK, node_id FK, kind(analysis/implementation/review), native_run_ref nullable, state, attempt, based_on_revision, checkpoint_json, error_code, created_at, ended_at                                                                                                                                                                                                                                                       |
+| gate_requests              | id PK, node_id FK, run_id nullable, kind(implementation/acceptance), decision_revision, manifest_id nullable, payload_json, status, acted_by, acted_at                                                                                                                                                                                                                                                                       |
+| releases                   | id PK, workflow_id FK, number UNIQUE, label, export_manifest_json, export_path, sha256, status, created_at; published versions immutable                                                                                                                                                                                                                                                                                     |
+| release_nodes              | release_id FK, node_id FK, snapshot_id FK, role(final/ancestor), export_entry_json                                                                                                                                                                                                                                                                                                                                           |
+| operations                 | id PK, idempotency_key UNIQUE, kind, workflow_id, node_id nullable, stage, payload_json, native_ref nullable, last_error, created_at, updated_at                                                                                                                                                                                                                                                                             |
+| audit_events               | id PK, node_id nullable, actor, action, before_ref, after_ref, details_json, timestamp; append-only                                                                                                                                                                                                                                                                                                                          |
+| event_cursor               | native_session_id PK, cursor nullable, last_seen_at; only if host offers stable cursor                                                                                                                                                                                                                                                                                                                                       |
 
 实际 migration 根据验证选择 SQL 或轻量查询层（不要求 ORM）。FK 默认 RESTRICT；候选组与 nodes 的循环外键可用延迟约束/事务验证；禁止 cascade 删除历史发布。索引 nodes(workflow_id,stage_id), nodes(parent_node_id), nodes(source_node_id), decisions(node_id,status), runs(node_id,state), inherit_items(parent_snapshot_id), release_nodes(node_id), native_session_id。JSON 中需要校验的引用同样建立业务反向索引/查询，不因无 FK 而忽略。决策 logical_key 跨复制保留，不按标题猜匹配；新决策独立生成，需要人工/AI 提示后显式关联（不自动合并）。
 
@@ -97,18 +97,18 @@ dsh-decision-flow-canvas/
 
 节点 `phase` 与运行状态、health、归档标志互相独立，避免状态组合膨胀。
 
-| Phase | 进入/允许转换 |
-|---|---|
-| provisioning | 创建/复制开始；资源就绪→draft；失败保留恢复记录 |
-| draft | 尚未运行；显式开始→analyzing |
-| analyzing | AI 处理需求；工具提出问题→awaiting_decisions；就绪→awaiting_implementation |
-| awaiting_decisions | 持久化批次等待；完整提交→analyzing 或返回既定 implementation 继续点 |
+| Phase                   | 进入/允许转换                                                                  |
+| ----------------------- | ------------------------------------------------------------------------------ |
+| provisioning            | 创建/复制开始；资源就绪→draft；失败保留恢复记录                                |
+| draft                   | 尚未运行；显式开始→analyzing                                                   |
+| analyzing               | AI 处理需求；工具提出问题→awaiting_decisions；就绪→awaiting_implementation     |
+| awaiting_decisions      | 持久化批次等待；完整提交→analyzing 或返回既定 implementation 继续点            |
 | awaiting_implementation | AI 计划及摘要冻结绑定 revision；人工批准/自动门禁→implementing；拒绝→analyzing |
-| implementing | AI 执行；新问题→awaiting_decisions；输出提交→awaiting_acceptance |
-| awaiting_acceptance | 检查产物/交接；通过→completed；驳回→analyzing/implementing |
-| completed | 快照冻结；仅查看/导出/派发/复制/标首选/归档，不原地改业务内容 |
-| paused | 用户请求停止且已确认 idle；保存 resumePhase，再显式恢复；可安全复制 |
-| failed | 记录原阶段、失败、恢复点；人工恢复/重做/归档；确认已静止时可复制 |
+| implementing            | AI 执行；新问题→awaiting_decisions；输出提交→awaiting_acceptance               |
+| awaiting_acceptance     | 检查产物/交接；通过→completed；驳回→analyzing/implementing                     |
+| completed               | 快照冻结；仅查看/导出/派发/复制/标首选/归档，不原地改业务内容                  |
+| paused                  | 用户请求停止且已确认 idle；保存 resumePhase，再显式恢复；可安全复制            |
+| failed                  | 记录原阶段、失败、恢复点；人工恢复/重做/归档；确认已静止时可复制               |
 
 ```mermaid
 stateDiagram-v2
@@ -139,14 +139,14 @@ stateDiagram-v2
 
 内部工具名为建议，实际命名、注册、schema API 以 P0 验证。工具只为 workflow node Session 注册/启用，Agent 主动调用；对普通 DSH Session 不产生全局提示词和工具污染。服务器根据调用上下文解析 session ID→node，不信任模型传入任意 nodeId。权限/阶段/版本在 application 层每次校验，UI 也使用同一 guard。工具无 UI 直连、无任意 SQL/文件操作。
 
-| 逻辑工具 | 输入/效果 |
-|---|---|
-| decision_flow_request_decisions | requestId, expectedRevision, questions[]（见下）；验证依赖、原子新增/修订、建立批次、停止本轮并等待人类 |
-| decision_flow_get_context | 分页读取本节点确认决策、只读继承、当前目标、可用产物与待解决批次 |
-| decision_flow_request_implementation | expectedRevision, summary, plan[], expectedArtifacts[]；检查阻塞题、进入实施门禁，自动模式亦经过同一门禁 |
-| decision_flow_submit_deliverables | expectedRevision, artifacts[], complianceEvidence[], handoffDraft；验证文件，登记 manifest，生成 handoff，进入验收门禁 |
-| decision_flow_request_review | 可单独提交检查项与结果/证据，使验收报告完整（可合并到上一个工具，P0 后确定） |
-| decision_flow_report_blocker | reason, checkpoint, questions[]；安全暂停实施、持久化新问题，待用户处理 |
+| 逻辑工具                             | 输入/效果                                                                                                              |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| decision_flow_request_decisions      | requestId, expectedRevision, questions[]（见下）；验证依赖、原子新增/修订、建立批次、停止本轮并等待人类                |
+| decision_flow_get_context            | 分页读取本节点确认决策、只读继承、当前目标、可用产物与待解决批次                                                       |
+| decision_flow_request_implementation | expectedRevision, summary, plan[], expectedArtifacts[]；检查阻塞题、进入实施门禁，自动模式亦经过同一门禁               |
+| decision_flow_submit_deliverables    | expectedRevision, artifacts[], complianceEvidence[], handoffDraft；验证文件，登记 manifest，生成 handoff，进入验收门禁 |
+| decision_flow_request_review         | 可单独提交检查项与结果/证据，使验收报告完整（可合并到上一个工具，P0 后确定）                                           |
+| decision_flow_report_blocker         | reason, checkpoint, questions[]；安全暂停实施、持久化新问题，待用户处理                                                |
 
 示意 DTO（只作协议示例，不能直接作为 DSH 工具签名）：
 
@@ -154,21 +154,23 @@ stateDiagram-v2
 {
   "requestId": "r-001",
   "expectedRevision": 12,
-  "questions": [{
-    "logicalKey": "deployment-mode",
-    "title": "采用何种部署架构？",
-    "context": "需要兼顾现有运维成本。",
-    "requirement": "required",
-    "blocking": true,
-    "options": [
-      {"id": "a", "label": "单体", "description": "维护简单"},
-      {"id": "b", "label": "模块化", "description": "便于扩展"}
-    ],
-    "recommendedOptionId": "a",
-    "recommendationReason": "当前规模较小",
-    "allowCustom": true,
-    "dependsOn": []
-  }]
+  "questions": [
+    {
+      "logicalKey": "deployment-mode",
+      "title": "采用何种部署架构？",
+      "context": "需要兼顾现有运维成本。",
+      "requirement": "required",
+      "blocking": true,
+      "options": [
+        { "id": "a", "label": "单体", "description": "维护简单" },
+        { "id": "b", "label": "模块化", "description": "便于扩展" }
+      ],
+      "recommendedOptionId": "a",
+      "recommendationReason": "当前规模较小",
+      "allowCustom": true,
+      "dependsOn": []
+    }
+  ]
 }
 ```
 
@@ -204,6 +206,7 @@ interface HostAdapter {
 分别验证 Workspace 操作、session-scoped tool 和 permission、原生会话视图、原生删除；能力缺失返回显式 CAPABILITY_UNAVAILABLE。原生创建/fork 走宿主公共 controller/service 优先，避免自己拼 Session ID、JSONL、事件流。实际 native ID 由宿主或其公共 API 生成，随后登记。DSH events 按 durable vs transient 分类：原生 durable 历史/可用 cursor 用于恢复，assistant streaming 仅用于显示，不当作业务提交；监听清理与断线重读快照均必需。
 
 插件 Remote API 建议为类型化受限 command/query，通过宿主正规 remote 服务暴露：
+
 - queries: listWorkflows, getWorkflow, getGraph, getNode, listDecisionHistory, getOpenBatch, getManifest, compareNodes, getRelease, getCapabilities。
 - commands: createWorkflow, createRoot, copyNode(mode, expectedRevision), dispatchChild(parentSnapshot, selection), saveDraftAnswer, submitBatch, reviseDecision, approveGate, rejectGate, pauseNode, resumeNode, setPreferred, archive/restore, prepareDelete/confirmDelete, createRelease, completeWorkflow, reopenWorkflow, template CRUD/import/export。
 - 所有可重试 mutation 请求包含 operationId/idempotencyKey，涉及更新的包含 expectedRevision；请求用户授权、所属 Workspace/Workflow、ID 和路径校验；错误返回稳定 code + 可本地化参数，例如 CONFLICT_REVISION、UNRESOLVED_DECISIONS、NODE_LOCKED、NODE_BUSY、HANDOFF_INVALID、MISSING_NATIVE_SESSION、PATH_UNSAFE、MIGRATION_FAILED。查询分页；事件仅作 invalidation，UI 拉最新版本，不直接用 event 串重建 DB。
@@ -239,12 +242,14 @@ interface HostAdapter {
 三者无法一个 ACID 事务。采用 durable operation journal + 幂等步骤 + 补偿/对账，禁止持 DB transaction 等候原生 AI/I/O。
 
 创建/copy/dispatch:
+
 1. DB 校验 revision/health/invariants，记录 operation、provisioning node、确定 staging UUID；事务提交。
 2. 建目录、拷贝/验证快照，记录阶段；调用宿主 create/fork（使用已验证关联标记/idempotency 若可用），尽早保存 native ID 与 checkpoint。若返回前崩溃且无法可靠查找，标 recovery_required，请用户对账孤立 Session，禁止盲重试。
 3. 将 staging 原子重命名到同卷目标目录（Windows 文件占用时可重试并明确状态），检查 hash；DB 提交 native binding、manifest/继承数据及 phase=draft；未就绪不可运行。
 4. 失败只删除本操作确认拥有的 staging（保留必要诊断），不自动删除无法确认归属的会话或用户文件。
 
 完成/发布：
+
 1. 事务记录当前 revision、manifest/选中快照与 operation（锁定业务写）；等待 idle。
 2. 文件冻结/导出在 staging，验证 hash 与内容，最终同卷 rename；DB 将 operation 标成功并登记快照或 release。失败留可重试状态，完成/发布未成功不改变 lifecycle。
 3. 重启扫描未终结 operations、staging、manifest、native availability；做安全可重复的确认/续做，无法确认标人工恢复。任何恢复动作均写审计。

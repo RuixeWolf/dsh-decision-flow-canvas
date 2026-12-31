@@ -1,17 +1,17 @@
-import type { JsonValue } from '../../shared/canonical-json.js';
-import type { AppResult } from '../../shared/errors/index.js';
-import type { NativeSessionId, NodeId, WorkflowId } from '../../shared/ids.js';
-import type { Clock } from '../ports/clock.js';
-import type { IdGenerator } from '../ports/id-generator.js';
-import type { AuditEventRecord, OperationRecord, SessionBindingRecord } from './models.js';
+import type { JsonValue } from '../../shared/canonical-json.js'
+import type { AppResult } from '../../shared/errors/index.js'
+import type { NativeSessionId, NodeId, WorkflowId } from '../../shared/ids.js'
+import type { Clock } from '../ports/clock.js'
+import type { IdGenerator } from '../ports/id-generator.js'
+import type { AuditEventRecord, OperationRecord, SessionBindingRecord } from './models.js'
 import type {
   OperationRepository,
   SessionBindingRepository,
   WorkflowRepository,
-} from './repositories.js';
+} from './repositories.js'
 
 export interface NativeSessionAvailabilityPort {
-  isMissing(nativeSessionId: NativeSessionId): Promise<boolean> | boolean;
+  isMissing(nativeSessionId: NativeSessionId): Promise<boolean> | boolean
 }
 
 export interface BindingFinding {
@@ -20,29 +20,29 @@ export interface BindingFinding {
     | 'binding_conflict'
     | 'reservation_without_node_binding'
     | 'missing_native_session'
-    | 'unchanged';
-  readonly nodeId: NodeId | null;
-  readonly nativeSessionId: NativeSessionId;
-  readonly operationId: OperationRecord['id'] | null;
-  readonly detail: string;
+    | 'unchanged'
+  readonly nodeId: NodeId | null
+  readonly nativeSessionId: NativeSessionId
+  readonly operationId: OperationRecord['id'] | null
+  readonly detail: string
 }
 
 export interface BindingReconciliationReport {
-  readonly findings: readonly BindingFinding[];
-  readonly changedCount: number;
+  readonly findings: readonly BindingFinding[]
+  readonly changedCount: number
 }
 
 export interface SessionBindingReconcilerOptions {
-  readonly workflowId: WorkflowId;
-  readonly workflow: WorkflowRepository;
-  readonly operations: OperationRepository;
-  readonly globalBindings: SessionBindingRepository;
-  readonly clock: Clock;
-  readonly ids: IdGenerator;
-  readonly availability?: NativeSessionAvailabilityPort;
+  readonly workflowId: WorkflowId
+  readonly workflow: WorkflowRepository
+  readonly operations: OperationRepository
+  readonly globalBindings: SessionBindingRepository
+  readonly clock: Clock
+  readonly ids: IdGenerator
+  readonly availability?: NativeSessionAvailabilityPort
 }
 
-const REBUILD_OPERATION_SENTINEL = '00000000-0000-4000-8000-000000000000';
+const REBUILD_OPERATION_SENTINEL = '00000000-0000-4000-8000-000000000000'
 
 /**
  * Reconciles global binding reservations against workflow nodes. Workflow
@@ -51,22 +51,22 @@ const REBUILD_OPERATION_SENTINEL = '00000000-0000-4000-8000-000000000000';
  * or reservation takeover.
  */
 export class SessionBindingReconciler {
-  readonly #workflowId: WorkflowId;
-  readonly #workflow: WorkflowRepository;
-  readonly #operations: OperationRepository;
-  readonly #globalBindings: SessionBindingRepository;
-  readonly #clock: Clock;
-  readonly #ids: IdGenerator;
-  readonly #availability: NativeSessionAvailabilityPort | undefined;
+  readonly #workflowId: WorkflowId
+  readonly #workflow: WorkflowRepository
+  readonly #operations: OperationRepository
+  readonly #globalBindings: SessionBindingRepository
+  readonly #clock: Clock
+  readonly #ids: IdGenerator
+  readonly #availability: NativeSessionAvailabilityPort | undefined
 
   constructor(options: SessionBindingReconcilerOptions) {
-    this.#workflowId = options.workflowId;
-    this.#workflow = options.workflow;
-    this.#operations = options.operations;
-    this.#globalBindings = options.globalBindings;
-    this.#clock = options.clock;
-    this.#ids = options.ids;
-    this.#availability = options.availability;
+    this.#workflowId = options.workflowId
+    this.#workflow = options.workflow
+    this.#operations = options.operations
+    this.#globalBindings = options.globalBindings
+    this.#clock = options.clock
+    this.#ids = options.ids
+    this.#availability = options.availability
   }
 
   #auditRecord(
@@ -75,7 +75,7 @@ export class SessionBindingReconciler {
     action: string,
     nativeSessionId: NativeSessionId,
     beforeRef: string,
-    afterRef: string,
+    afterRef: string
   ): AuditEventRecord {
     return {
       id: this.#ids.next('auditEvent'),
@@ -88,43 +88,46 @@ export class SessionBindingReconciler {
       afterRef,
       details: { nativeSessionId } satisfies JsonValue,
       timestamp: this.#clock.now(),
-    };
+    }
   }
 
   #appendAudit(audit: AuditEventRecord): AppResult<void> {
-    const result = this.#workflow.appendAuditEvent(audit);
-    return result.ok ? { ok: true, value: undefined } : result;
+    const result = this.#workflow.appendAuditEvent(audit)
+    return result.ok ? { ok: true, value: undefined } : result
   }
 
   #hasCommittedAudit(nativeSessionId: NativeSessionId): boolean {
-    const audits = this.#workflow.listAuditEvents(this.#workflowId);
-    if (!audits.ok) return false;
+    const audits = this.#workflow.listAuditEvents(this.#workflowId)
+    if (!audits.ok) return false
     return audits.value.some((event) => {
-      if (event.action !== 'binding_committed_from_node' && event.action !== 'native_session_bound') {
-        return false;
+      if (
+        event.action !== 'binding_committed_from_node' &&
+        event.action !== 'native_session_bound'
+      ) {
+        return false
       }
-      const details = event.details;
+      const details = event.details
       return (
         typeof details === 'object' &&
         details !== null &&
         (details as { readonly nativeSessionId?: JsonValue }).nativeSessionId === nativeSessionId
-      );
-    });
+      )
+    })
   }
 
   #operationForBinding(binding: SessionBindingRecord): OperationRecord | null {
-    const result = this.#operations.get(binding.operationId);
-    return result.ok ? result.value : null;
+    const result = this.#operations.get(binding.operationId)
+    return result.ok ? result.value : null
   }
 
   #operationForNode(nodeId: NodeId): OperationRecord | null {
-    const operations = this.#operations.listByNode(nodeId);
-    if (!operations.ok) return null;
+    const operations = this.#operations.listByNode(nodeId)
+    if (!operations.ok) return null
     for (let index = operations.value.length - 1; index >= 0; index -= 1) {
-      const candidate = operations.value[index];
-      if (candidate !== undefined && candidate.kind === 'bind_native_session') return candidate;
+      const candidate = operations.value[index]
+      if (candidate !== undefined && candidate.kind === 'bind_native_session') return candidate
     }
-    return null;
+    return null
   }
 
   #completeOperationWithAudit(
@@ -134,19 +137,19 @@ export class SessionBindingReconciler {
     binding: SessionBindingRecord,
     auditAction: string,
     beforeRef: string,
-    afterRef: string,
+    afterRef: string
   ): AppResult<{ readonly completed: OperationRecord | null; readonly auditWritten: boolean }> {
-    const current = this.#operations.get(operationId);
-    if (!current.ok) return current;
+    const current = this.#operations.get(operationId)
+    if (!current.ok) return current
     if (current.value === null) {
-      return { ok: true, value: { completed: null, auditWritten: false } };
+      return { ok: true, value: { completed: null, auditWritten: false } }
     }
     if (
       current.value.nodeId !== nodeId ||
       current.value.kind !== 'bind_native_session' ||
       (current.value.state !== 'in_progress' && current.value.state !== 'recovery_required')
     ) {
-      return { ok: true, value: { completed: null, auditWritten: false } };
+      return { ok: true, value: { completed: null, auditWritten: false } }
     }
     const updated = this.#operations.transitionWithAudit(
       {
@@ -163,41 +166,43 @@ export class SessionBindingReconciler {
         nativeRef: nativeSessionId,
         lastError: null,
       },
-      this.#auditRecord(nodeId, current.value, auditAction, nativeSessionId, beforeRef, afterRef),
-    );
-    if (!updated.ok) return updated;
+      this.#auditRecord(nodeId, current.value, auditAction, nativeSessionId, beforeRef, afterRef)
+    )
+    if (!updated.ok) return updated
     return {
       ok: true,
       value: { completed: updated.value.operation, auditWritten: true },
-    };
+    }
   }
 
   async reconcile(): Promise<AppResult<BindingReconciliationReport>> {
-    const nodesResult = this.#workflow.listNodes(this.#workflowId);
-    if (!nodesResult.ok) return nodesResult;
-    const bindingsResult = this.#globalBindings.list();
-    if (!bindingsResult.ok) return bindingsResult;
+    const nodesResult = this.#workflow.listNodes(this.#workflowId)
+    if (!nodesResult.ok) return nodesResult
+    const bindingsResult = this.#globalBindings.list()
+    if (!bindingsResult.ok) return bindingsResult
     const bindings = bindingsResult.value.filter(
-      (binding) => binding.workflowId === this.#workflowId,
-    );
-    const findings: BindingFinding[] = [];
-    let changedCount = 0;
+      (binding) => binding.workflowId === this.#workflowId
+    )
+    const findings: BindingFinding[] = []
+    let changedCount = 0
 
     for (const node of nodesResult.value) {
-      if (node.nativeSessionId === null) continue;
-      const nativeSessionId = node.nativeSessionId;
-      const binding = this.#globalBindings.get(nativeSessionId);
-      if (!binding.ok) return binding;
-      let operation = binding.value === null ? this.#operationForNode(node.id) : this.#operationForBinding(binding.value);
+      if (node.nativeSessionId === null) continue
+      const nativeSessionId = node.nativeSessionId
+      const binding = this.#globalBindings.get(nativeSessionId)
+      if (!binding.ok) return binding
+      let operation =
+        binding.value === null
+          ? this.#operationForNode(node.id)
+          : this.#operationForBinding(binding.value)
       if (binding.value === null) {
         const reserved = this.#globalBindings.reserve({
           nativeSessionId,
           workflowId: this.#workflowId,
           nodeId: node.id,
-          operationId: (operation?.id ??
-            REBUILD_OPERATION_SENTINEL) as OperationRecord['id'],
+          operationId: (operation?.id ?? REBUILD_OPERATION_SENTINEL) as OperationRecord['id'],
           createdAt: this.#clock.now(),
-        });
+        })
         if (!reserved.ok) {
           findings.push({
             kind: 'binding_conflict',
@@ -205,15 +210,15 @@ export class SessionBindingReconciler {
             nativeSessionId,
             operationId: operation?.id ?? null,
             detail: reserved.error.code,
-          });
-          continue;
+          })
+          continue
         }
         const committed = this.#globalBindings.commit({
           nativeSessionId,
           operationId: reserved.value.operationId,
           expectedRevision: reserved.value.revision,
           updatedAt: this.#clock.now(),
-        });
+        })
         if (!committed.ok) {
           findings.push({
             kind: 'binding_conflict',
@@ -221,8 +226,8 @@ export class SessionBindingReconciler {
             nativeSessionId,
             operationId: operation?.id ?? null,
             detail: committed.error.code,
-          });
-          continue;
+          })
+          continue
         }
         const completion = this.#completeOperationWithAudit(
           committed.value.operationId,
@@ -231,11 +236,11 @@ export class SessionBindingReconciler {
           committed.value,
           'binding_committed_from_node',
           'missing',
-          committed.value.state,
-        );
-        if (!completion.ok) return { ok: false, error: completion.error };
+          committed.value.state
+        )
+        if (!completion.ok) return { ok: false, error: completion.error }
         if (completion.value.completed !== null) {
-          operation = completion.value.completed;
+          operation = completion.value.completed
         }
         if (!completion.value.auditWritten) {
           const audit = this.#appendAudit(
@@ -245,22 +250,22 @@ export class SessionBindingReconciler {
               'binding_committed_from_node',
               nativeSessionId,
               'missing',
-              committed.value.state,
-            ),
-          );
-          if (!audit.ok) return audit;
+              committed.value.state
+            )
+          )
+          if (!audit.ok) return audit
         }
-        changedCount += 1;
+        changedCount += 1
         findings.push({
           kind: 'binding_committed',
           nodeId: node.id,
           nativeSessionId,
           operationId: operation?.id ?? null,
           detail: 'global_binding_missing',
-        });
-        continue;
+        })
+        continue
       }
-      const globalBinding = binding.value;
+      const globalBinding = binding.value
       if (globalBinding.nodeId !== node.id) {
         findings.push({
           kind: 'binding_conflict',
@@ -268,8 +273,8 @@ export class SessionBindingReconciler {
           nativeSessionId,
           operationId: globalBinding.operationId,
           detail: 'global_binding_owned_by_other_node',
-        });
-        continue;
+        })
+        continue
       }
       if (globalBinding.state === 'reserved') {
         const committed = this.#globalBindings.commit({
@@ -277,7 +282,7 @@ export class SessionBindingReconciler {
           operationId: globalBinding.operationId,
           expectedRevision: globalBinding.revision,
           updatedAt: this.#clock.now(),
-        });
+        })
         if (!committed.ok) {
           findings.push({
             kind: 'binding_conflict',
@@ -285,10 +290,10 @@ export class SessionBindingReconciler {
             nativeSessionId,
             operationId: operation?.id ?? globalBinding.operationId,
             detail: committed.error.code,
-          });
-          continue;
+          })
+          continue
         }
-        operation = this.#operationForBinding(globalBinding);
+        operation = this.#operationForBinding(globalBinding)
         const completion = this.#completeOperationWithAudit(
           committed.value.operationId,
           node.id,
@@ -296,11 +301,11 @@ export class SessionBindingReconciler {
           committed.value,
           'binding_committed_from_node',
           'reserved',
-          committed.value.state,
-        );
-        if (!completion.ok) return { ok: false, error: completion.error };
+          committed.value.state
+        )
+        if (!completion.ok) return { ok: false, error: completion.error }
         if (completion.value.completed !== null) {
-          operation = completion.value.completed;
+          operation = completion.value.completed
         }
         if (!completion.value.auditWritten) {
           const audit = this.#appendAudit(
@@ -310,21 +315,21 @@ export class SessionBindingReconciler {
               'binding_committed_from_node',
               nativeSessionId,
               'reserved',
-              committed.value.state,
-            ),
-          );
-          if (!audit.ok) return audit;
+              committed.value.state
+            )
+          )
+          if (!audit.ok) return audit
         }
-        changedCount += 1;
+        changedCount += 1
         findings.push({
           kind: 'binding_committed',
           nodeId: node.id,
           nativeSessionId,
           operationId: operation?.id ?? null,
           detail: 'reserved_committed_from_node',
-        });
+        })
       } else {
-        let repaired = false;
+        let repaired = false
         if (!this.#hasCommittedAudit(nativeSessionId)) {
           const audit = this.#appendAudit(
             this.#auditRecord(
@@ -333,11 +338,11 @@ export class SessionBindingReconciler {
               'binding_committed_from_node',
               nativeSessionId,
               'unknown',
-              globalBinding.state,
-            ),
-          );
-          if (!audit.ok) return audit;
-          repaired = true;
+              globalBinding.state
+            )
+          )
+          if (!audit.ok) return audit
+          repaired = true
         }
         const completion = this.#completeOperationWithAudit(
           globalBinding.operationId,
@@ -346,13 +351,13 @@ export class SessionBindingReconciler {
           globalBinding,
           'binding_operation_completed',
           'nonterminal',
-          'succeeded',
-        );
-        if (!completion.ok) return { ok: false, error: completion.error };
+          'succeeded'
+        )
+        if (!completion.ok) return { ok: false, error: completion.error }
         if (completion.value.completed !== null) {
-          operation = completion.value.completed;
+          operation = completion.value.completed
         }
-        if (repaired || completion.value.auditWritten) changedCount += 1;
+        if (repaired || completion.value.auditWritten) changedCount += 1
         findings.push({
           kind: repaired || completion.value.auditWritten ? 'binding_committed' : 'unchanged',
           nodeId: node.id,
@@ -362,10 +367,10 @@ export class SessionBindingReconciler {
             repaired || completion.value.auditWritten
               ? 'binding_recorded_from_node_authority'
               : 'binding_already_consistent',
-        });
+        })
       }
       if (this.#availability !== undefined) {
-        const missing = await this.#availability.isMissing(nativeSessionId);
+        const missing = await this.#availability.isMissing(nativeSessionId)
         if (missing && node.health !== 'native_missing') {
           const updated = this.#workflow.updateNodeWithAudit(
             node.id,
@@ -378,27 +383,27 @@ export class SessionBindingReconciler {
               'native_session_marked_missing',
               nativeSessionId,
               node.health,
-              'native_missing',
-            ),
-          );
-          if (!updated.ok) return { ok: false, error: updated.error };
-          changedCount += 1;
+              'native_missing'
+            )
+          )
+          if (!updated.ok) return { ok: false, error: updated.error }
+          changedCount += 1
           findings.push({
             kind: 'missing_native_session',
             nodeId: node.id,
             nativeSessionId,
             operationId: operation?.id ?? null,
             detail: 'reservation_retained',
-          });
+          })
         }
       }
     }
 
     for (const binding of bindings) {
-      const nodeResult = this.#workflow.getNode(binding.nodeId);
-      if (!nodeResult.ok) return nodeResult;
-      const node = nodeResult.value;
-      if (node !== null && node.nativeSessionId === binding.nativeSessionId) continue;
+      const nodeResult = this.#workflow.getNode(binding.nodeId)
+      if (!nodeResult.ok) return nodeResult
+      const node = nodeResult.value
+      if (node !== null && node.nativeSessionId === binding.nativeSessionId) continue
       findings.push({
         kind:
           node !== null && node.nativeSessionId === null
@@ -411,8 +416,8 @@ export class SessionBindingReconciler {
           node !== null && node.nativeSessionId === null
             ? 'reservation_retained'
             : 'node_binding_differs',
-      });
+      })
     }
-    return { ok: true, value: { findings, changedCount } };
+    return { ok: true, value: { findings, changedCount } }
   }
 }

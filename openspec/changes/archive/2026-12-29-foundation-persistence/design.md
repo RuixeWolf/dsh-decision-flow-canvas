@@ -47,15 +47,15 @@
 
 **Workflow 库（`001_core` + `002_integrity`）**：`schema_migrations`、`workflows`、`stages`、`candidate_groups`、`nodes`、`snapshots`、`operations`、`audit_events`。
 
-| 表 | P1 关键内容 |
-|---|---|
-| `workflows` | id、workspace_id、title、description、template_snapshot_json、implementation_mode、acceptance_mode、lifecycle、archived_at、revision、时间戳 |
-| `stages` | id、workflow_id、name、order_index、goal、suggested_task、constraints_json |
-| `candidate_groups` | id、workflow_id、parent_node_id、stage_id、task_title、preferred_node_id、**revision**、时间戳 |
-| `nodes` | id、workflow_id、group_id、stage_id、parent_node_id、source_node_id、native_session_id（可空）、native_fork_ref_json、title、goal、constraints_json、copy_mode、phase、health、archived_at、revision、resume_phase、failed_from、实施/验收覆盖模式、时间戳 |
-| `snapshots` | id、node_id、type、node_revision、payload_json、hash、created_at；manifest/handoff/native checkpoint 等引用在对应实体存在后由新迁移加入 |
-| `operations` | id、idempotency_key UNIQUE、kind、workflow_id、node_id、state、revision、request_digest、payload_json（封装 `{request, callMarker}`）、result_json、owned_resources_json、native_ref、last_error_code、last_error_json、时间戳 |
-| `audit_events` | id、workflow_id、node_id、operation_id、actor、action、before_ref、after_ref、details_json、timestamp |
+| 表                 | P1 关键内容                                                                                                                                                                                                                                                |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `workflows`        | id、workspace_id、title、description、template_snapshot_json、implementation_mode、acceptance_mode、lifecycle、archived_at、revision、时间戳                                                                                                               |
+| `stages`           | id、workflow_id、name、order_index、goal、suggested_task、constraints_json                                                                                                                                                                                 |
+| `candidate_groups` | id、workflow_id、parent_node_id、stage_id、task_title、preferred_node_id、**revision**、时间戳                                                                                                                                                             |
+| `nodes`            | id、workflow_id、group_id、stage_id、parent_node_id、source_node_id、native_session_id（可空）、native_fork_ref_json、title、goal、constraints_json、copy_mode、phase、health、archived_at、revision、resume_phase、failed_from、实施/验收覆盖模式、时间戳 |
+| `snapshots`        | id、node_id、type、node_revision、payload_json、hash、created_at；manifest/handoff/native checkpoint 等引用在对应实体存在后由新迁移加入                                                                                                                    |
+| `operations`       | id、idempotency_key UNIQUE、kind、workflow_id、node_id、state、revision、request_digest、payload_json（封装 `{request, callMarker}`）、result_json、owned_resources_json、native_ref、last_error_code、last_error_json、时间戳                             |
+| `audit_events`     | id、workflow_id、node_id、operation_id、actor、action、before_ref、after_ref、details_json、timestamp                                                                                                                                                      |
 
 所有业务主键为应用生成 UUID TEXT；时间为 UTC ISO-8601 TEXT；JSON 经应用 schema 校验后写入 TEXT（不依赖 SQLite JSON 扩展做业务校验）。`001_core` 建表、主键、普通外键、基本 CHECK 与常用查询索引；`002_integrity` 增加完整性与不可变触发器、必要的复合/部分唯一索引；不得在 001 已冻结后修改它。没有 decision/批次、manifest/handoff、release、template 表，这些留待后续迁移。
 
@@ -151,12 +151,12 @@ tests/fixtures/db/          frozen v1 workflow fixture + provenance
 - 真实 fixture 验证：将 `tests/fixtures/db/workflow-v1.sqlite` 复制到临时目录后迁移，不以当前 schema 生成的“伪旧库”替代；记录 fixture 生成来源和被跳过的旧版本。
 - 本次实现本地执行使用 Node 26.8.2/SQLite 3.53.4、Windows 11；实际结果与未执行项记录在 `docs/development/P1-PERSISTENCE-REPORT.md`。CI 定义在 Node 24.22.3/26.x、Windows/Ubuntu 上运行测试，但本变更未在远端执行，不宣称这些测试等于插件在 DSH Host 内加载；真实宿主加载与扩展仍由后续阶段验证。P0 已提供内置 SQLite 的 Host 事实，P1 只实现产品层。
 
-| 交付 | 任务 | 验收/测试 |
-|---|---|---|
+| 交付                                                   | 任务                 | 验收/测试                                     |
+| ------------------------------------------------------ | -------------------- | --------------------------------------------- |
 | 全局/Workflow schema、约束、revision、Session 绑定协调 | T1-03、T1-08 DB 部分 | AT-03 I；表/触发器/FK、首选竞争、绑定冲突测试 |
-| 迁移、备份、版本拒绝、失败恢复、旧 fixture | T1-04 | AT-14；AT-15 备份/迁移/并发故障注入 |
-| operation journal、幂等、CAS、恢复/对账 | T1-06 | AT-15 fake 宿主/文件故障；AT-17 I 部分 |
-| 文档与恢复 runbook | T1-04/T1-06 | 运行命令可复现、备份/恢复位置与错误码记录 |
+| 迁移、备份、版本拒绝、失败恢复、旧 fixture             | T1-04                | AT-14；AT-15 备份/迁移/并发故障注入           |
+| operation journal、幂等、CAS、恢复/对账                | T1-06                | AT-15 fake 宿主/文件故障；AT-17 I 部分        |
+| 文档与恢复 runbook                                     | T1-04/T1-06          | 运行命令可复现、备份/恢复位置与错误码记录     |
 
 ## Risks / Trade-offs
 

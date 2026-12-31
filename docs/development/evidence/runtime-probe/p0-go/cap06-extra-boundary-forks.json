@@ -27,15 +27,8 @@
   "detectedMissing": true,
   "cap06": {
     "sourceSessionId": "session-fc5d7fdb-6414-4719-aec0-0d0aebb4d058",
-    "completedTurnEndSeqs": [
-      30,
-      46,
-      74
-    ],
-    "boundaries": [
-      74,
-      75
-    ],
+    "completedTurnEndSeqs": [30, 46, 74],
+    "boundaries": [74, 75],
     "checks": [
       {
         "atSeq": 74,

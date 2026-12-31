@@ -1,31 +1,31 @@
-import type { OperationId } from '../../shared/ids.js';
-import { isIsoTimestamp, isUuid } from '../../shared/ids.js';
-import { canonicalJson } from '../../shared/canonical-json.js';
-import { appError } from '../../shared/errors/index.js';
-import { isStagingId } from './path-policy.js';
+import { canonicalJson } from '../../shared/canonical-json.js'
+import { appError } from '../../shared/errors/index.js'
+import type { OperationId } from '../../shared/ids.js'
+import { isIsoTimestamp, isUuid } from '../../shared/ids.js'
+import { isStagingId } from './path-policy.js'
 
-export const STAGING_SIDECAR_SCHEMA_VERSION = 1 as const;
-export const STAGING_SIDECAR_DESTINATION_MAX = 1024;
-const SHA256_HEX = /^[0-9a-f]{64}$/;
-const ROOT_ID_PATTERN = /^root-[0-9a-f]{32}$/;
-const DECIMAL_BIGINT = /^\d{1,40}$/;
+export const STAGING_SIDECAR_SCHEMA_VERSION = 1 as const
+export const STAGING_SIDECAR_DESTINATION_MAX = 1024
+const SHA256_HEX = /^[0-9a-f]{64}$/
+const ROOT_ID_PATTERN = /^root-[0-9a-f]{32}$/
+const DECIMAL_BIGINT = /^\d{1,40}$/
 
 export interface StagingSidecar {
-  readonly schemaVersion: typeof STAGING_SIDECAR_SCHEMA_VERSION;
-  readonly stagingId: string;
-  readonly operationId: OperationId;
-  readonly marker: string;
-  readonly rootId: string;
-  readonly rootDev: string;
-  readonly rootIno: string;
-  readonly relativePath: string;
-  readonly createdAt: string;
-  readonly expectedDestination: string | null;
-  readonly expectedManifestHash: string | null;
+  readonly schemaVersion: typeof STAGING_SIDECAR_SCHEMA_VERSION
+  readonly stagingId: string
+  readonly operationId: OperationId
+  readonly marker: string
+  readonly rootId: string
+  readonly rootDev: string
+  readonly rootIno: string
+  readonly relativePath: string
+  readonly createdAt: string
+  readonly expectedDestination: string | null
+  readonly expectedManifestHash: string | null
 }
 
 function sidecarInvalid(): never {
-  throw appError('STAGING_OWNERSHIP_INVALID', { reason: 'sidecar_invalid' });
+  throw appError('STAGING_OWNERSHIP_INVALID', { reason: 'sidecar_invalid' })
 }
 
 export function serializeStagingSidecar(sidecar: StagingSidecar): string {
@@ -41,18 +41,18 @@ export function serializeStagingSidecar(sidecar: StagingSidecar): string {
     createdAt: sidecar.createdAt,
     expectedDestination: sidecar.expectedDestination,
     expectedManifestHash: sidecar.expectedManifestHash,
-  });
+  })
 }
 
 export function parseStagingSidecar(text: string): StagingSidecar {
-  let raw: unknown;
+  let raw: unknown
   try {
-    raw = JSON.parse(text);
+    raw = JSON.parse(text)
   } catch {
-    sidecarInvalid();
+    sidecarInvalid()
   }
-  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) sidecarInvalid();
-  const record = raw as Record<string, unknown>;
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) sidecarInvalid()
+  const record = raw as Record<string, unknown>
   const expectedKeys = [
     'createdAt',
     'expectedDestination',
@@ -65,13 +65,13 @@ export function parseStagingSidecar(text: string): StagingSidecar {
     'rootIno',
     'schemaVersion',
     'stagingId',
-  ];
-  const keys = Object.keys(record).sort();
+  ]
+  const keys = Object.keys(record).sort()
   if (
     keys.length !== expectedKeys.length ||
     keys.some((key, index) => key !== expectedKeys[index])
   ) {
-    sidecarInvalid();
+    sidecarInvalid()
   }
   if (
     record.schemaVersion !== STAGING_SIDECAR_SCHEMA_VERSION ||
@@ -101,7 +101,7 @@ export function parseStagingSidecar(text: string): StagingSidecar {
     (typeof record.expectedManifestHash === 'string' &&
       !SHA256_HEX.test(record.expectedManifestHash))
   ) {
-    sidecarInvalid();
+    sidecarInvalid()
   }
   return {
     schemaVersion: STAGING_SIDECAR_SCHEMA_VERSION,
@@ -115,5 +115,5 @@ export function parseStagingSidecar(text: string): StagingSidecar {
     createdAt: record.createdAt,
     expectedDestination: record.expectedDestination as string | null,
     expectedManifestHash: record.expectedManifestHash as string | null,
-  };
+  }
 }

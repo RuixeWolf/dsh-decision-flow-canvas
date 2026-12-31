@@ -1,0 +1,4 @@
+- insert:
+    - id: decision-flow-canvas
+      name: dsh-decision-flow-canvas
+      config: {}

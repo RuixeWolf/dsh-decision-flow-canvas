@@ -16,18 +16,18 @@ Remote 方法，`npm test` 10/10 通过，经 `set_plugin enabled:true` 重载�
 
 ## 结果（两次 Session 均相同的关键字段）
 
-| 字段 | session-8415ae45-54f5-4909-a7ed-52141ed46955 | session-e5b56305-9ea8-48cb-948d-1a2632237851 |
-|---|---|---|
-| projection 中的 `permissions.currentValue` | `danger-full-access` | `danger-full-access` |
-| projection 中的 `workingDirectory` | `DSH_HOME\probes\runtime-probe\lab\p0-202612250907\workspace` | 同左 |
-| projection 中的 `agentPreset` | `standard` | `standard` |
-| state 调用前 | `{"cursor":2,"active":true,"running":false,"queue":[],"pendingInput":[]}` | 同左 |
-| `promptAccepted` | `true` | `true` |
-| `waitReason` | `idle` | `idle` |
-| `runningAfter` | `false` | `false` |
-| `recordCount` / `recordTypes` | `1` / `["assistant/message"]` | `1` / `["assistant/message"]` |
-| `assistantText` | `PROBE_OK` | `PROBE_OK` |
-| `error` | `null` | `null` |
+| 字段                                       | session-8415ae45-54f5-4909-a7ed-52141ed46955                              | session-e5b56305-9ea8-48cb-948d-1a2632237851 |
+| ------------------------------------------ | ------------------------------------------------------------------------- | -------------------------------------------- |
+| projection 中的 `permissions.currentValue` | `danger-full-access`                                                      | `danger-full-access`                         |
+| projection 中的 `workingDirectory`         | `DSH_HOME\probes\runtime-probe\lab\p0-202612250907\workspace`             | 同左                                         |
+| projection 中的 `agentPreset`              | `standard`                                                                | `standard`                                   |
+| state 调用前                               | `{"cursor":2,"active":true,"running":false,"queue":[],"pendingInput":[]}` | 同左                                         |
+| `promptAccepted`                           | `true`                                                                    | `true`                                       |
+| `waitReason`                               | `idle`                                                                    | `idle`                                       |
+| `runningAfter`                             | `false`                                                                   | `false`                                      |
+| `recordCount` / `recordTypes`              | `1` / `["assistant/message"]`                                             | `1` / `["assistant/message"]`                |
+| `assistantText`                            | `PROBE_OK`                                                                | `PROBE_OK`                                   |
+| `error`                                    | `null`                                                                    | `null`                                       |
 
 `totalDurationMs: 6067`（约 6 秒，含两个 Session 的真实模型往返）。
 

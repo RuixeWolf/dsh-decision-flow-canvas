@@ -12,9 +12,7 @@
       "content": "decision batch w4-batch-reconcile is waiting; resumeKey=resume-key-w4-batch-reconcile"
     }
   ],
-  "turnEnds": [
-    "completed"
-  ],
+  "turnEnds": ["completed"],
   "batchStatusAfterTool": "open",
   "eventsAtIntent": 81,
   "faultInjected": "skipped-native-prompt-after-durable-intent",

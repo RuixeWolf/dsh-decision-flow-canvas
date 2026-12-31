@@ -7,14 +7,21 @@
  */
 import type { Context } from '@deepseek-ai/cordis'
 import type { ProbeLabStep } from '../types.ts'
-import { errorText } from './util.ts'
-import { runW2H1Boundary, runW2SessionControls } from './w2.ts'
 import { runP0FollowupLab } from './followup.ts'
 import { inspectW2Scope, runW2ScopeFresh, runW2ScopeTools } from './scope.ts'
-import { runW3AliasLinks, runW3ArmPolicy, runW3CompleteVerify, runW3ProcessSandbox, runW3VerifyCompleted, runW3WriteMatrix } from './w3.ts'
+import { errorText } from './util.ts'
+import { runW2H1Boundary, runW2SessionControls } from './w2.ts'
+import {
+  runW3AliasLinks,
+  runW3ArmPolicy,
+  runW3CompleteVerify,
+  runW3ProcessSandbox,
+  runW3VerifyCompleted,
+  runW3WriteMatrix,
+} from './w3.ts'
+import { runW4Lab } from './w4.ts'
 import { runW5SqliteLab } from './w5.ts'
 import { runW5LocalFilesLab } from './w5files.ts'
-import { runW4Lab } from './w4.ts'
 
 const RESULT_FILES: Record<string, string> = {
   'w2-session-controls': 'lab/w2-session-control.json',
@@ -34,8 +41,13 @@ const RESULT_FILES: Record<string, string> = {
 
 export async function runLabStep(
   ctx: Context,
-  step: ProbeLabStep,
-): Promise<{ status: 'completed' | 'failed'; summary: string; resultFile: string; resultJson: string }> {
+  step: ProbeLabStep
+): Promise<{
+  status: 'completed' | 'failed'
+  summary: string
+  resultFile: string
+  resultJson: string
+}> {
   try {
     let outcome: { summary: string; result: Record<string, unknown> }
     switch (step) {
@@ -89,7 +101,10 @@ export async function runLabStep(
         } catch (error) {
           sqliteSummary = `error: ${errorText(error)}`
         }
-        outcome = { summary: `${recheck.summary} | sqlite: ${sqliteSummary}`, result: recheck.result }
+        outcome = {
+          summary: `${recheck.summary} | sqlite: ${sqliteSummary}`,
+          result: recheck.result,
+        }
         break
       }
       case 'w5-sqlite':

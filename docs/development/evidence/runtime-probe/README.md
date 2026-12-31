@@ -49,47 +49,47 @@
 
 ## 文件
 
-| 路径 | 内容 |
-|---|---|
-| [w1/observations.md](w1/observations.md) | W1 观测记录、复现步骤、API 签名、生命周期结果、未测项 |
-| [w1/ui-report-after-marker.png](w1/ui-report-after-marker.png) | Desktop 探针面板：Host 报告与 marker 成功结果（裁剪至面板区域） |
-| [w1/ui-report-after-reenable.png](w1/ui-report-after-reenable.png) | 禁用后重新启用：DSH `0.3.0-rc.5` 报告与持久化的 1 条 marker |
-| [w1/ui-after-restart-persisted.png](w1/ui-after-restart-persisted.png) | Desktop 重启后：报告仍显示 `0.3.0-rc.5`、状态 `ok` 与重启前的 1 条 marker |
-| [w1/ui-after-restart-marker.png](w1/ui-after-restart-marker.png) | 重启后再次调用 marker：第 2 条 recorded，报告显示 2 条与两个 requestId |
-| [w1/ui-after-uninstall-sidebar.png](w1/ui-after-uninstall-sidebar.png) | 卸载后侧栏（仅裁切导航区）：`Runtime probe` 入口消失 |
-| [w1/state.sanitized.json](w1/state.sanitized.json) | 探针自有状态文件副本（仅合成 requestId/label/时间戳） |
-| [w1/state.after-restart.sanitized.json](w1/state.after-restart.sanitized.json) | 重启后/卸载后状态文件副本（2 条 marker；与卸载后磁盘文件哈希一致） |
-| [w1/pack-dry-run.json](w1/pack-dry-run.json) | `npm pack --dry-run --json` 输出（当前构建的 19 个文件） |
-| [w1/contract-test-output.txt](w1/contract-test-output.txt) | 最新合约测试输出（10/10 通过） |
-| [w1/hashes.sha256](w1/hashes.sha256) | 当前探针产物与状态文件的 SHA-256 |
-| [w0-profile-baseline.md](w0-profile-baseline.md) | 安装前/卸载后 profile 与 bundle 数量基线（无凭据） |
-| [w2/workspace-fixture.md](w2/workspace-fixture.md) | 一次性测试 Workspace 创建记录与截图 |
-| [w2/workspace-fixture.png](w2/workspace-fixture.png) | Desktop 探针面板中的 Workspace 夹具结果（裁剪） |
-| [w2/session-creation-lab.md](w2/session-creation-lab.md) | W2.1 两个原生 Session 的 ID、cwd、列表与归属核对（部分完成） |
-| [w2/session-creation-lab.png](w2/session-creation-lab.png) | Desktop 探针面板中的 W2.1 结构化结果（裁剪） |
-| [w2/prompt-lab.md](w2/prompt-lab.md) | W2.1 默认权限记录与 W2.2 合成提示/等待实验结果 |
-| [w2/prompt-lab-result.json](w2/prompt-lab-result.json) | 两个 Session 的 prompt/wait/read 原始结构化结果（探针自有 lab 文件） |
-| [w2/h1-prep.md](w2/h1-prep.md) / [w2/h1-prep-state.json](w2/h1-prep-state.json) | W2.3 H1 重启前准备：节点目录、新 Session 与 cwd 迁移结果（等待人工重启） |
-| [w2/h1-verify.md](w2/h1-verify.md) / [w2/h1-verify.json](w2/h1-verify.json) | 重启后 H1 cwd/Workspace/非链接/真实路径持久性与三个 Session 冷 resume 验证 |
-| [w2/controls.md](w2/controls.md) / [w2/session-controls.json](w2/session-controls.json) | W2.2 干净取消运行：observeEvent 帧、取消轮 aborted、队列清空、取消后 PROBE_OK |
-| [w2/native-jump-h1.png](w2/native-jump-h1.png) | 原生跳转打开 H1 Session：真实历史、H1_DONE、编辑产物、SCOPE_TOOL_DONE、Workspace Write 模式（裁剪至探针会话区域） |
-| [w2/h1-boundary.md](w2/h1-boundary.md) / [w2/h1-boundary.json](w2/h1-boundary.json) | W2.3：权限预设切换、策略根、缺失/junction 回退夹具、H1 原生 write 落盘证据 |
-| [w2/session-inspect.json](w2/session-inspect.json) | W2.2 过程中只读事件时间线诊断（含校准轮次） |
-| [w2/scope-tools.md](w2/scope-tools.md) / [w2/scope-fresh.json](w2/scope-fresh.json) | W2.5：当前构建全新指定 Session 的作用域注册、装配与真实模型调用 |
-| [w2/scope-inspect.json](w2/scope-inspect.json) | 原生 UI 进入 + 重载后的只读装配：H1 与 3 个 Fork 子节点可见探针工具/guidance，普通 Session 不可见 |
-| [w2/scope-invocations.json](w2/scope-invocations.json) / [w2/scope-state.json](w2/scope-state.json) | 探针工具执行自记调用（SCOPED_OK/FORK_OK/FRESH_OK）与持久化指定集合 |
-| [w2/scope-tools-after-reload.json](w2/scope-tools-after-reload.json) | 原始失败记录：重载后陈旧注册导致供应商拒绝工具 schema（不计通过） |
-| [w3/observations.md](w3/observations.md) | W3 总览：策略、矩阵、链接、进程沙箱、completed guard 与限制 |
-| [w3/arm-policy.json](w3/arm-policy.json) | W3.1/3.2：59→8 可见工具、动态工具/cua_run_code 被 guard 拒绝、模式切换清单固定与越界写拒绝 |
-| [w3/write-matrix.json](w3/write-matrix.json) | W3.3：授权 artifacts/work/探针写成功；9 个受保护目标 × 原生/探针写全拒绝且 sentinel 哈希不变 |
-| [w3/alias-links.json](w3/alias-links.json) | W3.4：junction/硬链接/ADS/保留名/大小写别名/遍历拒绝与快照登记拒绝；文件 symlink EPERM 跳过 |
-| [w3/process-sandbox.json](w3/process-sandbox.json) | W3.5：独立非产品 Session 的 `windows-acl` `partial`、内外写、硬链接被拒、读取不受限、残余 ACL/Low 标签 |
-| [w3/completed-guard.json](w3/completed-guard.json) / [w3/frozen-snapshot.json](w3/frozen-snapshot.json) | W3.6：completed 后全写/执行/探针工具拒绝、读可用、模式切换拒绝、Fork 子写旧节点被拒、冻结哈希 e8886840… |
-| [w3/guard-state.json](w3/guard-state.json) | 探针持久 guard 状态（H1 completed=true） |
-| [w3/completed-recheck.json](w3/completed-recheck.json) | 原生 UI 进入与插件重载后的 completed 复核（全拒绝、读可用、冻结哈希不变） |
-| [w2/scope-inspect.json](w2/scope-inspect.json) | 19:52:04Z 冷重启后：H1 与 4 个指定子节点作用域工具/guidance 由 `agent/created` 重新安装，普通 Session 无泄漏 |
-| [w3/completed-recheck.json](w3/completed-recheck.json) | 已更新为 19:50:42Z 冷重启后 completed guard 复核；20:03Z 起同一步骤同时执行 W5 SQLite 实验 |
-| [w5/observations.md](w5/observations.md) / [w5/sqlite.json](w5/sqlite.json) | W5.1/W5.2：宿主内 `node:sqlite` 3.54.1、FK/busy timeout/WAL/提交回滚/在线备份 integrity ok/关闭重开；重启后读取待复核 |
+| 路径                                                                                                    | 内容                                                                                                                  |
+| ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| [w1/observations.md](w1/observations.md)                                                                | W1 观测记录、复现步骤、API 签名、生命周期结果、未测项                                                                 |
+| [w1/ui-report-after-marker.png](w1/ui-report-after-marker.png)                                          | Desktop 探针面板：Host 报告与 marker 成功结果（裁剪至面板区域）                                                       |
+| [w1/ui-report-after-reenable.png](w1/ui-report-after-reenable.png)                                      | 禁用后重新启用：DSH `0.3.0-rc.5` 报告与持久化的 1 条 marker                                                           |
+| [w1/ui-after-restart-persisted.png](w1/ui-after-restart-persisted.png)                                  | Desktop 重启后：报告仍显示 `0.3.0-rc.5`、状态 `ok` 与重启前的 1 条 marker                                             |
+| [w1/ui-after-restart-marker.png](w1/ui-after-restart-marker.png)                                        | 重启后再次调用 marker：第 2 条 recorded，报告显示 2 条与两个 requestId                                                |
+| [w1/ui-after-uninstall-sidebar.png](w1/ui-after-uninstall-sidebar.png)                                  | 卸载后侧栏（仅裁切导航区）：`Runtime probe` 入口消失                                                                  |
+| [w1/state.sanitized.json](w1/state.sanitized.json)                                                      | 探针自有状态文件副本（仅合成 requestId/label/时间戳）                                                                 |
+| [w1/state.after-restart.sanitized.json](w1/state.after-restart.sanitized.json)                          | 重启后/卸载后状态文件副本（2 条 marker；与卸载后磁盘文件哈希一致）                                                    |
+| [w1/pack-dry-run.json](w1/pack-dry-run.json)                                                            | `npm pack --dry-run --json` 输出（当前构建的 19 个文件）                                                              |
+| [w1/contract-test-output.txt](w1/contract-test-output.txt)                                              | 最新合约测试输出（10/10 通过）                                                                                        |
+| [w1/hashes.sha256](w1/hashes.sha256)                                                                    | 当前探针产物与状态文件的 SHA-256                                                                                      |
+| [w0-profile-baseline.md](w0-profile-baseline.md)                                                        | 安装前/卸载后 profile 与 bundle 数量基线（无凭据）                                                                    |
+| [w2/workspace-fixture.md](w2/workspace-fixture.md)                                                      | 一次性测试 Workspace 创建记录与截图                                                                                   |
+| [w2/workspace-fixture.png](w2/workspace-fixture.png)                                                    | Desktop 探针面板中的 Workspace 夹具结果（裁剪）                                                                       |
+| [w2/session-creation-lab.md](w2/session-creation-lab.md)                                                | W2.1 两个原生 Session 的 ID、cwd、列表与归属核对（部分完成）                                                          |
+| [w2/session-creation-lab.png](w2/session-creation-lab.png)                                              | Desktop 探针面板中的 W2.1 结构化结果（裁剪）                                                                          |
+| [w2/prompt-lab.md](w2/prompt-lab.md)                                                                    | W2.1 默认权限记录与 W2.2 合成提示/等待实验结果                                                                        |
+| [w2/prompt-lab-result.json](w2/prompt-lab-result.json)                                                  | 两个 Session 的 prompt/wait/read 原始结构化结果（探针自有 lab 文件）                                                  |
+| [w2/h1-prep.md](w2/h1-prep.md) / [w2/h1-prep-state.json](w2/h1-prep-state.json)                         | W2.3 H1 重启前准备：节点目录、新 Session 与 cwd 迁移结果（等待人工重启）                                              |
+| [w2/h1-verify.md](w2/h1-verify.md) / [w2/h1-verify.json](w2/h1-verify.json)                             | 重启后 H1 cwd/Workspace/非链接/真实路径持久性与三个 Session 冷 resume 验证                                            |
+| [w2/controls.md](w2/controls.md) / [w2/session-controls.json](w2/session-controls.json)                 | W2.2 干净取消运行：observeEvent 帧、取消轮 aborted、队列清空、取消后 PROBE_OK                                         |
+| [w2/native-jump-h1.png](w2/native-jump-h1.png)                                                          | 原生跳转打开 H1 Session：真实历史、H1_DONE、编辑产物、SCOPE_TOOL_DONE、Workspace Write 模式（裁剪至探针会话区域）     |
+| [w2/h1-boundary.md](w2/h1-boundary.md) / [w2/h1-boundary.json](w2/h1-boundary.json)                     | W2.3：权限预设切换、策略根、缺失/junction 回退夹具、H1 原生 write 落盘证据                                            |
+| [w2/session-inspect.json](w2/session-inspect.json)                                                      | W2.2 过程中只读事件时间线诊断（含校准轮次）                                                                           |
+| [w2/scope-tools.md](w2/scope-tools.md) / [w2/scope-fresh.json](w2/scope-fresh.json)                     | W2.5：当前构建全新指定 Session 的作用域注册、装配与真实模型调用                                                       |
+| [w2/scope-inspect.json](w2/scope-inspect.json)                                                          | 原生 UI 进入 + 重载后的只读装配：H1 与 3 个 Fork 子节点可见探针工具/guidance，普通 Session 不可见                     |
+| [w2/scope-invocations.json](w2/scope-invocations.json) / [w2/scope-state.json](w2/scope-state.json)     | 探针工具执行自记调用（SCOPED_OK/FORK_OK/FRESH_OK）与持久化指定集合                                                    |
+| [w2/scope-tools-after-reload.json](w2/scope-tools-after-reload.json)                                    | 原始失败记录：重载后陈旧注册导致供应商拒绝工具 schema（不计通过）                                                     |
+| [w3/observations.md](w3/observations.md)                                                                | W3 总览：策略、矩阵、链接、进程沙箱、completed guard 与限制                                                           |
+| [w3/arm-policy.json](w3/arm-policy.json)                                                                | W3.1/3.2：59→8 可见工具、动态工具/cua_run_code 被 guard 拒绝、模式切换清单固定与越界写拒绝                            |
+| [w3/write-matrix.json](w3/write-matrix.json)                                                            | W3.3：授权 artifacts/work/探针写成功；9 个受保护目标 × 原生/探针写全拒绝且 sentinel 哈希不变                          |
+| [w3/alias-links.json](w3/alias-links.json)                                                              | W3.4：junction/硬链接/ADS/保留名/大小写别名/遍历拒绝与快照登记拒绝；文件 symlink EPERM 跳过                           |
+| [w3/process-sandbox.json](w3/process-sandbox.json)                                                      | W3.5：独立非产品 Session 的 `windows-acl` `partial`、内外写、硬链接被拒、读取不受限、残余 ACL/Low 标签                |
+| [w3/completed-guard.json](w3/completed-guard.json) / [w3/frozen-snapshot.json](w3/frozen-snapshot.json) | W3.6：completed 后全写/执行/探针工具拒绝、读可用、模式切换拒绝、Fork 子写旧节点被拒、冻结哈希 e8886840…               |
+| [w3/guard-state.json](w3/guard-state.json)                                                              | 探针持久 guard 状态（H1 completed=true）                                                                              |
+| [w3/completed-recheck.json](w3/completed-recheck.json)                                                  | 原生 UI 进入与插件重载后的 completed 复核（全拒绝、读可用、冻结哈希不变）                                             |
+| [w2/scope-inspect.json](w2/scope-inspect.json)                                                          | 19:52:04Z 冷重启后：H1 与 4 个指定子节点作用域工具/guidance 由 `agent/created` 重新安装，普通 Session 无泄漏          |
+| [w3/completed-recheck.json](w3/completed-recheck.json)                                                  | 已更新为 19:50:42Z 冷重启后 completed guard 复核；20:03Z 起同一步骤同时执行 W5 SQLite 实验                            |
+| [w5/observations.md](w5/observations.md) / [w5/sqlite.json](w5/sqlite.json)                             | W5.1/W5.2：宿主内 `node:sqlite` 3.54.1、FK/busy timeout/WAL/提交回滚/在线备份 integrity ok/关闭重开；重启后读取待复核 |
 
 ## 环境摘要
 

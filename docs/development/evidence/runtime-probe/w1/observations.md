@@ -58,7 +58,14 @@ npm test           # node --test packages/runtime-probe/test/*.test.mjs
 返回（原样摘要）：
 
 ```json
-{"stage":"enable","target":"@local/dsh-decision-flow-canvas-runtime-probe","enabled":true,"changed":true,"application":"applied","warnings":[]}
+{
+  "stage": "enable",
+  "target": "@local/dsh-decision-flow-canvas-runtime-probe",
+  "enabled": true,
+  "changed": true,
+  "application": "applied",
+  "warnings": []
+}
 ```
 
 观察：

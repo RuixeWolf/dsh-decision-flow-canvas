@@ -35,8 +35,6 @@
   "snapshotFilesMatchSnapshotRecord": true,
   "snapshotFilesUnchangedAfterFork": true,
   "childResolved": true,
-  "childSeedEventTypes": [
-    "session/end-seed"
-  ],
+  "childSeedEventTypes": ["session/end-seed"],
   "consistent": true
 }

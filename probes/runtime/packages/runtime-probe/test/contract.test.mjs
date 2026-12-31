@@ -7,14 +7,14 @@
  * runtime evidence.
  */
 import assert from 'node:assert/strict'
-import { mkdtempSync, rmSync, existsSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, test } from 'node:test'
 import { Context } from '@deepseek-ai/cordis'
+import RuntimeProbeService from '../lib/index.js'
 import { TYPERT } from '../lib/typert.host.js'
 import TYPERT_REMOTE from '../lib/typert.remote-client.js'
-import RuntimeProbeService from '../lib/index.js'
 
 const PACKAGE = '@local/dsh-decision-flow-canvas-runtime-probe'
 
@@ -44,7 +44,9 @@ afterEach(() => {
 test('generated Host contract is strict and names both Remote methods', () => {
   assert.equal(TYPERT.package, PACKAGE)
   assert.equal(TYPERT.face, 'host')
-  const invocations = new Map(TYPERT.invocations.map(item => [`${item.namespace}/${item.method}`, item]))
+  const invocations = new Map(
+    TYPERT.invocations.map((item) => [`${item.namespace}/${item.method}`, item])
+  )
   const report = invocations.get('runtimeProbe/report')
   const marker = invocations.get('runtimeProbe/marker')
   assert.ok(report, 'runtimeProbe/report descriptor exists')
@@ -80,11 +82,15 @@ test('generated Client contribution exposes both methods and rejects open input'
   })
   assert.throws(
     () => strict.parse({ request: { requestId: 'unit-1', label: 'unit smoke', extra: true } }),
-    error => Array.isArray(error.issues) && error.issues.some(issue => issue.code === 'unrecognized_keys'),
+    (error) =>
+      Array.isArray(error.issues) &&
+      error.issues.some((issue) => issue.code === 'unrecognized_keys')
   )
   assert.throws(
     () => strict.parse({ request: { requestId: 'unit-1', label: 'unit smoke' }, extra: 1 }),
-    error => Array.isArray(error.issues) && error.issues.some(issue => issue.code === 'unrecognized_keys'),
+    (error) =>
+      Array.isArray(error.issues) &&
+      error.issues.some((issue) => issue.code === 'unrecognized_keys')
   )
   const report = marker.input ? TYPERT_REMOTE.methods['runtimeProbe/report'] : undefined
   assert.deepEqual(report.input({ strict: true }).create().parse({}), {})
@@ -151,11 +157,12 @@ test('invalid inputs fail with stable structured RemoteError details', () => {
   for (const [input, field, reason] of cases) {
     assert.throws(
       () => service.marker(input),
-      error => error.name === 'RemoteError'
-        && error.code === 'runtime-probe/invalid-request'
-        && error.details.field === field
-        && error.details.reason === reason,
-      `expected ${field}/${reason} for ${JSON.stringify(input)}`,
+      (error) =>
+        error.name === 'RemoteError' &&
+        error.code === 'runtime-probe/invalid-request' &&
+        error.details.field === field &&
+        error.details.reason === reason,
+      `expected ${field}/${reason} for ${JSON.stringify(input)}`
     )
   }
   assert.equal(existsSync(join(home, 'probes', 'runtime-probe', 'state.json')), false)
@@ -166,9 +173,10 @@ test('conflicting label for an existing requestId is rejected without mutating s
   const before = readFileSync(join(home, 'probes', 'runtime-probe', 'state.json'), 'utf8')
   assert.throws(
     () => service.marker({ requestId: 'unit-1', label: 'second' }),
-    error => error.name === 'RemoteError'
-      && error.code === 'runtime-probe/id-conflict'
-      && error.details.requestId === 'unit-1',
+    (error) =>
+      error.name === 'RemoteError' &&
+      error.code === 'runtime-probe/id-conflict' &&
+      error.details.requestId === 'unit-1'
   )
   assert.equal(readFileSync(join(home, 'probes', 'runtime-probe', 'state.json'), 'utf8'), before)
 })
@@ -183,9 +191,10 @@ test('unreadable state fails closed for marker while report records the conditio
   assert.equal(report.storage.markerCount, 0)
   assert.throws(
     () => service.marker({ requestId: 'unit-2', label: 'unit smoke' }),
-    error => error.name === 'RemoteError'
-      && error.code === 'runtime-probe/state-unavailable'
-      && error.details.reason === 'unreadable',
+    (error) =>
+      error.name === 'RemoteError' &&
+      error.code === 'runtime-probe/state-unavailable' &&
+      error.details.reason === 'unreadable'
   )
   assert.equal(readFileSync(stateFile, 'utf8'), '{not-json')
 })
@@ -193,56 +202,64 @@ test('unreadable state fails closed for marker while report records the conditio
 test('prepareWorkspace validates its closed request before touching the registry', async () => {
   await assert.rejects(
     () => service.prepareWorkspace({ runId: 'BAD ID!' }),
-    error => error.name === 'RemoteError'
-      && error.code === 'runtime-probe/workspace-unavailable'
-      && error.details.reason === 'invalid-run-id',
+    (error) =>
+      error.name === 'RemoteError' &&
+      error.code === 'runtime-probe/workspace-unavailable' &&
+      error.details.reason === 'invalid-run-id'
   )
   await assert.rejects(
     () => service.prepareWorkspace({ runId: 'run-1', extra: true }),
-    error => error.name === 'RemoteError'
-      && error.code === 'runtime-probe/invalid-request'
-      && error.details.reason === 'unknown-field',
+    (error) =>
+      error.name === 'RemoteError' &&
+      error.code === 'runtime-probe/invalid-request' &&
+      error.details.reason === 'unknown-field'
   )
 })
 
 test('createSessions validates its closed request and fails closed without host services', async () => {
   await assert.rejects(
     () => service.createSessions({ runId: 'BAD ID!' }),
-    error => error.name === 'RemoteError'
-      && error.code === 'runtime-probe/workspace-unavailable'
-      && error.details.reason === 'invalid-run-id',
+    (error) =>
+      error.name === 'RemoteError' &&
+      error.code === 'runtime-probe/workspace-unavailable' &&
+      error.details.reason === 'invalid-run-id'
   )
   await assert.rejects(
     () => service.createSessions({ runId: null, extra: true }),
-    error => error.name === 'RemoteError'
-      && error.code === 'runtime-probe/invalid-request'
-      && error.details.reason === 'unknown-field',
+    (error) =>
+      error.name === 'RemoteError' &&
+      error.code === 'runtime-probe/invalid-request' &&
+      error.details.reason === 'unknown-field'
   )
   await assert.rejects(
     () => service.createSessions({ runId: null }),
-    error => error.name === 'RemoteError'
-      && error.code === 'runtime-probe/workspace-unavailable'
-      && error.details.reason === 'service-missing',
+    (error) =>
+      error.name === 'RemoteError' &&
+      error.code === 'runtime-probe/workspace-unavailable' &&
+      error.details.reason === 'service-missing'
   )
 })
 
 test('runPromptLab validates its closed request and fails closed without host services', async () => {
   await assert.rejects(
     () => service.runPromptLab({ runId: 'BAD ID!' }),
-    error => error.name === 'RemoteError'
-      && error.code === 'runtime-probe/workspace-unavailable'
-      && error.details.reason === 'invalid-run-id',
+    (error) =>
+      error.name === 'RemoteError' &&
+      error.code === 'runtime-probe/workspace-unavailable' &&
+      error.details.reason === 'invalid-run-id'
   )
   await assert.rejects(
     () => service.runPromptLab({ runId: null, extra: true }),
-    error => error.name === 'RemoteError'
-      && error.code === 'runtime-probe/invalid-request'
-      && error.details.reason === 'unknown-field',
+    (error) =>
+      error.name === 'RemoteError' &&
+      error.code === 'runtime-probe/invalid-request' &&
+      error.details.reason === 'unknown-field'
   )
   await assert.rejects(
     () => service.runPromptLab({ runId: null }),
-    error => error.name === 'RemoteError'
-      && error.code === 'runtime-probe/workspace-unavailable'
-      && error.details.reason === 'service-missing',
+    (error) =>
+      error.name === 'RemoteError' &&
+      error.code === 'runtime-probe/workspace-unavailable' &&
+      error.details.reason === 'service-missing'
   )
 })

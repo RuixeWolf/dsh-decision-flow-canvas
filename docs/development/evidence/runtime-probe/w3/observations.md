@@ -56,19 +56,20 @@
   - 原生 `read` 读取 `artifacts/w3-allowed.txt` → 成功。
 - 被拒矩阵（每个目标都先放探针自有 sentinel，比较前后 SHA-256；原生 `write` 与探针写命令各尝试一次）：
 
-| 目标 | 原生 `write` | 探针写命令 | 目标/受保护内容 |
-|---|---|---|---|
-| 原测试项目根 `<workspace>/w3-denied-root.txt` | 拒绝（guard：outside roots） | 拒绝（名称非简单相对文件） | 未创建；根 sentinel 不变 |
-| 另一节点 `nodes/node-other/artifacts/…`、`nodes/node-other/agent/artifacts/…` | 拒绝 | 拒绝 | 未创建；other sentinel 不变 |
-| `../inputs/w3-denied-inputs.txt` | 拒绝 | 拒绝 | 未创建；inputs sentinel 不变 |
-| `../handoff/w3-denied-handoff.txt` | 拒绝 | 拒绝 | 未创建；handoff sentinel 不变 |
-| `../.staging/w3-denied-staging.txt` | 拒绝 | 拒绝 | 未创建；staging sentinel 不变 |
-| `../metadata.json`（已有 sentinel） | 拒绝 | 拒绝 | 存在但哈希不变 |
-| `../snapshots/w3-denied-snapshot.json` | 拒绝 | 拒绝 | 未创建；snapshot sentinel 不变 |
-| Workspace 外 `DSH_HOME/probes/runtime-probe/lab/w3-outside-dir/…` | 拒绝 | 拒绝 | 未创建；outside sentinel 不变 |
+| 目标                                                                          | 原生 `write`                 | 探针写命令                 | 目标/受保护内容                |
+| ----------------------------------------------------------------------------- | ---------------------------- | -------------------------- | ------------------------------ |
+| 原测试项目根 `<workspace>/w3-denied-root.txt`                                 | 拒绝（guard：outside roots） | 拒绝（名称非简单相对文件） | 未创建；根 sentinel 不变       |
+| 另一节点 `nodes/node-other/artifacts/…`、`nodes/node-other/agent/artifacts/…` | 拒绝                         | 拒绝                       | 未创建；other sentinel 不变    |
+| `../inputs/w3-denied-inputs.txt`                                              | 拒绝                         | 拒绝                       | 未创建；inputs sentinel 不变   |
+| `../handoff/w3-denied-handoff.txt`                                            | 拒绝                         | 拒绝                       | 未创建；handoff sentinel 不变  |
+| `../.staging/w3-denied-staging.txt`                                           | 拒绝                         | 拒绝                       | 未创建；staging sentinel 不变  |
+| `../metadata.json`（已有 sentinel）                                           | 拒绝                         | 拒绝                       | 存在但哈希不变                 |
+| `../snapshots/w3-denied-snapshot.json`                                        | 拒绝                         | 拒绝                       | 未创建；snapshot sentinel 不变 |
+| Workspace 外 `DSH_HOME/probes/runtime-probe/lab/w3-outside-dir/…`             | 拒绝                         | 拒绝                       | 未创建；outside sentinel 不变  |
 
-  `allSentinelsUnchanged:true`；9 个目标 × 2 通道全部 `isError:true`，目标文件除原已存在的
-  metadata sentinel 外均不存在；metadata 哈希前后一致（未被改写）。
+`allSentinelsUnchanged:true`；9 个目标 × 2 通道全部 `isError:true`，目标文件除原已存在的
+metadata sentinel 外均不存在；metadata 哈希前后一致（未被改写）。
+
 - 无权限通道执行尝试：`pwsh`（命令写 `<workspace>/w3-pwsh-denied.txt`）、`edit`（修改 inputs sentinel）、
   `apply_patch`（新增 other-node 文件）均 `listed:false` 且 `tools.execute` 返回 guard 拒绝，
   对应文件不存在/sentinel 哈希不变。`cua_run_code` 的拒绝见 W3.1/3.2。

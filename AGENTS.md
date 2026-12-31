@@ -1,33 +1,55 @@
 # Agent instructions — dsh-decision-flow-canvas
 
-## Mission and source of truth
+## Current scope and change control
 
-Implement Decision Flow Canvas, an original MIT-licensed native DeepSeek Harness Desktop plugin for a visual decision-and-implementation Session workflow. The user works on Windows 11 with Node.js 26 and official DSH Desktop, no DSH CLI/Web. UI supports Simplified Chinese and English; design cross-platform.
+- This is a private, Windows-first native DSH Desktop `0.4.0-rc.2` Cordis plugin, not a web app or DSH CLI project. P0, P1, P2 foundation, and P2 workflow/board are implemented; P3–P7 are not. Do not restart P0 or implement later phases by default.
+- Treat `docs/design/DECISIONS.md` Q-001–Q-023 as user-confirmed product decisions. Use current `openspec/specs/` plus `docs/design/PRD.md`, `docs/design/TECHNICAL-DESIGN.md`, and `docs/development/DEVELOPMENT-PLAN.md` for behavior and phase scope; flag conflicts instead of silently changing decisions or specs.
+- Product changes follow OpenSpec: explore → proposal/design/spec/tasks → user review → focused implementation → executed validation → archive only an approved, completed change. Preserve T/FR/AT traceability, test every new invariant/failure path/migration, and record failures, skips, and unrun Desktop/CI checks honestly. Release gates are `docs/development/DEVELOPMENT-PLAN.md` P7 plus `docs/development/ACCEPTANCE-TESTS.md`.
+- Use only supported public DSH/Cordis services. Do not patch host source, profiles, private databases, or private IPC. Install/enable bundles through Desktop `plugin_manager`/`set_plugin`, not manual profile edits.
+- Work with temporary SQLite/files and isolated Workspaces. Ask before destructive operations on real user files or native Sessions, irreversible data changes, registering/claiming public names, remote pushes, or npm publishing. Never commit credentials, user chats/databases, or real user artifacts.
 
-Read all design documents before coding: README.md, docs/design/PRD.md, docs/design/TECHNICAL-DESIGN.md, docs/development/RUNTIME-COMPATIBILITY.md, docs/development/DEVELOPMENT-PLAN.md, docs/development/ACCEPTANCE-TESTS.md, docs/design/DECISIONS.md, docs/guides/OPENSPEC-GUIDE.md, docs/REFERENCES.md (all paths are relative to the project root). DECISIONS Q-001..023 are user-confirmed. Do not silently change them. Follow current accepted OpenSpec specs; if specs conflict with confirmed decisions, flag and get the user's decision. Unconfirmed implementation defaults may be proposed with rationale.
+## Commands
 
-## Working process
+Requires Node `>=24.22.3` (Desktop embeds `24.22.3`; development may use Node 26) and pnpm `12.29.0`. Use pnpm for installs, with the root lockfile frozen:
 
-1. Start with P0 runtime probe in actual Desktop, not full product code. Verify installed host version, embedded runtime/ABI, public API and plugin bundle installation. Create docs/development/RUNTIME-REPORT.md. Use officially supported means; no DSH CLI requirement, no patching host/private database/IPC.
-2. For each milestone/change: explore → proposal/design/spec/tasks → user review → implement small coherent changes → run validation/tests → report results and archive approved completed change. Keep T/FR/AT traceability. Do not implement later stages by default.
-3. If a confirmed capability is unavailable, report exact evidence and fallback; do not pretend success. Safety/consistency blockers stop implementation. Do not mark a test done without actually running it.
-4. Prefer a clean TypeScript implementation with strict types, dependency injection, pure domain functions, adapter and file/DB boundaries. Use established libraries where host-compatible; verify dependency version, shared runtime, licensing, output bundle. Follow existing repo conventions after P0.
-5. No destructive command on real user projects. Ask before publishing, deleting user files/native Sessions, or irreversible database changes. Do not register or claim names without confirmation. Never include tokens, API keys, user chats, DBs or artifacts in commits or npm tarball.
-6. Work in the repository and isolated test Workspace with temporary data. Keep AGENTS and docs current. No automatic remote pushes/npm publish; present steps and change summary first.
+```powershell
+pnpm install --frozen-lockfile
+pnpm run build
+pnpm run check
+pnpm run test:coverage
+```
 
-## Product invariants (must enforce server-side)
+- `build → check → test:coverage` mirrors CI's command order. `check` is `format:check → typecheck → lint → test`; it does not build or check coverage. Build first so artifact tests inspect current `dist/` and `lib/`.
+- `pnpm run lint` runs `eslint --fix .` and modifies files; `format` and `format-lint` also write. Use `pnpm exec eslint .` for a non-mutating lint check and `pnpm run format:check` for formatting verification.
+- Focus tests with `pnpm exec vitest run tests/unit/edges.test.ts`; add `-t "<test name>"` for one case. Tests default to Node; Client tests opt into jsdom with `// @vitest-environment jsdom`.
+- Unit/integration tests need no Desktop or external services and use fakes/temporary data. Real CAP/AT claims require the actual Desktop runtime. Some filesystem/locking cases are platform-dependent; report skips rather than hiding them.
+- Coverage gates are 85% statements/functions/lines and 80% branches. Run `pnpm run rehearse:persistence` after a build for the temporary-directory migration/recovery drill. For packaging changes, also inspect `npm pack --dry-run --json` (packing with npm is supported; installing with npm/yarn is not).
 
-- Each node has one independent native Session and artifact directory. Use supported host service; do not write DSH internal history.
-- parentNodeId and sourceNodeId are immutable distinct relations. Only direct dispatch draws solid edge (parent exists, source absent); only copy origin draws dashed edge. Copy retains parent, group and stage. No automatic edges among siblings.
-- Both compact copy and consistent native Fork required; static safe check before copy, child only from complete valid handoff. Never mutate source.
-- Human decides structured choices/custom answer/note; required blocking decisions cannot skip/defer. Do not auto-select recommendation. Decisions are editable until complete with audit; inherited decisions read-only; modification invalidates outputs/gates.
-- Implementation and acceptance modes independently manual/auto; all guard checks required. Complete snapshots immutable; guard native write paths, don't rely on UI or prompt.
-- User confirms child, inheritance selection and final release. Preferred group designation never blocks another complete candidate from progressing.
-- Authoritative SQLite + generated Markdown/JSON + native history in DSH. Lazy migrations with consistent backup, transaction/journal, validation and failure handling.
-- File operations use authorized root, validated paths, safe handling for Windows links/junction/ADS/case; cwd alone not sandbox. Inputs/other nodes/metadata/snapshots never writable to Agent. If enforcement unavailable, fail closed.
-- Use durable idempotent operations, optimistic revision, native idle, reconciliation across DB/FS/DSH. Unknown native outcome: don't blindly resend/recreate. Tool result must persist before continuing, no long-lived unresolved promise as business state.
-- Archive preserves references; safe delete only with no references and separated confirmation of owned files/native Session. Release uses selected final completed snapshots and selected ancestors' actual inheritance list, per-node directory, no overwrites, prior releases preserved.
+## Architecture and generated artifacts
 
-## Test and release conventions
+- This is one product package despite `pnpm-workspace.yaml`; it deliberately has no `packages:` entry. `probes/` contains isolated disposable packages outside the root workspace; `probes/runtime` has its own workspace and lockfile. Never absorb probes into the root workspace, dependencies, or published `files`.
+- Public entries: `.` → `src/plugin/index.ts` (Host composition root), `./library` → `src/index.ts` (reusable library), `./client` → `src/client/index.ts` (browser Client), with DTO/Typert subpath exports declared in `package.json`.
+- Dependency direction is enforced by `tests/unit/architecture.test.ts`: `domain → shared`; `application → domain/shared`; `infrastructure → application/domain/shared`; `plugin` wires infrastructure and approved Host packages; `client` may use only Client/shared/generated Remote code and its browser-safe allowlist. Node builtins and `@deepseek-ai/*` imports have narrow per-layer allowlists—consult the test before adding imports or a new source layer.
+- `lib/typert.*` and `dist/` are ignored generated outputs; do not hand-edit them. `typecheck` regenerates Typert first. `build` regenerates `lib/`, rebuilds `dist/`, copies SQL migrations/catalogs, and creates one Client JS bundle. React stays external; styles are embedded in `meta()` and standalone CSS output is forbidden.
+- Dependency/manifest/script/CI changes can require deliberate updates to `tests/unit/project-baseline.test.ts`, `tests/integration/plugin/build.test.ts`, the lockfile, and `THIRD-PARTY-NOTICES.md`; these tests pin exact versions and package contents.
 
-Add tests for every new invariant, failure path and migration. Use temporary SQLite/files; host fake for unit/integration and real Desktop for CAP/AT. Verify actual runtime, not just developer Node. Use project scripts for typecheck, lint, tests/build; add them in P1 as verified. Document all executed checks, failures and untested cases. English identifiers, zh-CN/en UI copied from message catalogs; user content remains original. Keep documentation readable in Chinese. Release gates: docs/development/DEVELOPMENT-PLAN.md P7 and ACCEPTANCE-TESTS.md.
+## DSH and protocol traps
+
+- Typert `direct` Remote handlers run through a Cordis service proxy. Do not use JavaScript `#private` fields/methods on handler paths: proxy receivers fail brand checks in real Desktop even when ordinary tests pass. Use normal TypeScript `private` helpers and keep `tests/unit/plugin-service-proxy.test.ts` coverage.
+- Resolve runtime Host services lazily on first workflow use and retry failed initialization; services may not exist when the plugin constructor runs after a fresh Desktop start.
+- Remote boundaries use closed, validated DTOs and namespaced errors. Never expose host objects, database rows, raw exception messages/causes, arbitrary paths, or a generic proxy/HTTP endpoint.
+- Keep identifiers English and project documentation readable in Chinese. UI text comes from matching `src/shared/i18n/{zh-CN,en}.json` catalogs; keys and placeholders must stay aligned and user content remains untranslated. Follow `docs/development/DEVELOPER-GUIDE.md` when adding error codes.
+- Capability flags are evidence-driven. Fakes, developer Node tests, and historical rc.1 evidence cannot promote an rc.2 capability; record actual Desktop evidence and limitations before changing `src/shared/capability-report.ts`.
+- Client CSS must use tokens present in the target host. In particular, primary buttons use `--dsw-alias-state-business-primary` with `--dsw-alias-label-on-color`; `--dsw-alias-label-inverse` is not available in rc.2.
+
+## Confirmed product invariants
+
+Apply these in Host/application/domain guards, not only in React or prompts, when touching the relevant workflow:
+
+- Each node owns one independent native Session and artifact directory. SQLite is authoritative; Markdown/JSON are generated artifacts and native history remains DSH-owned. Never write DSH internal history. Lazy migrations require consistent backups, transactions/journals, validation, and failure recovery.
+- `parentNodeId` and `sourceNodeId` are immutable, distinct relations: direct dispatch alone creates a solid edge; copy origin alone creates a dashed edge. Copies retain parent/group/stage, never mutate their source, and never create automatic sibling edges. Both compact copy and consistent native Fork are required, with static safety checks before copying.
+- Child dispatch requires a complete, valid handoff. Humans make structured decisions and confirm child creation, inheritance, and release; never auto-select recommendations or allow required blocking decisions to be skipped/deferred. A preferred candidate never blocks another complete candidate from progressing.
+- Completed snapshots are immutable. Decisions are audited/editable only before completion; inherited decisions are read-only, and revisions invalidate dependent outputs/gates. Implementation and acceptance modes remain independent.
+- File writes require an authorized root and validated paths, including Windows link/junction/ADS/case checks; cwd alone is not a sandbox. Agent-writable output is narrowly scoped; inputs, other nodes, metadata, and snapshots are read-only. Fail closed when isolation cannot be enforced.
+- Mutations are durable, idempotent, and revision-checked, with native-idle and DB/filesystem/DSH reconciliation. Persist tool results before continuing; never use an unresolved promise as business state or blindly resend/recreate after an unknown native outcome.
+- Archive preserves references. Safe deletion requires no references and separate confirmation for owned files versus native Sessions. Releases use selected completed snapshots plus selected ancestors' actual inheritance lists, separate per-node directories, and no overwrites; preserve prior releases.

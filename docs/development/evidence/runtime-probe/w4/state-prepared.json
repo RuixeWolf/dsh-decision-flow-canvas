@@ -53,9 +53,7 @@
     "snapshotFilesMatchSnapshotRecord": true,
     "snapshotFilesUnchangedAfterFork": true,
     "childResolved": true,
-    "childSeedEventTypes": [
-      "session/end-seed"
-    ],
+    "childSeedEventTypes": ["session/end-seed"],
     "consistent": true
   },
   "modelCall": {
@@ -130,11 +128,7 @@
         "seq": 18,
         "type": "tool/result",
         "isError": false,
-        "dataKeys": [
-          "turn",
-          "step",
-          "message"
-        ]
+        "dataKeys": ["turn", "step", "message"]
       },
       {
         "seq": 19,
@@ -156,11 +150,7 @@
     "toolResults": [
       {
         "isError": false,
-        "dataKeys": [
-          "turn",
-          "step",
-          "message"
-        ],
+        "dataKeys": ["turn", "step", "message"],
         "content": "decision batch w4-batch-1 is waiting; resumeKey=resume-key-w4-batch-1"
       }
     ]

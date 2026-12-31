@@ -9,7 +9,7 @@
  *   owner and for trusted in-process code outside a Remote call.
  */
 export function principalOf(invocation) {
-    const principal = invocation?.peer.principal;
-    return principal?.kind === 'owner' ? undefined : principal;
+  const principal = invocation?.peer.principal
+  return principal?.kind === 'owner' ? undefined : principal
 }
 //# sourceMappingURL=principal.js.map

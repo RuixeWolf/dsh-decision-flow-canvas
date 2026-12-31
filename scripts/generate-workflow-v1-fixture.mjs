@@ -1,11 +1,11 @@
-import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import process from 'node:process';
-import { DatabaseSync } from 'node:sqlite';
-import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto'
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import process from 'node:process'
+import { DatabaseSync } from 'node:sqlite'
+import { fileURLToPath } from 'node:url'
 
-const projectRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
+const projectRoot = join(dirname(fileURLToPath(import.meta.url)), '..')
 const migrationPath = join(
   projectRoot,
   'src',
@@ -13,56 +13,54 @@ const migrationPath = join(
   'db',
   'migrations',
   'workflow',
-  '001_core.sql',
-);
-const fixtureDir = join(projectRoot, 'tests', 'fixtures', 'db');
-const fixturePath = join(fixtureDir, 'workflow-v1.sqlite');
-const provenancePath = join(fixtureDir, 'workflow-v1.provenance.json');
+  '001_core.sql'
+)
+const fixtureDir = join(projectRoot, 'tests', 'fixtures', 'db')
+const fixturePath = join(fixtureDir, 'workflow-v1.sqlite')
+const provenancePath = join(fixtureDir, 'workflow-v1.provenance.json')
 
 function sha256(value) {
-  return createHash('sha256').update(value).digest('hex');
+  return createHash('sha256').update(value).digest('hex')
 }
 
 function canonicalJson(value) {
-  if (value === null || typeof value !== 'object') return JSON.stringify(value);
-  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(',')}]`;
-  const keys = Object.keys(value).sort();
-  return `{${keys.map((key) => `${JSON.stringify(key)}:${canonicalJson(value[key])}`).join(',')}}`;
+  if (value === null || typeof value !== 'object') return JSON.stringify(value)
+  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(',')}]`
+  const keys = Object.keys(value).sort()
+  return `{${keys.map((key) => `${JSON.stringify(key)}:${canonicalJson(value[key])}`).join(',')}}`
 }
 
-const sql = readFileSync(migrationPath, 'utf8').replaceAll('\r\n', '\n');
-const checksum = sha256(sql);
-const timestamp = '2026-12-01T00:00:00.000Z';
-const workflowId = '00000000-0000-4000-8000-000000000101';
-const stageId = '00000000-0000-4000-8000-000000000102';
-const groupId = '00000000-0000-4000-8000-000000000103';
-const rootNodeId = '00000000-0000-4000-8000-000000000104';
-const copyNodeId = '00000000-0000-4000-8000-000000000105';
-const snapshotId = '00000000-0000-4000-8000-000000000106';
-const operationId = '00000000-0000-4000-8000-000000000107';
-const auditId = '00000000-0000-4000-8000-000000000108';
-const payloadJson = '{"summary":"synthetic checkpoint","step":1}';
-const snapshotHash = sha256(payloadJson);
-const requestJson = '{"fixture":true}';
-const requestDigest = sha256(requestJson);
+const sql = readFileSync(migrationPath, 'utf8').replaceAll('\r\n', '\n')
+const checksum = sha256(sql)
+const timestamp = '2026-12-01T00:00:00.000Z'
+const workflowId = '00000000-0000-4000-8000-000000000101'
+const stageId = '00000000-0000-4000-8000-000000000102'
+const groupId = '00000000-0000-4000-8000-000000000103'
+const rootNodeId = '00000000-0000-4000-8000-000000000104'
+const copyNodeId = '00000000-0000-4000-8000-000000000105'
+const snapshotId = '00000000-0000-4000-8000-000000000106'
+const operationId = '00000000-0000-4000-8000-000000000107'
+const auditId = '00000000-0000-4000-8000-000000000108'
+const payloadJson = '{"summary":"synthetic checkpoint","step":1}'
+const snapshotHash = sha256(payloadJson)
+const requestJson = '{"fixture":true}'
+const requestDigest = sha256(requestJson)
 
-mkdirSync(fixtureDir, { recursive: true });
-rmSync(fixturePath, { force: true });
-rmSync(`${fixturePath}-wal`, { force: true });
-rmSync(`${fixturePath}-shm`, { force: true });
+mkdirSync(fixtureDir, { recursive: true })
+rmSync(fixturePath, { force: true })
+rmSync(`${fixturePath}-wal`, { force: true })
+rmSync(`${fixturePath}-shm`, { force: true })
 
-const db = new DatabaseSync(fixturePath);
-db.exec('PRAGMA foreign_keys = ON');
-db.exec('BEGIN');
-db.exec(sql);
+const db = new DatabaseSync(fixturePath)
+db.exec('PRAGMA foreign_keys = ON')
+db.exec('BEGIN')
+db.exec(sql)
 
-const migrations = [
-  { version: 1, name: '001_core', checksum, applied_at: timestamp },
-];
+const migrations = [{ version: 1, name: '001_core', checksum, applied_at: timestamp }]
 for (const row of migrations) {
   db.prepare(
-    'INSERT INTO schema_migrations (version, name, checksum, applied_at) VALUES (?, ?, ?, ?)',
-  ).run(row.version, row.name, row.checksum, row.applied_at);
+    'INSERT INTO schema_migrations (version, name, checksum, applied_at) VALUES (?, ?, ?, ?)'
+  ).run(row.version, row.name, row.checksum, row.applied_at)
 }
 
 const workflows = [
@@ -80,14 +78,14 @@ const workflows = [
     created_at: timestamp,
     updated_at: timestamp,
   },
-];
+]
 for (const row of workflows) {
   db.prepare(
     `INSERT INTO workflows (
       id, workspace_id, title, description, template_snapshot_json,
       implementation_mode, acceptance_mode, lifecycle, archived_at,
       revision, created_at, updated_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
   ).run(
     row.id,
     row.workspace_id,
@@ -100,8 +98,8 @@ for (const row of workflows) {
     row.archived_at,
     row.revision,
     row.created_at,
-    row.updated_at,
-  );
+    row.updated_at
+  )
 }
 
 const stages = [
@@ -114,12 +112,12 @@ const stages = [
     suggested_task: 'Explore options',
     constraints_json: '["synthetic-only"]',
   },
-];
+]
 for (const row of stages) {
   db.prepare(
     `INSERT INTO stages (
       id, workflow_id, name, order_index, goal, suggested_task, constraints_json
-    ) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    ) VALUES (?, ?, ?, ?, ?, ?, ?)`
   ).run(
     row.id,
     row.workflow_id,
@@ -127,8 +125,8 @@ for (const row of stages) {
     row.order_index,
     row.goal,
     row.suggested_task,
-    row.constraints_json,
-  );
+    row.constraints_json
+  )
 }
 
 const groups = [
@@ -143,13 +141,13 @@ const groups = [
     created_at: timestamp,
     updated_at: timestamp,
   },
-];
+]
 for (const row of groups) {
   db.prepare(
     `INSERT INTO candidate_groups (
       id, workflow_id, parent_node_id, stage_id, task_title, preferred_node_id,
       revision, created_at, updated_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
   ).run(
     row.id,
     row.workflow_id,
@@ -159,8 +157,8 @@ for (const row of groups) {
     row.preferred_node_id,
     row.revision,
     row.created_at,
-    row.updated_at,
-  );
+    row.updated_at
+  )
 }
 
 const nodes = [
@@ -212,7 +210,7 @@ const nodes = [
     created_at: timestamp,
     updated_at: timestamp,
   },
-];
+]
 for (const row of nodes) {
   db.prepare(
     `INSERT INTO nodes (
@@ -220,7 +218,7 @@ for (const row of nodes) {
       native_session_id, native_fork_ref_json, title, goal, constraints_json,
       copy_mode, phase, health, archived_at, revision, resume_phase, failed_from,
       implementation_mode_override, acceptance_mode_override, created_at, updated_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
   ).run(
     row.id,
     row.workflow_id,
@@ -243,15 +241,15 @@ for (const row of nodes) {
     row.implementation_mode_override,
     row.acceptance_mode_override,
     row.created_at,
-    row.updated_at,
-  );
+    row.updated_at
+  )
 }
 db.prepare('UPDATE candidate_groups SET preferred_node_id = ? WHERE id = ?').run(
   rootNodeId,
-  groupId,
-);
+  groupId
+)
 if (groups[0] !== undefined) {
-  groups[0].preferred_node_id = rootNodeId;
+  groups[0].preferred_node_id = rootNodeId
 }
 
 const snapshots = [
@@ -264,12 +262,12 @@ const snapshots = [
     hash: snapshotHash,
     created_at: timestamp,
   },
-];
+]
 for (const row of snapshots) {
   db.prepare(
     `INSERT INTO snapshots (
       id, node_id, type, node_revision, payload_json, hash, created_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    ) VALUES (?, ?, ?, ?, ?, ?, ?)`
   ).run(
     row.id,
     row.node_id,
@@ -277,8 +275,8 @@ for (const row of snapshots) {
     row.node_revision,
     row.payload_json,
     row.hash,
-    row.created_at,
-  );
+    row.created_at
+  )
 }
 
 const operations = [
@@ -300,14 +298,14 @@ const operations = [
     created_at: timestamp,
     updated_at: timestamp,
   },
-];
+]
 for (const row of operations) {
   db.prepare(
     `INSERT INTO operations (
       id, idempotency_key, kind, workflow_id, node_id, state, revision,
       request_digest, payload_json, result_json, owned_resources_json,
       native_ref, last_error_code, last_error_json, created_at, updated_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
   ).run(
     row.id,
     row.idempotency_key,
@@ -324,8 +322,8 @@ for (const row of operations) {
     row.last_error_code,
     row.last_error_json,
     row.created_at,
-    row.updated_at,
-  );
+    row.updated_at
+  )
 }
 
 const audits = [
@@ -341,13 +339,13 @@ const audits = [
     details_json: '{"synthetic":true}',
     timestamp,
   },
-];
+]
 for (const row of audits) {
   db.prepare(
     `INSERT INTO audit_events (
       id, workflow_id, node_id, operation_id, actor, action,
       before_ref, after_ref, details_json, timestamp
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
   ).run(
     row.id,
     row.workflow_id,
@@ -358,16 +356,16 @@ for (const row of audits) {
     row.before_ref,
     row.after_ref,
     row.details_json,
-    row.timestamp,
-  );
+    row.timestamp
+  )
 }
 
-db.exec('PRAGMA application_id = 1145455447');
-db.exec('PRAGMA user_version = 1');
-db.exec('COMMIT');
-db.close();
+db.exec('PRAGMA application_id = 1145455447')
+db.exec('PRAGMA user_version = 1')
+db.exec('COMMIT')
+db.close()
 
-const fileSha256 = sha256(readFileSync(fixturePath));
+const fileSha256 = sha256(readFileSync(fixturePath))
 const seeded = {
   schema_migrations: migrations,
   workflows,
@@ -377,7 +375,7 @@ const seeded = {
   snapshots,
   operations,
   audit_events: audits,
-};
+}
 const provenance = {
   schemaVersion: 1,
   fixture: 'workflow-v1.sqlite',
@@ -388,12 +386,12 @@ const provenance = {
   generatedOn: '2026-12-29',
   fileSha256,
   rowCounts: Object.fromEntries(
-    Object.entries(seeded).map(([table, rows]) => [table, rows.length]),
+    Object.entries(seeded).map(([table, rows]) => [table, rows.length])
   ),
   dataDigest: sha256(canonicalJson(seeded)),
   seeded,
-};
-writeFileSync(provenancePath, `${JSON.stringify(provenance, null, 2)}\n`, 'utf8');
+}
+writeFileSync(provenancePath, `${JSON.stringify(provenance, null, 2)}\n`, 'utf8')
 process.stdout.write(
   `${JSON.stringify(
     {
@@ -404,6 +402,6 @@ process.stdout.write(
       dataDigest: provenance.dataDigest,
     },
     null,
-    2,
-  )}\n`,
-);
+    2
+  )}\n`
+)

@@ -26,22 +26,13 @@
     ],
     "nodes": 1,
     "markers": 1,
-    "labels": [
-      "commit-1"
-    ],
+    "labels": ["commit-1"],
     "userVersion": 1,
     "journalMode": {
       "journal_mode": "wal"
     }
   },
-  "driverExports": [
-    "DatabaseSync",
-    "Session",
-    "StatementSync",
-    "backup",
-    "constants",
-    "default"
-  ],
+  "driverExports": ["DatabaseSync", "Session", "StatementSync", "backup", "constants", "default"],
   "sqliteVersion": "3.54.1",
   "busyTimeout": {
     "timeout": 5000
@@ -84,9 +75,7 @@
     "counts": {
       "nodes": 1,
       "markers": 1,
-      "labels": [
-        "commit-1"
-      ],
+      "labels": ["commit-1"],
       "userVersion": 1
     },
     "dbSha256": "6997529da1f71ba4a1d575913f1b28d886f6984343026d816c7eb053a1b10814",
@@ -95,9 +84,7 @@
   "closeReopen": {
     "nodes": 1,
     "markers": 1,
-    "labels": [
-      "commit-1"
-    ],
+    "labels": ["commit-1"],
     "userVersion": 1,
     "journalMode": {
       "journal_mode": "wal"
@@ -115,9 +102,7 @@
     "rows": {
       "nodes": 1,
       "markers": 1,
-      "labels": [
-        "v1-marker"
-      ],
+      "labels": ["v1-marker"],
       "bindings": [
         {
           "session_id": "session-w5-v1-binding",
@@ -131,12 +116,7 @@
         "value": "v1-to-v2-first-open"
       }
     ],
-    "markerColumns": [
-      "id",
-      "node_id",
-      "label",
-      "origin"
-    ],
+    "markerColumns": ["id", "node_id", "label", "origin"],
     "integrityCheck": [
       {
         "integrity_check": "ok"
@@ -183,9 +163,7 @@
       "invoked": true,
       "liveSessionAttemptError": "SessionAlreadyOwnedError: session \"session-97ede093-3394-4b9c-9025-f5e843f8ab20\" is already owned by an active write handle",
       "disposableSessionId": "session-e39532f7-3ca2-4e7d-bfd4-be9a5410eec4",
-      "returnedDeletedIds": [
-        "session-e39532f7-3ca2-4e7d-bfd4-be9a5410eec4"
-      ],
+      "returnedDeletedIds": ["session-e39532f7-3ca2-4e7d-bfd4-be9a5410eec4"],
       "returnedIncludesTarget": true,
       "targetWasInWorkspaceBefore": true,
       "targetGoneFromWorkspaceAfter": true,

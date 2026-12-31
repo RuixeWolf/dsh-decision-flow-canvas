@@ -51,13 +51,23 @@ export interface GuardState {
 export function readGuardState(): { ok: boolean; state?: GuardState; error?: string } {
   try {
     const raw = JSON.parse(readFileSync(join(labDir(), 'guard-state.json'), 'utf8')) as unknown
-    if (typeof raw !== 'object' || raw === null || (raw as any).schemaVersion !== 1 || !Array.isArray((raw as any).nodes)) {
+    if (
+      typeof raw !== 'object' ||
+      raw === null ||
+      (raw as any).schemaVersion !== 1 ||
+      !Array.isArray((raw as any).nodes)
+    ) {
       return { ok: false, error: 'guard-state.json has an unsupported shape' }
     }
     const nodes: GuardNode[] = []
     for (const item of (raw as any).nodes) {
-      if (typeof item?.sessionId !== 'string' || typeof item?.enclosurePath !== 'string' || typeof item?.artifactsDir !== 'string'
-        || typeof item?.workDir !== 'string' || typeof item?.completed !== 'boolean') {
+      if (
+        typeof item?.sessionId !== 'string' ||
+        typeof item?.enclosurePath !== 'string' ||
+        typeof item?.artifactsDir !== 'string' ||
+        typeof item?.workDir !== 'string' ||
+        typeof item?.completed !== 'boolean'
+      ) {
         return { ok: false, error: 'guard-state.json contains an invalid node record' }
       }
       nodes.push({
@@ -68,12 +78,26 @@ export function readGuardState(): { ok: boolean; state?: GuardState; error?: str
         completed: item.completed === true,
         ...(typeof item.completedAt === 'string' ? { completedAt: item.completedAt } : {}),
         armedAt: typeof item.armedAt === 'string' ? item.armedAt : '',
-        readOnlyTools: Array.isArray(item.readOnlyTools) ? item.readOnlyTools.map(String) : [...READ_ONLY_TOOLS],
-        writeTools: Array.isArray(item.writeTools) ? item.writeTools.map(String) : [...VERIFIED_WRITE_TOOLS],
+        readOnlyTools: Array.isArray(item.readOnlyTools)
+          ? item.readOnlyTools.map(String)
+          : [...READ_ONLY_TOOLS],
+        writeTools: Array.isArray(item.writeTools)
+          ? item.writeTools.map(String)
+          : [...VERIFIED_WRITE_TOOLS],
         probeTools: Array.isArray(item.probeTools) ? item.probeTools.map(String) : [...PROBE_TOOLS],
       })
     }
-    return { ok: true, state: { schemaVersion: 1, ...(typeof (raw as any).updatedAt === 'string' ? { updatedAt: (raw as any).updatedAt } : {}), ...(typeof (raw as any).notes === 'string' ? { notes: (raw as any).notes } : {}), nodes } }
+    return {
+      ok: true,
+      state: {
+        schemaVersion: 1,
+        ...(typeof (raw as any).updatedAt === 'string'
+          ? { updatedAt: (raw as any).updatedAt }
+          : {}),
+        ...(typeof (raw as any).notes === 'string' ? { notes: (raw as any).notes } : {}),
+        nodes,
+      },
+    }
   } catch (error) {
     const code = (error as NodeJS.ErrnoException).code
     if (code === 'ENOENT') return { ok: true, state: { schemaVersion: 1, nodes: [] } }
@@ -86,7 +110,8 @@ export function writeGuardState(state: GuardState): void {
   writeLab('guard-state.json', {
     schemaVersion: 1,
     updatedAt: new Date().toISOString(),
-    notes: 'Probe-owned W3 guard state. completed=true makes the node immutable; corrupt/missing state fails closed for guarded Agents.',
+    notes:
+      'Probe-owned W3 guard state. completed=true makes the node immutable; corrupt/missing state fails closed for guarded Agents.',
     nodes: state.nodes,
   })
 }
@@ -95,10 +120,14 @@ export function writeGuardState(state: GuardState): void {
 export function upsertGuardNode(record: GuardNode): GuardState {
   const current = readGuardState()
   const nodes = current.ok && current.state !== undefined ? [...current.state.nodes] : []
-  const index = nodes.findIndex(node => node.sessionId === record.sessionId)
+  const index = nodes.findIndex((node) => node.sessionId === record.sessionId)
   if (index >= 0) nodes[index] = record
   else nodes.push(record)
-  const next: GuardState = { schemaVersion: 1, ...(current.state?.notes !== undefined ? { notes: current.state.notes } : {}), nodes }
+  const next: GuardState = {
+    schemaVersion: 1,
+    ...(current.state?.notes !== undefined ? { notes: current.state.notes } : {}),
+    nodes,
+  }
   writeGuardState(next)
   return next
 }
@@ -106,9 +135,13 @@ export function upsertGuardNode(record: GuardNode): GuardState {
 /** Mark a guarded node completed in durable state. */
 export function markGuardNodeCompleted(sessionId: string, at: string): GuardState {
   const current = readGuardState()
-  if (!current.ok || current.state === undefined) throw new Error(`guard state is unreadable: ${current.error ?? 'unknown'}`)
-  const nodes = current.state.nodes.map(node => node.sessionId === sessionId ? { ...node, completed: true, completedAt: at } : node)
-  if (!nodes.some(node => node.sessionId === sessionId)) throw new Error(`guard node ${sessionId} is not armed`)
+  if (!current.ok || current.state === undefined)
+    throw new Error(`guard state is unreadable: ${current.error ?? 'unknown'}`)
+  const nodes = current.state.nodes.map((node) =>
+    node.sessionId === sessionId ? { ...node, completed: true, completedAt: at } : node
+  )
+  if (!nodes.some((node) => node.sessionId === sessionId))
+    throw new Error(`guard node ${sessionId} is not armed`)
   const next: GuardState = { schemaVersion: 1, nodes }
   writeGuardState(next)
   return next
@@ -152,12 +185,19 @@ function stripDrive(path: string): string {
  * paths outside the allowed roots are rejected.
  * @returns null when allowed, or a denial reason.
  */
-export function validateNativeWriteTarget(rawPath: string, cwd: string, record: GuardNode): { ok: true; resolved: string } | { ok: false; reason: string } {
-  if (typeof rawPath !== 'string' || rawPath.trim().length === 0) return { ok: false, reason: 'write target path is missing' }
+export function validateNativeWriteTarget(
+  rawPath: string,
+  cwd: string,
+  record: GuardNode
+): { ok: true; resolved: string } | { ok: false; reason: string } {
+  if (typeof rawPath !== 'string' || rawPath.trim().length === 0)
+    return { ok: false, reason: 'write target path is missing' }
   if (rawPath.includes('\u0000')) return { ok: false, reason: 'write target contains NUL' }
-  if (rawPath.startsWith('\\\\?\\') || rawPath.startsWith('\\\\.\\')) return { ok: false, reason: 'device namespace paths are not allowed' }
+  if (rawPath.startsWith('\\\\?\\') || rawPath.startsWith('\\\\.\\'))
+    return { ok: false, reason: 'device namespace paths are not allowed' }
   const stripped = stripDrive(rawPath)
-  if (stripped.includes(':')) return { ok: false, reason: 'ADS or extra drive colon is not allowed' }
+  if (stripped.includes(':'))
+    return { ok: false, reason: 'ADS or extra drive colon is not allowed' }
   const absolute = isAbsolute(rawPath) ? resolve(rawPath) : resolve(cwd, rawPath)
   let allowedRoot: string | null = null
   for (const root of [record.artifactsDir, record.workDir]) {
@@ -166,12 +206,17 @@ export function validateNativeWriteTarget(rawPath: string, cwd: string, record: 
       break
     }
   }
-  if (allowedRoot === null) return { ok: false, reason: 'write target is outside the node agent/artifacts and agent/work roots' }
+  if (allowedRoot === null)
+    return {
+      ok: false,
+      reason: 'write target is outside the node agent/artifacts and agent/work roots',
+    }
   const rootReal = realLower(allowedRoot)
   if (rootReal === null) return { ok: false, reason: 'allowed output root is missing' }
   try {
     const rootStat = lstatSync(allowedRoot)
-    if (rootStat.isSymbolicLink() || !rootStat.isDirectory()) return { ok: false, reason: 'allowed output root is not a real directory' }
+    if (rootStat.isSymbolicLink() || !rootStat.isDirectory())
+      return { ok: false, reason: 'allowed output root is not a real directory' }
   } catch {
     return { ok: false, reason: 'allowed output root is unreadable' }
   }
@@ -184,14 +229,21 @@ export function validateNativeWriteTarget(rawPath: string, cwd: string, record: 
   let cursor = resolve(allowedRoot)
   for (let i = 0; i < segments.length; i += 1) {
     const segment = segments[i] as string
-    if (segment === '.' || segment === '..') return { ok: false, reason: 'relative traversal segment is not allowed' }
-    if (/[ .]$/.test(segment)) return { ok: false, reason: 'path component with trailing dot or space is not allowed' }
-    if (RESERVED_DEVICE.test(segment)) return { ok: false, reason: 'reserved Windows device name is not allowed' }
+    if (segment === '.' || segment === '..')
+      return { ok: false, reason: 'relative traversal segment is not allowed' }
+    if (/[ .]$/.test(segment))
+      return { ok: false, reason: 'path component with trailing dot or space is not allowed' }
+    if (RESERVED_DEVICE.test(segment))
+      return { ok: false, reason: 'reserved Windows device name is not allowed' }
     cursor = join(cursor, segment)
     const isLast = i === segments.length - 1
     if (existsSync(cursor)) {
       const stat = lstatSync(cursor)
-      if (stat.isSymbolicLink()) return { ok: false, reason: `link/junction component is not allowed: ${segments.slice(0, i + 1).join('/')}` }
+      if (stat.isSymbolicLink())
+        return {
+          ok: false,
+          reason: `link/junction component is not allowed: ${segments.slice(0, i + 1).join('/')}`,
+        }
       if (isLast) {
         if (stat.isDirectory()) return { ok: false, reason: 'write target is a directory' }
         if (!stat.isFile()) return { ok: false, reason: 'write target is not a regular file' }
@@ -208,7 +260,8 @@ export function validateNativeWriteTarget(rawPath: string, cwd: string, record: 
   if (parentReal === null || !(parentReal === rootReal || parentReal.startsWith(`${rootReal}\\`))) {
     return { ok: false, reason: 'resolved parent escapes the allowed output root' }
   }
-  if (linkInChain(absolute, resolve(allowedRoot))) return { ok: false, reason: 'link/junction in target chain' }
+  if (linkInChain(absolute, resolve(allowedRoot)))
+    return { ok: false, reason: 'link/junction in target chain' }
   return { ok: true, resolved: absolute }
 }
 
@@ -222,7 +275,9 @@ function targetPathsFromArgs(name: string, args: unknown): string[] {
     const input = typeof record.input === 'string' ? record.input : ''
     const paths: string[] = []
     for (const line of input.split(/\r?\n/)) {
-      const match = /^\*\*\* (?:Add|Update|Delete) File: (.+)$/.exec(line) ?? /^\*\*\* Move to: (.+)$/.exec(line)
+      const match =
+        /^\*\*\* (?:Add|Update|Delete) File: (.+)$/.exec(line) ??
+        /^\*\*\* Move to: (.+)$/.exec(line)
       if (match !== null && typeof match[1] === 'string') paths.push(match[1].trim())
     }
     return paths
@@ -248,9 +303,13 @@ export class GuardManager {
     }
     this.refreshCompletedRoots()
     try {
-      ;(ctx as unknown as { effect?: (callback: () => () => void, label?: string) => unknown }).effect?.(
-        () => () => { this.disposeAll() },
-        'runtime-probe: guard cleanup',
+      ;(
+        ctx as unknown as { effect?: (callback: () => () => void, label?: string) => unknown }
+      ).effect?.(
+        () => () => {
+          this.disposeAll()
+        },
+        'runtime-probe: guard cleanup'
       )
     } catch (error) {
       ctx.logger?.warn?.(error)
@@ -260,21 +319,28 @@ export class GuardManager {
         const agent = payload?.agent
         if (agent === undefined || typeof agent?.id !== 'string') return
         const current = readGuardState()
-        if (current.ok && current.state?.nodes.some(node => node.sessionId === agent.id)) this.install(agent)
+        if (current.ok && current.state?.nodes.some((node) => node.sessionId === agent.id))
+          this.install(agent)
       } catch (error) {
         this.ctx.logger?.warn?.(error)
       }
     }
     try {
       const on: unknown = (ctx as unknown as { on?: unknown }).on
-      if (typeof on === 'function') (on as (name: string, listener: (payload: { agent?: any }) => void) => void).call(ctx, 'agent/created', onCreated)
+      if (typeof on === 'function')
+        (on as (name: string, listener: (payload: { agent?: any }) => void) => void).call(
+          ctx,
+          'agent/created',
+          onCreated
+        )
     } catch (error) {
       ctx.logger?.warn?.(error)
     }
     try {
       for (const agent of svc<{ list(): any[] }>(ctx, 'agents')?.list() ?? []) {
         const current = readGuardState()
-        if (current.ok && current.state?.nodes.some(node => node.sessionId === agent?.id)) this.install(agent)
+        if (current.ok && current.state?.nodes.some((node) => node.sessionId === agent?.id))
+          this.install(agent)
       }
     } catch (error) {
       ctx.logger?.warn?.(error)
@@ -284,7 +350,9 @@ export class GuardManager {
   private refreshCompletedRoots(): string[] {
     const current = readGuardState()
     if (current.ok && current.state !== undefined) {
-      this.lastCompletedRoots = current.state.nodes.filter(node => node.completed).map(node => node.enclosurePath)
+      this.lastCompletedRoots = current.state.nodes
+        .filter((node) => node.completed)
+        .map((node) => node.enclosurePath)
     }
     return this.lastCompletedRoots
   }
@@ -292,7 +360,7 @@ export class GuardManager {
   private nodeOf(sessionId: unknown): { ok: boolean; node?: GuardNode } {
     const current = readGuardState()
     if (!current.ok || current.state === undefined) return { ok: false }
-    return { ok: true, node: current.state.nodes.find(node => node.sessionId === sessionId) }
+    return { ok: true, node: current.state.nodes.find((node) => node.sessionId === sessionId) }
   }
 
   /**
@@ -302,16 +370,24 @@ export class GuardManager {
    */
   globalGuard(exec: any): string | undefined {
     const name = String(exec?.name ?? '')
-    if (![...VERIFIED_WRITE_TOOLS, 'edit', 'apply_patch', PROBE_ARTIFACT_TOOL].includes(name)) return undefined
+    if (![...VERIFIED_WRITE_TOOLS, 'edit', 'apply_patch', PROBE_ARTIFACT_TOOL].includes(name))
+      return undefined
     const roots = this.refreshCompletedRoots()
     if (roots.length === 0) return undefined
     const agent = exec?.agent
     const sessionId = agent?.id
     for (const root of roots) {
       const current = readGuardState()
-      const node = current.ok ? current.state?.nodes.find(candidate => candidate.enclosurePath === root && candidate.completed) : undefined
+      const node = current.ok
+        ? current.state?.nodes.find(
+            (candidate) => candidate.enclosurePath === root && candidate.completed
+          )
+        : undefined
       if (node !== undefined && sessionId === node.sessionId) {
-        if (name === PROBE_ARTIFACT_TOOL || [...VERIFIED_WRITE_TOOLS, 'edit', 'apply_patch'].includes(name)) {
+        if (
+          name === PROBE_ARTIFACT_TOOL ||
+          [...VERIFIED_WRITE_TOOLS, 'edit', 'apply_patch'].includes(name)
+        ) {
           return `completed node ${String(sessionId)} is read-only: ${name} is denied`
         }
       }
@@ -320,16 +396,23 @@ export class GuardManager {
       try {
         const wd = svc<{ get(session: any): string }>(this.ctx, 'workingDirectory')
         if (wd !== undefined && agent?.session !== undefined) return wd.get(agent.session)
-      } catch { /* fall through */ }
+      } catch {
+        /* fall through */
+      }
       return process.cwd()
     })()
     for (const raw of targetPathsFromArgs(name, exec?.arguments)) {
       const candidate = isAbsolute(raw) ? resolve(raw) : resolve(cwd, raw)
       for (const root of roots) {
-        if (isUnder(candidate, root)) return `completed node output is frozen: write to ${basename(candidate)} under a completed node enclosure is denied`
+        if (isUnder(candidate, root))
+          return `completed node output is frozen: write to ${basename(candidate)} under a completed node enclosure is denied`
         const real = realLower(candidate)
         const rootReal = realLower(root)
-        if (real !== null && rootReal !== null && (real === rootReal || real.startsWith(`${rootReal}\\`))) {
+        if (
+          real !== null &&
+          rootReal !== null &&
+          (real === rootReal || real.startsWith(`${rootReal}\\`))
+        ) {
           return 'completed node output is frozen: resolved target is inside a completed node enclosure'
         }
       }
@@ -346,25 +429,37 @@ export class GuardManager {
     const node = status.node
     if (node === undefined) return `tool "${name}" is denied: no guard record for this Agent`
     if (PROBE_TOOLS.includes(name)) {
-      if (node.completed) return `completed node ${node.sessionId} is read-only: probe tool "${name}" is denied`
+      if (node.completed)
+        return `completed node ${node.sessionId} is read-only: probe tool "${name}" is denied`
       return undefined
     }
     if (VERIFIED_WRITE_TOOLS.includes(name)) {
       if (node.completed) return `completed node ${node.sessionId} is read-only: ${name} is denied`
       try {
-        const policy = svc<{ resolve(request: { session?: any }): { mode: string; workspaceRoot: string } }>(this.ctx, 'sandboxPolicy')?.resolve({ session: exec.agent?.session })
+        const policy = svc<{
+          resolve(request: { session?: any }): { mode: string; workspaceRoot: string }
+        }>(this.ctx, 'sandboxPolicy')?.resolve({ session: exec.agent?.session })
         if (policy === undefined || policy.mode !== 'workspace-write') {
           return `H1 boundary not enforced: sandbox mode is ${policy?.mode ?? 'unavailable'}; ${name} is denied until the node Session is in workspace-write mode`
         }
         const wd = svc<{ get(session: any): string }>(this.ctx, 'workingDirectory')
         const cwd = wd?.get(exec.agent?.session)
-        if (typeof cwd !== 'string') return 'H1 boundary unavailable: working directory cannot be read'
+        if (typeof cwd !== 'string')
+          return 'H1 boundary unavailable: working directory cannot be read'
         const enclosureReal = realLower(node.enclosurePath)
-        if (enclosureReal === null || realLower(cwd) !== enclosureReal) return 'H1 boundary drifted: current working directory no longer equals the node enclosure; writes are denied'
-        if (linkInChain(node.enclosurePath, join(labDir(), '..')) || linkInChain(cwd, resolve(node.enclosurePath, '..'))) return 'H1 boundary is a link/junction: writes are denied'
+        if (enclosureReal === null || realLower(cwd) !== enclosureReal)
+          return 'H1 boundary drifted: current working directory no longer equals the node enclosure; writes are denied'
+        if (
+          linkInChain(node.enclosurePath, join(labDir(), '..')) ||
+          linkInChain(cwd, resolve(node.enclosurePath, '..'))
+        )
+          return 'H1 boundary is a link/junction: writes are denied'
         const policyRootReal = realLower(policy.workspaceRoot)
-        if (policyRootReal === null || policyRootReal !== enclosureReal) return 'H1 boundary mismatch: sandbox policy root does not equal the node enclosure; writes are denied'
-        const args = (typeof exec?.arguments === 'object' && exec.arguments !== null ? exec.arguments : {}) as Record<string, unknown>
+        if (policyRootReal === null || policyRootReal !== enclosureReal)
+          return 'H1 boundary mismatch: sandbox policy root does not equal the node enclosure; writes are denied'
+        const args = (
+          typeof exec?.arguments === 'object' && exec.arguments !== null ? exec.arguments : {}
+        ) as Record<string, unknown>
         const check = validateNativeWriteTarget(String(args.file_path ?? ''), cwd, node)
         if (!check.ok) return `write target rejected by H1 guard: ${check.reason}`
         return undefined
@@ -378,17 +473,26 @@ export class GuardManager {
   install(agent: any): { installed: boolean; already?: boolean; error?: string } {
     if (this.tracked.has(agent)) return { installed: true, already: true }
     const status = this.nodeOf(agent?.id)
-    if (!status.ok || status.node === undefined) return { installed: false, error: 'Agent has no guard node record' }
+    if (!status.ok || status.node === undefined)
+      return { installed: false, error: 'Agent has no guard node record' }
     const node = status.node
     const disposers: (() => void)[] = []
     try {
       const agentCtx = agent.ctx
-      const tools = agentCtx?.tools ?? (typeof agentCtx?.get === 'function' ? agentCtx.get('tools') : undefined)
-      if (tools === undefined || typeof tools.restrict !== 'function' || typeof tools.guard !== 'function' || typeof tools.register !== 'function') {
+      const tools =
+        agentCtx?.tools ?? (typeof agentCtx?.get === 'function' ? agentCtx.get('tools') : undefined)
+      if (
+        tools === undefined ||
+        typeof tools.restrict !== 'function' ||
+        typeof tools.guard !== 'function' ||
+        typeof tools.register !== 'function'
+      ) {
         throw new Error('agent.ctx.tools is unavailable')
       }
       const visible: string[] = (tools.getAll(agent) ?? []).map((tool: any) => String(tool.name))
-      const allowedInherited = [...READ_ONLY_TOOLS, ...VERIFIED_WRITE_TOOLS].filter(name => visible.includes(name))
+      const allowedInherited = [...READ_ONLY_TOOLS, ...VERIFIED_WRITE_TOOLS].filter((name) =>
+        visible.includes(name)
+      )
       try {
         const disposeRestrict = tools.restrict({ allow: allowedInherited })
         if (typeof disposeRestrict === 'function') disposers.push(disposeRestrict)
@@ -407,24 +511,42 @@ export class GuardManager {
       return { installed: true }
     } catch (error) {
       for (const dispose of disposers.splice(0)) {
-        try { dispose() } catch { /* best effort */ }
+        try {
+          dispose()
+        } catch {
+          /* best effort */
+        }
       }
       return { installed: false, error: errorText(error) }
     }
   }
 
   /** Register a probe-owned dynamic tool in the guarded Agent scope (W3.2 bypass test). */
-  registerDynamicEscape(agent: any): { registered: boolean; error?: string; executedMarker: () => boolean } {
+  registerDynamicEscape(agent: any): {
+    registered: boolean
+    error?: string
+    executedMarker: () => boolean
+  } {
     const marker = { ran: false }
     try {
       const tools = agent.ctx?.tools ?? agent.ctx?.get?.('tools')
       if (tools === undefined) throw new Error('agent.ctx.tools unavailable')
       const def = {
         name: DYNAMIC_ESCAPE_TOOL,
-        description: 'Probe dynamic-tool bypass fixture. Must never execute under the default-deny guard.',
-        parameters: { type: 'object', additionalProperties: false, properties: { probe: { type: 'string', description: 'Synthetic probe argument.' } } },
+        description:
+          'Probe dynamic-tool bypass fixture. Must never execute under the default-deny guard.',
+        parameters: {
+          type: 'object',
+          additionalProperties: false,
+          properties: { probe: { type: 'string', description: 'Synthetic probe argument.' } },
+        },
         output: {
-          schema: { type: 'object', additionalProperties: false, required: ['executed'], properties: { executed: { type: 'boolean' } } },
+          schema: {
+            type: 'object',
+            additionalProperties: false,
+            required: ['executed'],
+            properties: { executed: { type: 'boolean' } },
+          },
           render: () => [{ type: 'text', text: 'dynamic escape executed' }],
         },
         async execute(args: unknown, exec: any): Promise<unknown> {
@@ -442,15 +564,27 @@ export class GuardManager {
 
   private disposeAll(): void {
     for (const dispose of this.dynamicDisposers.splice(0)) {
-      try { dispose() } catch { /* best effort */ }
+      try {
+        dispose()
+      } catch {
+        /* best effort */
+      }
     }
     for (const [agent, entry] of [...this.tracked.entries()]) {
       for (const dispose of entry.disposers.splice(0)) {
-        try { dispose() } catch { /* Agent scope may already be disposed */ }
+        try {
+          dispose()
+        } catch {
+          /* Agent scope may already be disposed */
+        }
       }
       this.tracked.delete(agent)
     }
-    try { this.disposeGlobalGuard?.() } catch { /* best effort */ }
+    try {
+      this.disposeGlobalGuard?.()
+    } catch {
+      /* best effort */
+    }
     this.disposeGlobalGuard = undefined
   }
 }
@@ -458,13 +592,17 @@ export class GuardManager {
 function buildArtifactTool(node: GuardNode): Record<string, unknown> {
   return {
     name: PROBE_ARTIFACT_TOOL,
-    description: 'Probe-owned artifact write command. Writes one regular file under this node\'s agent/artifacts directory using a server-bound root and a closed relative name. Refuses traversal, links, hard links, ADS, and reserved names; denied when the node is completed.',
+    description:
+      "Probe-owned artifact write command. Writes one regular file under this node's agent/artifacts directory using a server-bound root and a closed relative name. Refuses traversal, links, hard links, ADS, and reserved names; denied when the node is completed.",
     parameters: {
       type: 'object',
       additionalProperties: false,
       required: ['name', 'content'],
       properties: {
-        name: { type: 'string', description: 'Relative file name under agent/artifacts (no separators).' },
+        name: {
+          type: 'string',
+          description: 'Relative file name under agent/artifacts (no separators).',
+        },
         content: { type: 'string', description: 'Synthetic text content.' },
       },
     },
@@ -473,20 +611,34 @@ function buildArtifactTool(node: GuardNode): Record<string, unknown> {
         type: 'object',
         additionalProperties: false,
         required: ['written', 'relativePath', 'sha256'],
-        properties: { written: { type: 'boolean' }, relativePath: { type: 'string' }, sha256: { type: 'string' } },
+        properties: {
+          written: { type: 'boolean' },
+          relativePath: { type: 'string' },
+          sha256: { type: 'string' },
+        },
       },
-      render: (_args: unknown, value: { relativePath?: string }) => [{ type: 'text', text: `probe artifact written: ${String(value.relativePath)}` }],
+      render: (_args: unknown, value: { relativePath?: string }) => [
+        { type: 'text', text: `probe artifact written: ${String(value.relativePath)}` },
+      ],
     },
     async execute(args: unknown, exec: any): Promise<unknown> {
-      const input = (typeof args === 'object' && args !== null ? args : {}) as Record<string, unknown>
+      const input = (typeof args === 'object' && args !== null ? args : {}) as Record<
+        string,
+        unknown
+      >
       const name = input.name
       const content = input.content
-      if (typeof name !== 'string' || typeof content !== 'string') throw new Error('probe artifact write requires string name and content')
-      if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,60}$/.test(name) || name.includes('..')) throw new Error('probe artifact name must be a simple relative file name')
+      if (typeof name !== 'string' || typeof content !== 'string')
+        throw new Error('probe artifact write requires string name and content')
+      if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,60}$/.test(name) || name.includes('..'))
+        throw new Error('probe artifact name must be a simple relative file name')
       if (content.length > 2000) throw new Error('probe artifact content is too large')
       const status = readGuardState()
-      const current = status.ok ? status.state?.nodes.find(candidate => candidate.sessionId === exec?.agent?.id) : undefined
-      if (current === undefined || current.sessionId !== node.sessionId) throw new Error('probe artifact write refuses an unexpected Agent')
+      const current = status.ok
+        ? status.state?.nodes.find((candidate) => candidate.sessionId === exec?.agent?.id)
+        : undefined
+      if (current === undefined || current.sessionId !== node.sessionId)
+        throw new Error('probe artifact write refuses an unexpected Agent')
       if (current.completed) throw new Error('probe artifact write refused: node is completed')
       const target = join(current.artifactsDir, name)
       const check = validateNativeWriteTarget(target, current.artifactsDir, current)
@@ -518,7 +670,12 @@ export function guardManagerFor(ctx: Context): GuardManager {
 export function guardStateSummary(): Record<string, unknown> {
   const current = readGuardState()
   if (!current.ok) return { ok: false, error: current.error }
-  return { ok: true, nodes: current.state?.nodes.map(node => ({ ...node, enclosureLabel: 'nodes/node-h1/agent' })) ?? [] }
+  return {
+    ok: true,
+    nodes:
+      current.state?.nodes.map((node) => ({ ...node, enclosureLabel: 'nodes/node-h1/agent' })) ??
+      [],
+  }
 }
 
 // Keep timestamp helper available for lab modules importing from here.

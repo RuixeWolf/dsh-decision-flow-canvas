@@ -1,53 +1,57 @@
-import js from "@eslint/js";
-import globals from "globals";
-import tseslint from "typescript-eslint";
-import { defineConfig } from "eslint/config";
+import { defineConfig } from 'eslint/config'
+import globals from 'globals'
+import tseslint from 'typescript-eslint'
+import js from '@eslint/js'
 
 export default defineConfig(
   {
     ignores: [
-      "dist/**",
-      "coverage/**",
-      "node_modules/**",
-      "probes/**",
-      "openspec/**",
-      "docs/**",
-      ".decision-flow/**",
+      'dist/**',
+      'coverage/**',
+      'node_modules/**',
+      'probes/**',
+      'openspec/**',
+      'docs/**',
+      '.decision-flow/**',
     ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    files: ["**/*.ts"],
+    files: ['**/*.{ts,tsx}'],
     languageOptions: {
       globals: globals.node,
       parserOptions: {
-        ecmaVersion: "latest",
-        sourceType: "module",
+        ecmaVersion: 'latest',
+        sourceType: 'module',
       },
     },
     rules: {
-      "@typescript-eslint/consistent-type-imports": [
-        "error",
-        { prefer: "type-imports" },
-      ],
-      "@typescript-eslint/no-unused-vars": [
-        "error",
+      '@typescript-eslint/consistent-type-imports': ['error', { prefer: 'type-imports' }],
+      '@typescript-eslint/no-unused-vars': [
+        'error',
         {
-          argsIgnorePattern: "^_",
-          varsIgnorePattern: "^_",
-          caughtErrorsIgnorePattern: "^_",
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+          caughtErrorsIgnorePattern: '^_',
         },
       ],
-      "@typescript-eslint/no-explicit-any": "error",
-      "no-console": "error",
+      '@typescript-eslint/no-explicit-any': 'error',
+      'no-console': 'error',
     },
   },
   {
-    files: ["**/*.js"],
+    files: ['**/*.js'],
     languageOptions: {
       globals: globals.node,
-      sourceType: "module",
+      sourceType: 'module',
     },
   },
-);
+  {
+    files: ['scripts/**/*.mjs', 'tests/workers/**/*.mjs'],
+    languageOptions: {
+      globals: globals.node,
+      sourceType: 'module',
+    },
+  }
+)

@@ -3,23 +3,14 @@
   "decisionSurface": {
     "installed": true,
     "reused": true,
-    "visibleTools": [
-      "runtime_probe_decide",
-      "cua_run_code"
-    ],
-    "allowedTools": [
-      "runtime_probe_decide"
-    ],
-    "unhiddenToolsDeniedByGuard": [
-      "cua_run_code"
-    ]
+    "visibleTools": ["runtime_probe_decide", "cua_run_code"],
+    "allowedTools": ["runtime_probe_decide"],
+    "unhiddenToolsDeniedByGuard": ["cua_run_code"]
   },
   "promptAccepted": true,
   "waitReason": "idle",
   "toolCalled": true,
-  "toolCalls": [
-    "runtime_probe_decide"
-  ],
+  "toolCalls": ["runtime_probe_decide"],
   "toolResults": [
     {
       "isError": false,
@@ -27,9 +18,7 @@
     }
   ],
   "eventCount": 13,
-  "turnEnds": [
-    "completed"
-  ],
+  "turnEnds": ["completed"],
   "batchStatusAfterTool": "open",
   "cancelTransition": {
     "status": "cancelled",

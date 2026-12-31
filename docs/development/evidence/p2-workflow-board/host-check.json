@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "runId": "2026-12-31T02-08-44-752Z",
+  "capturedAt": "2026-12-31T02:08:44.752Z",
+  "steps": {
+    "service": {
+      "registeredServicePresent": true,
+      "statusCallable": true,
+      "method": "The probe composes the same published application services against the real Host, mirroring the plugin composition root. Direct calls to the Cordis service proxy skip JS private methods, so the automatically wired Remote handlers are not invoked here."
+    },
+    "status": {
+      "pluginVersion": "0.1.0",
+      "generation": "8c3b40cc-b709-4c65-8f69-b92ae24fcce4",
+      "capturedAt": "2026-12-31T02:08:44.752Z",
+      "runtime": {
+        "dshVersion": "0.4.0-rc.2",
+        "targetHostVersion": "0.4.0-rc.2",
+        "hostMatchesTarget": true,
+        "platform": "win32",
+        "arch": "x64",
+        "node": "24.22.3",
+        "electron": "44.11.5"
+      },
+      "renderer": {
+        "graphRenderer": "react-flow",
+        "pinnedVersion": "13.1.0",
+        "styleKeys": ["node_modules/@xyflow/react/dist/style.css", "src/client/styles/panel.css"],
+        "canvasMode": "empty-compatibility-canvas",
+        "nodeDragging": false,
+        "nodeConnecting": false,
+        "businessEdges": false
+      },
+      "capabilityEntries": 14,
+      "capabilityKeys": [
+        "host.environment:yes",
+        "host.bundleLifecycle:partial",
+        "host.sessions:yes",
+        "host.scopedToolsPrompts:unknown",
+        "host.durableWaitResume:unknown",
+        "host.safeBoundaryFork:partial",
+        "host.nativeJump:unknown",
+        "host.embeddedConversation:unknown",
+        "host.writeGuard:unknown",
+        "host.sqlite:unknown",
+        "host.remoteApi:partial",
+        "host.nativeDelete:unknown",
+        "host.installUpdate:unknown",
+        "host.filePreviewExport:unknown"
+      ]
+    },
+    "workspaceOptions": {
+      "optionCount": 26,
+      "allHaveIdsAndDirectories": true,
+      "testWorkspaceARegistered": true,
+      "testWorkspaceBRegistered": true
+    },
+    "dedicatedWorkspaceA": {
+      "registered": false,
+      "reusedExisting": true,
+      "workspaceId": "718a0df6-a42e-4380-99b9-51133437db38",
+      "mainDirectoryMatches": true
+    },
+    "dedicatedWorkspaceB": {
+      "registered": false,
+      "reusedExisting": true,
+      "workspaceId": "56e05ad3-2466-4316-bb14-fa2a91553dc7",
+      "mainDirectoryMatches": true
+    },
+    "workspaceRejection": {
+      "rejected": true,
+      "error": {
+        "code": "WORKSPACE_NOT_EMPTY",
+        "name": "AppError",
+        "params": {}
+      }
+    },
+    "createWorkflowA_dedicated": {
+      "workflowId": "a41ae18d-9e4e-44c2-b7de-b30752159105",
+      "workspaceId": "718a0df6-a42e-4380-99b9-51133437db38",
+      "alreadyExisted": true,
+      "workRootMatchesPlan": true,
+      "workRootRelative": ".decision-flow/workflows/a41ae18d-9e4e-44c2-b7de-b30752159105",
+      "databasePresent": true,
+      "stagingContainerPresent": true,
+      "titleMatches": true
+    },
+    "createWorkflowA_existingWorkspace": {
+      "workflowId": "057f828f-d4b0-4a9e-8197-3b3677e5890b",
+      "workspaceId": "718a0df6-a42e-4380-99b9-51133437db38",
+      "alreadyExisted": true,
+      "workRootMatchesPlan": true,
+      "workRootRelative": ".decision-flow/workflows/057f828f-d4b0-4a9e-8197-3b3677e5890b",
+      "databasePresent": true,
+      "stagingContainerPresent": true,
+      "titleMatches": true
+    },
+    "createWorkflowB": {
+      "workflowId": "d768c131-4e51-4190-9e97-71f68c83fdca",
+      "workspaceId": "56e05ad3-2466-4316-bb14-fa2a91553dc7",
+      "alreadyExisted": true,
+      "workRootMatchesPlan": true,
+      "workRootRelative": ".decision-flow/workflows/d768c131-4e51-4190-9e97-71f68c83fdca",
+      "databasePresent": true,
+      "stagingContainerPresent": true,
+      "titleMatches": true
+    },
+    "openWorkflow_empty": {
+      "title": "Live acceptance workflow A",
+      "lifecycle": "active",
+      "implementationMode": "manual",
+      "acceptanceMode": "automatic",
+      "stageNames": ["Discovery", "Decision"],
+      "nodeCount": 1,
+      "edgeCount": 0,
+      "rootNodeId": "6cf4790e-32d8-4811-a252-5027978dce06"
+    },
+    "createRoot": {
+      "ready": true,
+      "root": {
+        "nodeId": "6cf4790e-32d8-4811-a252-5027978dce06",
+        "title": "Root live acceptance node",
+        "phase": "draft",
+        "health": "ok",
+        "stageIdMatches": true,
+        "hasNativeSessionId": true,
+        "nativeSessionId": "session-f8541cb7-f955-4660-8dec-a3e388baaa0b"
+      },
+      "operation": {
+        "state": "succeeded",
+        "lastErrorCode": null,
+        "nativeRefKnown": true
+      },
+      "recovery": {
+        "inProgress": false,
+        "retry": "none",
+        "resumeKnownSession": false,
+        "adoptable": false
+      }
+    },
+    "createRoot_idempotent_repeat": {
+      "ready": true,
+      "sameNativeSessionId": true,
+      "phase": "draft",
+      "health": "ok"
+    },
+    "createRoot_duplicate_rejected": {
+      "rejected": true,
+      "error": {
+        "code": "ROOT_ALREADY_EXISTS",
+        "name": "AppError",
+        "params": {
+          "workflowId": "a41ae18d-9e4e-44c2-b7de-b30752159105"
+        }
+      }
+    },
+    "crossWorkspaceOwnershipRejected": {
+      "rejected": true,
+      "error": {
+        "code": "WORKFLOW_NOT_FOUND",
+        "name": "AppError",
+        "params": {
+          "workflowId": "a41ae18d-9e4e-44c2-b7de-b30752159105"
+        }
+      }
+    },
+    "nodeDirectory": {
+      "workflowRootFiles": [".staging", "nodes", "workflow.sqlite"],
+      "nodeDirectoryTop": ["agent", "handoff", "inputs"],
+      "agentChildren": ["artifacts", "work"],
+      "hasAgentArtifacts": true,
+      "hasAgentWork": true,
+      "hasProtectedInputsDirectory": true,
+      "hasProtectedOutputsDirectory": false
+    },
+    "boardAfterRoot": {
+      "nodeCount": 1,
+      "edgeCount": 0,
+      "rootNodeIdMatches": true,
+      "node": {
+        "title": "Root live acceptance node",
+        "goal": "Verify root provisioning on the real rc.2 Desktop Host",
+        "constraints": ["Read-only native Session", "No prompt is sent"],
+        "copyMode": "root",
+        "groupIdPresent": true,
+        "stageIdMatches": true,
+        "phase": "draft",
+        "health": "ok",
+        "preferred": false,
+        "parentNodeId": null,
+        "sourceNodeId": null,
+        "hasNativeSessionId": true,
+        "nativeBinding": "bound"
+      },
+      "stageNames": ["Discovery", "Decision"]
+    },
+    "sessionStatuses": {
+      "statuses": [
+        {
+          "nodeId": "6cf4790e-32d8-4811-a252-5027978dce06",
+          "binding": "bound",
+          "status": "idle",
+          "available": true,
+          "readOnly": "read_only",
+          "drift": false,
+          "nativeSessionIdPresent": true
+        }
+      ]
+    },
+    "nodeDetail": {
+      "title": "Root live acceptance node",
+      "stageName": "Discovery",
+      "phase": "draft",
+      "health": "ok",
+      "nativeBinding": "bound",
+      "session": {
+        "binding": "bound",
+        "status": "idle",
+        "available": true,
+        "readOnly": "read_only",
+        "drift": false,
+        "nativeSessionIdPresent": true
+      },
+      "guardNotice": "p2_not_p4_guard",
+      "createdAtPresent": true,
+      "updatedAtPresent": true
+    },
+    "listWorkflows": {
+      "totalCached": 3,
+      "oursCount": 3,
+      "distinctTestWorkspaces": 2,
+      "items": [
+        {
+          "workspace": "A",
+          "workflowId": "a41ae18d-9e4e-44c2-b7de-b30752159105",
+          "title": "Live acceptance workflow A",
+          "lifecycle": "active",
+          "modifiedAtPresent": true,
+          "lastOpenedAtPresent": true,
+          "updatedAtPresent": true
+        },
+        {
+          "workspace": "A",
+          "workflowId": "057f828f-d4b0-4a9e-8197-3b3677e5890b",
+          "title": "Live acceptance workflow A (existing workspace)",
+          "lifecycle": "active",
+          "modifiedAtPresent": true,
+          "lastOpenedAtPresent": true,
+          "updatedAtPresent": true
+        },
+        {
+          "workspace": "B",
+          "workflowId": "d768c131-4e51-4190-9e97-71f68c83fdca",
+          "title": "Live acceptance workflow B",
+          "lifecycle": "active",
+          "modifiedAtPresent": true,
+          "lastOpenedAtPresent": true,
+          "updatedAtPresent": true
+        }
+      ]
+    },
+    "persistentEvidence": {
+      "productGlobalDirectoryExists": true,
+      "productGlobalFiles": [
+        ".initialized.json",
+        "backups",
+        "global.sqlite",
+        "global.sqlite-shm",
+        "global.sqlite-wal"
+      ],
+      "hostGenerationMatchesStatus": true
+    },
+    "workspaceDirectoryIsolated": {
+      "aWorkflowDirectories": 2,
+      "bWorkflowDirectories": 1,
+      "aDatabaseFilesPresent": true,
+      "bDatabaseFilesPresent": true
+    }
+  }
+}

@@ -15,7 +15,10 @@ export interface TypertOwnedValue<Value> extends Disposable {
  * @param release - non-throwing synchronous release, called at most once.
  * @returns an owned payload disposed after invocation and reply settlement.
  */
-export function typertOwnedValue<Value>(value: Value, release: () => void): TypertOwnedValue<Value> {
+export function typertOwnedValue<Value>(
+  value: Value,
+  release: () => void
+): TypertOwnedValue<Value> {
   let active = true
   return {
     [TYPERT_OWNED_VALUE]: true,
@@ -34,6 +37,10 @@ export function typertOwnedValue<Value>(value: Value, release: () => void): Type
  * @returns whether the result carries invocation cleanup.
  */
 export function isTypertOwnedValue(value: unknown): value is TypertOwnedValue<unknown> {
-  return typeof value === 'object' && value !== null
-    && TYPERT_OWNED_VALUE in value && value[TYPERT_OWNED_VALUE] === true
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    TYPERT_OWNED_VALUE in value &&
+    value[TYPERT_OWNED_VALUE] === true
+  )
 }

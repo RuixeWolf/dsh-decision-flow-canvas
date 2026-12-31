@@ -1,12 +1,12 @@
-import type { ErrorParams, ErrorCode } from './error-codes.js';
-import type { Result } from '../result.js';
+import type { Result } from '../result.js'
+import type { ErrorCode, ErrorParams } from './error-codes.js'
 
 /** JSON primitives only: no objects, arrays, errors, causes or stack traces. */
-export type ErrorParamValue = string | number | boolean | null;
+export type ErrorParamValue = string | number | boolean | null
 
 export interface ErrorDto {
-  readonly code: ErrorCode;
-  readonly params: Readonly<Record<string, ErrorParamValue>>;
+  readonly code: ErrorCode
+  readonly params: Readonly<Record<string, ErrorParamValue>>
 }
 
 /**
@@ -15,33 +15,33 @@ export interface ErrorDto {
  * is never enumerated, serialized to DTOs, localized or logged.
  */
 export class AppError<C extends ErrorCode = ErrorCode> extends Error {
-  readonly code: C;
-  readonly params: ErrorParams<C>;
-  readonly #internalCause: unknown;
+  readonly code: C
+  readonly params: ErrorParams<C>
+  readonly #internalCause: unknown
 
   constructor(code: C, params: ErrorParams<C>, options: { readonly cause?: unknown } = {}) {
-    super(code);
-    this.name = 'AppError';
-    this.code = code;
-    this.params = Object.freeze({ ...params }) as ErrorParams<C>;
-    this.#internalCause = options.cause;
+    super(code)
+    this.name = 'AppError'
+    this.code = code
+    this.params = Object.freeze({ ...params }) as ErrorParams<C>
+    this.#internalCause = options.cause
   }
 
   getInternalCause(): unknown {
-    return this.#internalCause;
+    return this.#internalCause
   }
 
   toJSON(): ErrorDto {
-    return toErrorDto(this);
+    return toErrorDto(this)
   }
 }
 
 export function appError<C extends ErrorCode>(
   code: C,
   params: ErrorParams<C>,
-  cause?: unknown,
+  cause?: unknown
 ): AppError<C> {
-  return new AppError(code, params, cause === undefined ? {} : { cause });
+  return new AppError(code, params, cause === undefined ? {} : { cause })
 }
 
 /** Boundary serializer: strips everything except the stable code and params. */
@@ -49,7 +49,7 @@ export function toErrorDto(error: AppError): ErrorDto {
   return {
     code: error.code,
     params: { ...error.params } as Readonly<Record<string, ErrorParamValue>>,
-  };
+  }
 }
 
-export type AppResult<T> = Result<T, AppError>;
+export type AppResult<T> = Result<T, AppError>

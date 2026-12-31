@@ -25,12 +25,12 @@
 
 以下均在临时目录/临时授权根上运行 `pnpm run check`、`pnpm run build`；Windows 26.8.2 另跑 `pnpm run test:coverage`。具体结果以本节最终复跑输出为准：
 
-| 环境 | Node / pnpm | 执行命令 | 实际结果 |
-|---|---|---|---|
-| Windows x64 | `v26.8.2` / `12.29.0` | `pnpm run check`、`pnpm run build`、`pnpm run test:coverage` | 通过：`43` 个测试文件、`300 passed / 1 skipped (301)`；coverage statements `87.84%`、branches `80.79%`、functions `98.04%`、lines `90.75%`（阈值 85/80/85/85 全部通过）；build 生成 `dist/` |
-| Windows x64 | `v24.22.3`（portable） / `12.29.0` | `pnpm run check`、`pnpm run build` | 通过：`43` 个测试文件、`300 passed / 1 skipped (301)`；typecheck/lint/test 通过；build 成功 |
-| Linux x64（WSL2 Ubuntu） | `v24.22.3` / `12.29.0` | `pnpm install --frozen-lockfile`、`pnpm run check`、`pnpm run build` | 通过：锁文件最新、安装成功；`43` 个测试文件、`300 passed / 1 skipped (301)`；typecheck/lint/test/build 通过 |
-| Linux x64（WSL2 Ubuntu） | `v26.8.2` / `12.29.0` | `pnpm run check`、`pnpm run build` | 通过：`43` 个测试文件、`300 passed / 1 skipped (301)`；typecheck/lint/test/build 通过 |
+| 环境                     | Node / pnpm                        | 执行命令                                                             | 实际结果                                                                                                                                                                                    |
+| ------------------------ | ---------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Windows x64              | `v26.8.2` / `12.29.0`              | `pnpm run check`、`pnpm run build`、`pnpm run test:coverage`         | 通过：`43` 个测试文件、`300 passed / 1 skipped (301)`；coverage statements `87.84%`、branches `80.79%`、functions `98.04%`、lines `90.75%`（阈值 85/80/85/85 全部通过）；build 生成 `dist/` |
+| Windows x64              | `v24.22.3`（portable） / `12.29.0` | `pnpm run check`、`pnpm run build`                                   | 通过：`43` 个测试文件、`300 passed / 1 skipped (301)`；typecheck/lint/test 通过；build 成功                                                                                                 |
+| Linux x64（WSL2 Ubuntu） | `v24.22.3` / `12.29.0`             | `pnpm install --frozen-lockfile`、`pnpm run check`、`pnpm run build` | 通过：锁文件最新、安装成功；`43` 个测试文件、`300 passed / 1 skipped (301)`；typecheck/lint/test/build 通过                                                                                 |
+| Linux x64（WSL2 Ubuntu） | `v26.8.2` / `12.29.0`              | `pnpm run check`、`pnpm run build`                                   | 通过：`43` 个测试文件、`300 passed / 1 skipped (301)`；typecheck/lint/test/build 通过                                                                                                       |
 
 ### Skips 记录
 
@@ -40,13 +40,13 @@
 
 ## 验收追踪
 
-| 任务/验收 | 覆盖类型 | 实际测试/实现证据 | 结果与边界 |
-|---|---|---|---|
-| T1-05 / 1.1–1.5 / AT-13 I（路径、链接、身份、错误码） | 单元 + 临时 FS 集成 | `tests/unit/file-path-policy.test.ts`、`tests/unit/errors.test.ts`、`tests/unit/i18n.test.ts`、`tests/integration/fs/authorized-root.test.ts`、`authorized-root-edges.test.ts`、`safe-file-scan.test.ts`、`long-path.test.ts`、`locked-file.test.ts`、`docs/development/FILE-SAFETY.md` | 本地通过（windowing/平台 skipped 单独记录）；不等于 AT-13 Desktop D |
-| T1-05 / 2.1–2.4（限额、manifest、canonical） | 单元 + FS 集成 | `tests/unit/file-manifest.test.ts`、`file-path-policy.test.ts`、`file-system.test.ts`、`tests/integration/fs/safe-file-scan.test.ts`、`staging-publish.test.ts`、`docs/development/FILE-SAFETY.md`（示例 hash 断言） | 本地通过 |
-| T1-05 / 3.1–3.5 / AT-13 I（staging、发布、快照、占用） | FS 集成 + 锁子进程 | `tests/integration/fs/staging-publish.test.ts`、`snapshot.test.ts`、`locked-file.test.ts`、`operation-file-port.test.ts`、`docs/development/FILE-SAFETY.md` | 本地通过；Windows 真实独占锁通过，Linux 注入映射通过、真实锁 skipped |
-| T1-06 文件部分 / 4.1–4.4 / AT-15 文件 | FS + 临时 SQLite journal | `tests/integration/fs/file-recovery.test.ts`、`recovery-edges.test.ts`、`tests/integration/recovery/operations.test.ts`、`docs/development/FILE-SAFETY.md` 恢复分支表 | 本地通过（临时库/临时根/fake 宿主语义，非 Desktop） |
-| T1-08 / 5.1–5.2 / P1 文件隔离门禁 | 跨 OS/Node 矩阵 + 文档追踪 | 上述套件在 Windows/Linux × Node 24.22.3/26.8.2 运行记录；本报告；`docs/development/DEVELOPER-GUIDE.md` P1 追踪表 | 本地/临时 WSL 矩阵通过；未运行 GitHub Actions 远端 |
+| 任务/验收                                              | 覆盖类型                   | 实际测试/实现证据                                                                                                                                                                                                                                                                       | 结果与边界                                                           |
+| ------------------------------------------------------ | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| T1-05 / 1.1–1.5 / AT-13 I（路径、链接、身份、错误码）  | 单元 + 临时 FS 集成        | `tests/unit/file-path-policy.test.ts`、`tests/unit/errors.test.ts`、`tests/unit/i18n.test.ts`、`tests/integration/fs/authorized-root.test.ts`、`authorized-root-edges.test.ts`、`safe-file-scan.test.ts`、`long-path.test.ts`、`locked-file.test.ts`、`docs/development/FILE-SAFETY.md` | 本地通过（windowing/平台 skipped 单独记录）；不等于 AT-13 Desktop D  |
+| T1-05 / 2.1–2.4（限额、manifest、canonical）           | 单元 + FS 集成             | `tests/unit/file-manifest.test.ts`、`file-path-policy.test.ts`、`file-system.test.ts`、`tests/integration/fs/safe-file-scan.test.ts`、`staging-publish.test.ts`、`docs/development/FILE-SAFETY.md`（示例 hash 断言）                                                                    | 本地通过                                                             |
+| T1-05 / 3.1–3.5 / AT-13 I（staging、发布、快照、占用） | FS 集成 + 锁子进程         | `tests/integration/fs/staging-publish.test.ts`、`snapshot.test.ts`、`locked-file.test.ts`、`operation-file-port.test.ts`、`docs/development/FILE-SAFETY.md`                                                                                                                             | 本地通过；Windows 真实独占锁通过，Linux 注入映射通过、真实锁 skipped |
+| T1-06 文件部分 / 4.1–4.4 / AT-15 文件                  | FS + 临时 SQLite journal   | `tests/integration/fs/file-recovery.test.ts`、`recovery-edges.test.ts`、`tests/integration/recovery/operations.test.ts`、`docs/development/FILE-SAFETY.md` 恢复分支表                                                                                                                   | 本地通过（临时库/临时根/fake 宿主语义，非 Desktop）                  |
+| T1-08 / 5.1–5.2 / P1 文件隔离门禁                      | 跨 OS/Node 矩阵 + 文档追踪 | 上述套件在 Windows/Linux × Node 24.22.3/26.8.2 运行记录；本报告；`docs/development/DEVELOPER-GUIDE.md` P1 追踪表                                                                                                                                                                        | 本地/临时 WSL 矩阵通过；未运行 GitHub Actions 远端                   |
 
 ## 未验证/残余与限制
 

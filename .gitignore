@@ -6,8 +6,12 @@ node_modules/
 *.tsbuildinfo
 *.tgz
 /dist/
+/.dist-*/
 /build/
 /out/
+/lib/
+/.typert-work/
+/.typert-work-*/
 
 # 探针每次构建都会清空并重建 lib/；上游副本 typert-protocol/lib/ 不在此范围
 /probes/runtime/packages/runtime-probe/lib/

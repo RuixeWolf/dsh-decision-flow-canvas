@@ -52,9 +52,7 @@
     "toolCalls": [],
     "toolResults": [],
     "assistantText": "",
-    "turnEnds": [
-      "error"
-    ],
+    "turnEnds": ["error"],
     "scopedInvocationRecorded": true,
     "scopedInvocationCount": 1
   },
@@ -78,9 +76,7 @@
     "toolCalls": [],
     "toolResults": [],
     "assistantText": "SCOPE_TOOL_UNAVAILABLE",
-    "turnEnds": [
-      "completed"
-    ],
+    "turnEnds": ["completed"],
     "scopedInvocationRecorded": false
   },
   "ordinaryAfterPrompt": {

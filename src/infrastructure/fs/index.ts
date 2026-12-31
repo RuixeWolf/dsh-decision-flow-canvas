@@ -1,4 +1,4 @@
-export { mapFileError, type MapFileErrorOptions } from './errors.js';
+export { mapFileError, type MapFileErrorOptions } from './errors.js'
 export {
   DEFAULT_SAFE_FILE_SYSTEM,
   EXCLUSIVE_WRITE_OPEN_FLAGS,
@@ -13,14 +13,14 @@ export {
   type FileSnapshotIdentity,
   type SafeFileHandle,
   type SafeFileSystem,
-} from './file-system.js';
+} from './file-system.js'
 export {
   DEFAULT_FILE_STORE_LIMITS,
   fileLimitError,
   resolveFileStoreLimits,
   validateFileStoreLimits,
   type FileStoreLimits,
-} from './limits.js';
+} from './limits.js'
 export {
   comparePathKeys,
   foldPathSegment,
@@ -34,7 +34,7 @@ export {
   validateStagingId,
   type ParsedRelativePath,
   type RelativePathPolicyOptions,
-} from './path-policy.js';
+} from './path-policy.js'
 export {
   FILE_MANIFEST_SCHEMA_VERSION,
   canonicalManifestJson,
@@ -43,18 +43,14 @@ export {
   normalizeFileManifest,
   type FileManifest,
   type FileManifestEntry,
-} from './manifest.js';
-export {
-  createAuthorizedRoot,
-  isAuthorizedRoot,
-  type AuthorizedRoot,
-} from './authorized-root.js';
+} from './manifest.js'
+export { createAuthorizedRoot, isAuthorizedRoot, type AuthorizedRoot } from './authorized-root.js'
 export {
   STAGING_SIDECAR_SCHEMA_VERSION,
   parseStagingSidecar,
   serializeStagingSidecar,
   type StagingSidecar,
-} from './staging-sidecar.js';
+} from './staging-sidecar.js'
 export {
   SafeFileStore,
   type DestinationVerification,
@@ -65,6 +61,7 @@ export {
   type FileSnapshotResult,
   type PersistedPublishIntent,
   type PublishIntentInput,
+  type PublishedTreeInspection,
   type SafeFileStoreOptions,
   type StagingHandle,
   type StagingOwnership,
@@ -73,16 +70,13 @@ export {
   type StagingRemovalResult,
   type StagingResourceRef,
   type StagingWriteContent,
-} from './safe-file-store.js';
-export { SafeFileStoreOperationFilePort } from './operation-file-port.js';
-export {
-  SafeFileJournal,
-  type SafeFileJournalOptions,
-} from './safe-file-journal.js';
+} from './safe-file-store.js'
+export { SafeFileStoreOperationFilePort } from './operation-file-port.js'
+export { SafeFileJournal, type SafeFileJournalOptions } from './safe-file-journal.js'
 export {
   SafeFileRecovery,
   type FileRecoveryOutcome,
   type FileRecoveryReport,
   type SafeFileRecoveryOptions,
-} from './safe-file-recovery.js';
-export { NodeStagingFilePort } from './staging-file-port.js';
+} from './safe-file-recovery.js'
+export { NodeStagingFilePort } from './staging-file-port.js'

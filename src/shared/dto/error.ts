@@ -1,10 +1,9 @@
-import { z } from 'zod';
-import { ERROR_CODES, validateErrorParams } from '../errors/error-codes.js';
-import type { ErrorDto } from '../errors/error.js';
-import type { AppResult } from '../errors/error.js';
-import { parseBoundaryDto } from './parse.js';
+import { z } from 'zod'
+import { ERROR_CODES, validateErrorParams } from '../errors/error-codes.js'
+import type { AppResult, ErrorDto } from '../errors/error.js'
+import { parseBoundaryDto } from './parse.js'
 
-export const errorCodeSchema = z.enum(ERROR_CODES);
+export const errorCodeSchema = z.enum(ERROR_CODES)
 
 export const errorParamValueSchema = z.union([
   // Path-key diagnostics may expand under Unicode case folding (up to ~3x);
@@ -13,7 +12,7 @@ export const errorParamValueSchema = z.union([
   z.number().finite(),
   z.boolean(),
   z.null(),
-]);
+])
 
 export const errorDtoSchema = z
   .strictObject({
@@ -26,10 +25,10 @@ export const errorDtoSchema = z
         code: 'custom',
         path: ['params'],
         message: 'invalid_error_params',
-      });
+      })
     }
-  });
+  })
 
 export function parseErrorDto(input: unknown): AppResult<ErrorDto> {
-  return parseBoundaryDto(errorDtoSchema, input) as AppResult<ErrorDto>;
+  return parseBoundaryDto(errorDtoSchema, input) as AppResult<ErrorDto>
 }

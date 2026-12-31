@@ -4,9 +4,9 @@
  * @module @deepseek-ai/dsh-typert-protocol/types
  */
 
+import type { ZodType } from 'zod'
 import type { Context, Events } from '@deepseek-ai/cordis'
 import type { Branded } from '@deepseek-ai/dsh-brand'
-import type { ZodType } from 'zod'
 import type { TypertOwnedValue } from './owned-value.ts'
 
 declare const LOOKUP_HOST: unique symbol
@@ -21,10 +21,12 @@ export interface TypertLookup<Host, Wire> {
 }
 
 /** Extract the Host object associated with one lookup declaration. */
-export type TypertLookupHost<Lookup> = Lookup extends TypertLookup<infer Host, infer _Wire> ? Host : never
+export type TypertLookupHost<Lookup> =
+  Lookup extends TypertLookup<infer Host, infer _Wire> ? Host : never
 
 /** Extract the wire identity associated with one lookup declaration. */
-export type TypertLookupWire<Lookup> = Lookup extends TypertLookup<infer _Host, infer Wire> ? Wire : never
+export type TypertLookupWire<Lookup> =
+  Lookup extends TypertLookup<infer _Host, infer Wire> ? Wire : never
 
 /** Type-level association between a scoped Context kind and its wire identity. */
 export interface TypertContext<Wire> {
@@ -32,7 +34,8 @@ export interface TypertContext<Wire> {
 }
 
 /** Extract the wire identity associated with one scoped Context declaration. */
-export type TypertContextWire<ContextType> = ContextType extends TypertContext<infer Wire> ? Wire : never
+export type TypertContextWire<ContextType> =
+  ContextType extends TypertContext<infer Wire> ? Wire : never
 
 /** Merge-extensible Host object lookup declarations. */
 export interface TypertLookupMap {}
@@ -66,7 +69,9 @@ export type TypertResourceKind = Extract<keyof TypertResourceMap, string>
  * @template Args - the argument tuple the readers receive as parameters.
  */
 export type TypertResourceReaders<Args extends readonly unknown[]> = {
-  readonly [Kind in TypertResourceKind]?: (...args: Args) =>
+  readonly [Kind in TypertResourceKind]?: (
+    ...args: Args
+  ) =>
     | TypertResourceId<TypertResourceMap[Kind]>
     | readonly TypertResourceId<TypertResourceMap[Kind]>[]
     | undefined
@@ -81,16 +86,21 @@ export type TypertResourceReader = { read(...args: readonly unknown[]): unknown 
 
 type TypertLookupEntry = TypertLookupMap[keyof TypertLookupMap]
 type TypertWireForHost<Value, Entry> = Entry extends unknown
-  ? Value extends TypertLookupHost<Entry> ? TypertLookupWire<Entry> : never
+  ? Value extends TypertLookupHost<Entry>
+    ? TypertLookupWire<Entry>
+    : never
   : never
 
 /** A method parameter as it arrives on the wire: a lookup's Host object becomes its wire identity. */
-export type RemoteWireValue<Value> = Value extends TypertLookupHost<TypertLookupEntry>
-  ? TypertWireForHost<Value, TypertLookupEntry>
-  : Value
+export type RemoteWireValue<Value> =
+  Value extends TypertLookupHost<TypertLookupEntry>
+    ? TypertWireForHost<Value, TypertLookupEntry>
+    : Value
 
 /** A method's positional parameters as the wire carries them. */
-export type RemoteWireArgs<Args extends unknown[]> = { [Index in keyof Args]: RemoteWireValue<Args[Index]> }
+export type RemoteWireArgs<Args extends unknown[]> = {
+  [Index in keyof Args]: RemoteWireValue<Args[Index]>
+}
 
 /** Merge-extensible direct Remote method signatures generated for consumers. */
 export interface TypertRemoteMap {}
@@ -128,8 +138,7 @@ export type RemoteFailure = {
  * @template T - the Host method's business result.
  */
 export type RemoteResult<T> =
-  | { readonly ok: true; readonly value: T }
-  | { readonly ok: false; readonly error: RemoteFailure }
+  { readonly ok: true; readonly value: T } | { readonly ok: false; readonly error: RemoteFailure }
 
 declare const STREAM_UPLINK: unique symbol
 
@@ -180,11 +189,17 @@ export interface RemoteStreamHandle<Out, In> extends AsyncIterable<Out> {
 /** Merge-extensible scoped Remote method signatures generated for consumers. */
 export interface TypertRemoteScopeMap {}
 
-type TypertEventParameters<Event extends keyof Events> =
-  Events[Event] extends (...args: infer Args) => unknown ? Args : never
+type TypertEventParameters<Event extends keyof Events> = Events[Event] extends (
+  ...args: infer Args
+) => unknown
+  ? Args
+  : never
 
-type TypertEventResult<Event extends keyof Events> =
-  Events[Event] extends (...args: never[]) => infer Result ? Result : never
+type TypertEventResult<Event extends keyof Events> = Events[Event] extends (
+  ...args: never[]
+) => infer Result
+  ? Result
+  : never
 
 type TypertProjectedContextKey = Extract<keyof TypertLookupMap, keyof TypertContextMap>
 
@@ -194,7 +209,9 @@ type TypertProjectedContextSubject = {
 
 type TypertAgentScopedRequest<Request> = Request extends object
   ? 'agent' extends keyof Request
-    ? Exclude<Request['agent'], undefined> extends TypertProjectedContextSubject ? Request : never
+    ? Exclude<Request['agent'], undefined> extends TypertProjectedContextSubject
+      ? Request
+      : never
     : never
   : never
 
@@ -204,15 +221,21 @@ type TypertWaterfallEvent<Event extends keyof Events> =
     : TypertEventParameters<Event> extends [infer Request, infer Next]
       ? Next extends () => TypertEventResult<Event>
         ? TypertEventResult<Event> extends Promise<unknown>
-          ? TypertAgentScopedRequest<Request> extends never ? never : Event
+          ? TypertAgentScopedRequest<Request> extends never
+            ? never
+            : Event
           : never
         : never
       : never
 
 type TypertForwardingMode<Event extends keyof Events> =
   unknown extends ThisParameterType<Events[Event]>
-    ? TypertEventResult<Event> extends void ? 'emit' : never
-    : TypertWaterfallEvent<Event> extends never ? never : 'waterfall'
+    ? TypertEventResult<Event> extends void
+      ? 'emit'
+      : never
+    : TypertWaterfallEvent<Event> extends never
+      ? never
+      : 'waterfall'
 
 /**
  * Cordis event names the Remote Event carrier can preserve without a second
@@ -234,10 +257,10 @@ export type TypertForwardableEventEntry = {
   [Event in keyof Events]: TypertForwardingMode<Event> extends infer Mode
     ? Mode extends 'emit'
       ? {
-        readonly event: Event
-        readonly mode: Mode
-        readonly resources?: TypertResourceReaders<TypertEventParameters<Event>>
-      }
+          readonly event: Event
+          readonly mode: Mode
+          readonly resources?: TypertResourceReaders<TypertEventParameters<Event>>
+        }
       : Mode extends 'waterfall'
         ? { readonly event: Event; readonly mode: Mode }
         : never
@@ -259,14 +282,12 @@ type TypertClientEventRequest<Request> = Request extends object
   ? { [Key in keyof Request]: Key extends 'agent' ? TypertClientAgent<Request[Key]> : Request[Key] }
   : never
 
-type TypertScopedClientEventListener<Event extends TypertRemoteEvent> =
-  Events[Event] extends (request: infer Request, next: infer Next) => infer Result
-    ? (
-      this: Context,
-      request: TypertClientEventRequest<Request>,
-      next: Next,
-    ) => Result
-    : never
+type TypertScopedClientEventListener<Event extends TypertRemoteEvent> = Events[Event] extends (
+  request: infer Request,
+  next: infer Next
+) => infer Result
+  ? (this: Context, request: TypertClientEventRequest<Request>, next: Next) => Result
+  : never
 
 /**
  * Listener derived from one selected Cordis event declaration. Scoped Host
@@ -284,9 +305,11 @@ export type TypertClientEventListener<Event extends TypertRemoteEvent> =
  * @template Namespace - wire namespace before the endpoint slash.
  */
 export type TypertRemoteNamespace<Namespace extends string> = {
-  [Endpoint in keyof TypertRemoteMap as Endpoint extends `${Namespace}/${infer Method}`
-    ? Method
-    : never]: TypertRemoteMap[Endpoint]
+  [
+    Endpoint in keyof TypertRemoteMap as Endpoint extends `${Namespace}/${infer Method}`
+      ? Method
+      : never
+  ]: TypertRemoteMap[Endpoint]
 }
 
 /**
@@ -298,9 +321,11 @@ export type TypertRemoteScopeNamespace<
   Namespace extends string,
   ContextKey extends string = string,
 > = {
-  [Endpoint in keyof TypertRemoteScopeMap as Endpoint extends `${ContextKey}:${Namespace}/${infer Method}`
-    ? Method
-    : never]: TypertRemoteScopeMap[Endpoint]
+  [
+    Endpoint in keyof TypertRemoteScopeMap as Endpoint extends `${ContextKey}:${Namespace}/${infer Method}`
+      ? Method
+      : never
+  ]: TypertRemoteScopeMap[Endpoint]
 }
 
 type TypertRemoteScopeNamespaceKey<
@@ -310,8 +335,10 @@ type TypertRemoteScopeNamespaceKey<
 
 /** Generated scoped Remote namespaces available to one Context kind. */
 export type TypertRemoteScopeApi<ContextKey extends string> = {
-  [Namespace in TypertRemoteScopeNamespaceKey<ContextKey>]:
-  TypertRemoteScopeNamespace<Namespace, ContextKey>
+  [Namespace in TypertRemoteScopeNamespaceKey<ContextKey>]: TypertRemoteScopeNamespace<
+    Namespace,
+    ContextKey
+  >
 }
 
 /** Merge-extensible direct namespace surface generated for Client Remote services. */
@@ -333,32 +360,41 @@ export interface TypertSchema<Output = unknown> {
 }
 
 /** Native byte views reconstructed by a Remote carrier have ordinary ArrayBuffer backing. */
-export type RemoteDecoded<Value> = Value extends Uint8Array ? Uint8Array<ArrayBuffer>
-  : Value extends string | number | boolean | bigint | symbol ? Value
-    : Value extends object ? { [Key in keyof Value]: RemoteDecoded<Value[Key]> } : Value
+export type RemoteDecoded<Value> = Value extends Uint8Array
+  ? Uint8Array<ArrayBuffer>
+  : Value extends string | number | boolean | bigint | symbol
+    ? Value
+    : Value extends object
+      ? { [Key in keyof Value]: RemoteDecoded<Value[Key]> }
+      : Value
 
 /** Codec attached to one invocation parameter or result. */
 export type TypertCodec<Value = unknown> =
-  | TypertRemoteValue<Value> & {
-    readonly mode: 'strict'
-    readonly typeSymbol: string
-    /**
-     * Decode a unary result whose fields require type-specific handling.
-     * @param value - result reconstructed by the RPC carrier.
-     * @returns the validated result, retaining native byte views.
-     */
-    readonly decode?: ((value: unknown) => unknown) | undefined
-    /**
-     * Project typed binary fields into RPC result attachments.
-     * @param value - native unary result.
-     * @param writeBytes - records a byte view at its result-relative path and returns its JSON placeholder.
-     * @returns JSON metadata with untouched JSON subtrees retained.
-     */
-    readonly encode?: ((value: unknown, writeBytes: (bytes: Uint8Array, path: readonly (string | number)[]) => null) => unknown) | undefined
-  }
+  | (TypertRemoteValue<Value> & {
+      readonly mode: 'strict'
+      readonly typeSymbol: string
+      /**
+       * Decode a unary result whose fields require type-specific handling.
+       * @param value - result reconstructed by the RPC carrier.
+       * @returns the validated result, retaining native byte views.
+       */
+      readonly decode?: ((value: unknown) => unknown) | undefined
+      /**
+       * Project typed binary fields into RPC result attachments.
+       * @param value - native unary result.
+       * @param writeBytes - records a byte view at its result-relative path and returns its JSON placeholder.
+       * @returns JSON metadata with untouched JSON subtrees retained.
+       */
+      readonly encode?:
+        | ((
+            value: unknown,
+            writeBytes: (bytes: Uint8Array, path: readonly (string | number)[]) => null
+          ) => unknown)
+        | undefined
+    })
   | {
-    readonly mode: 'src-json'
-  }
+      readonly mode: 'src-json'
+    }
 
 /** One ordered business parameter in a Remote invocation. */
 export interface InvocationParameterDescriptor {
@@ -403,11 +439,11 @@ export interface InvocationDescriptor {
   readonly invocation:
     | { readonly kind: 'direct' }
     | {
-      readonly kind: 'context'
-      readonly context: string
-      readonly wire: string
-      readonly codec: TypertCodec
-    }
+        readonly kind: 'context'
+        readonly context: string
+        readonly wire: string
+        readonly codec: TypertCodec
+      }
   /** Optional consuming-Context projection for one direct lookup parameter. */
   readonly scope?: {
     /** Context kind whose Client adapter supplies the identity. */
@@ -550,9 +586,14 @@ export interface TypertRemoteInputOptions {
 }
 
 /** A direct descriptor; DecodedOutput differs from its parser output only for carrier-reconstructed unary bytes. */
-export type TypertRemoteMethod<Input extends object, Output, Mode extends 'unary' | 'stream' = 'unary', Uplink = never, DecodedOutput = Output> =
-  Omit<InvocationDescriptor, 'mode' | 'invocation' | 'result'>
-  & (Mode extends 'stream' ? { readonly mode: 'stream' } : { readonly mode?: never }) & {
+export type TypertRemoteMethod<
+  Input extends object,
+  Output,
+  Mode extends 'unary' | 'stream' = 'unary',
+  Uplink = never,
+  DecodedOutput = Output,
+> = Omit<InvocationDescriptor, 'mode' | 'invocation' | 'result'> &
+  (Mode extends 'stream' ? { readonly mode: 'stream' } : { readonly mode?: never }) & {
     /** Named invocation selects a direct Service method, not a Context receiver. */
     readonly invocation: { readonly kind: 'direct' }
     /**
@@ -570,28 +611,47 @@ export type TypertRemoteMethod<Input extends object, Output, Mode extends 'unary
      * @param signal - caller-owned invocation lifetime.
      * @returns the carrier-decoded unary result or complete stream handle, including uplink and disposal.
      */
-    invoke(remote: TypertClientRemote, input: Input, signal?: AbortSignal): Mode extends 'stream'
+    invoke(
+      remote: TypertClientRemote,
+      input: Input,
+      signal?: AbortSignal
+    ): Mode extends 'stream'
       ? RemoteStreamHandle<Output, Uplink>
       : Promise<RemoteResult<DecodedOutput>>
   }
 
 /** Ordinary contribution whose method index references its direct invocation descriptors. */
-export interface TypertRemoteInfo<Methods extends Readonly<Record<string,
-  TypertRemoteMethod<object, unknown> | TypertRemoteMethod<object, unknown, 'stream', unknown>
->> = Readonly<Record<string, TypertRemoteMethod<object, unknown> | TypertRemoteMethod<object, unknown, 'stream', unknown>>>>
-  extends TypertRemoteContribution {
+export interface TypertRemoteInfo<
+  Methods extends Readonly<
+    Record<
+      string,
+      TypertRemoteMethod<object, unknown> | TypertRemoteMethod<object, unknown, 'stream', unknown>
+    >
+  > = Readonly<
+    Record<
+      string,
+      TypertRemoteMethod<object, unknown> | TypertRemoteMethod<object, unknown, 'stream', unknown>
+    >
+  >,
+> extends TypertRemoteContribution {
   /** Exact generated keys and types; Context-only receivers are available only through descriptors. */
   readonly methods: Methods
 }
 
 /** Generated Zod factory and optional tool projection for one invocation value. */
-export interface TypertRemoteCodecSpec extends Omit<Extract<TypertCodec, { readonly mode: 'strict' }>, 'create'> {
+export interface TypertRemoteCodecSpec extends Omit<
+  Extract<TypertCodec, { readonly mode: 'strict' }>,
+  'create'
+> {
   /** Materialize the generated Zod schema only when a parser is requested. */
   readonly create: () => ZodType
 }
 
 /** One ordered parameter; omitted wire names resolve to the source parameter name. */
-export interface TypertRemoteParameterSpec extends Omit<InvocationParameterDescriptor, 'wire' | 'codec'> {
+export interface TypertRemoteParameterSpec extends Omit<
+  InvocationParameterDescriptor,
+  'wire' | 'codec'
+> {
   /** Explicit wire alias, notably for a Host lookup identity. */
   readonly wire?: string
   /** Ordinary Remote parser and projection for this parameter. */
@@ -601,7 +661,10 @@ export interface TypertRemoteParameterSpec extends Omit<InvocationParameterDescr
 }
 
 /** Static method facts; endpoint identity and named-call helpers are derived by the runtime factory. */
-export interface TypertRemoteMethodSpec extends Omit<InvocationDescriptor, 'id' | 'namespace' | 'method' | 'parameters' | 'result'> {
+export interface TypertRemoteMethodSpec extends Omit<
+  InvocationDescriptor,
+  'id' | 'namespace' | 'method' | 'parameters' | 'result'
+> {
   /** Ordered Host parameters, including their wire representations. */
   readonly parameters: readonly TypertRemoteParameterSpec[]
   /** Successful unary result or stream item, with optional native-byte handling. */
@@ -633,7 +696,10 @@ export interface TypertClientRemote extends TypertRemoteNamespaceMap {
    * @param listener - receives the Client projection of the Cordis `Events` declaration.
    * @returns disposer owned by the calling fiber.
    */
-  $on<Event extends TypertRemoteEvent>(event: Event, listener: TypertClientEventListener<Event>): () => void
+  $on<Event extends TypertRemoteEvent>(
+    event: Event,
+    listener: TypertClientEventListener<Event>
+  ): () => void
 }
 
 /**
@@ -642,13 +708,17 @@ export interface TypertClientRemote extends TypertRemoteNamespaceMap {
  * @returns the Host object, or `undefined` when unavailable.
  */
 export type TypertLookupResolver<Host = unknown, Wire = unknown> = (
-  id: Wire,
+  id: Wire
 ) => Host | undefined | Promise<Host | undefined>
 
 /** Resource kinds whose identity type is a wire identity; every kind for a type-erased provider. */
 type TypertResourceKindFor<Wire> = unknown extends Wire
   ? TypertResourceKind
-  : { [Kind in TypertResourceKind]: [Wire] extends [TypertResourceId<TypertResourceMap[Kind]>] ? Kind : never }[TypertResourceKind]
+  : {
+      [Kind in TypertResourceKind]: [Wire] extends [TypertResourceId<TypertResourceMap[Kind]>]
+        ? Kind
+        : never
+    }[TypertResourceKind]
 
 /** Runtime provider for one declared Host object lookup. */
 export interface TypertLookupProvider<Host = unknown, Wire = unknown> {
@@ -702,7 +772,7 @@ export interface TypertHostContextAdapter<Wire = unknown> {
 
 /** Composition-owned resolver replacing one Host Context adapter's default lookup policy. */
 export type TypertHostContextResolver<Wire = unknown> = (
-  id: Wire,
+  id: Wire
 ) => Context | undefined | Promise<Context | undefined>
 
 /** Client-side bidirectional Context adapter. */
@@ -791,7 +861,7 @@ export interface TypertLookupRegistry {
     provider: TypertLookupProvider<
       TypertLookupHost<TypertLookupMap[K]>,
       TypertLookupWire<TypertLookupMap[K]>
-    >,
+    >
   ): TypertDisposer
   /**
    * Replace one provider's default resolution policy while this contribution is active.
@@ -805,7 +875,7 @@ export interface TypertLookupRegistry {
     resolver: TypertLookupResolver<
       TypertLookupHost<TypertLookupMap[K]>,
       TypertLookupWire<TypertLookupMap[K]>
-    >,
+    >
   ): TypertDisposer
   /**
    * Look up one provider by runtime key.
@@ -835,7 +905,7 @@ export interface TypertContextRegistry {
    */
   registerHost<K extends StringKeyOf<TypertContextMap>>(
     key: K,
-    adapter: TypertHostContextAdapter<TypertContextWire<TypertContextMap[K]>>,
+    adapter: TypertHostContextAdapter<TypertContextWire<TypertContextMap[K]>>
   ): TypertDisposer
   /**
    * Override one Host Context key's resolution policy for the calling fiber.
@@ -846,7 +916,7 @@ export interface TypertContextRegistry {
    */
   configureHost<K extends StringKeyOf<TypertContextMap>>(
     key: K,
-    resolver: TypertHostContextResolver<TypertContextWire<TypertContextMap[K]>>,
+    resolver: TypertHostContextResolver<TypertContextWire<TypertContextMap[K]>>
   ): TypertDisposer
   /**
    * Register a Client Context adapter.
@@ -856,7 +926,7 @@ export interface TypertContextRegistry {
    */
   registerClient<K extends StringKeyOf<TypertContextMap>>(
     key: K,
-    adapter: TypertClientContextAdapter<TypertContextWire<TypertContextMap[K]>>,
+    adapter: TypertClientContextAdapter<TypertContextWire<TypertContextMap[K]>>
   ): TypertDisposer
   /**
    * Look up a Host Context adapter; a configured resolver keeps the adapter's declaration and `resource`.
@@ -889,18 +959,18 @@ export interface TypertResourceResolveInput {
 /** Default identity extraction for one resource kind; exactly one of `field` and `resolve` is declared. */
 export type TypertResourceDeclaration =
   | {
-    readonly field: string
-    readonly resolve?: never
-  }
+      readonly field: string
+      readonly resolve?: never
+    }
   | {
-    readonly field?: never
-    /**
-     * Called once before lookups resolve. It takes no receiver, so it reads only its
-     * input. Returns one identity, or undefined when absent; throws or returns an
-     * array to reject the call.
-     */
-    resolve(this: void, input: TypertResourceResolveInput): string | undefined
-  }
+      readonly field?: never
+      /**
+       * Called once before lookups resolve. It takes no receiver, so it reads only its
+       * input. Returns one identity, or undefined when absent; throws or returns an
+       * array to reject the call.
+       */
+      resolve(this: void, input: TypertResourceResolveInput): string | undefined
+    }
 
 /** One registered resource kind with its default identity extraction. */
 export type TypertResourceEntry = TypertResourceDeclaration & {

@@ -5,13 +5,13 @@ import {
   readFileSync,
   symlinkSync,
   writeFileSync,
-} from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
-import * as ts from 'typescript';
+} from 'node:fs'
+import { dirname, join, relative, resolve } from 'node:path'
+import * as ts from 'typescript'
 
 export interface CompiledWorkers {
-  readonly compiledRoot: string;
-  readonly entryPath: string;
+  readonly compiledRoot: string
+  readonly entryPath: string
 }
 
 /**
@@ -20,32 +20,32 @@ export interface CompiledWorkers {
  * build or nested Vitest workers.
  */
 export function compileSourceForWorkers(baseTempDir: string): CompiledWorkers {
-  const projectRoot = process.cwd();
-  const compiledRoot = join(baseTempDir, 'compiled-source');
-  mkdirSync(compiledRoot, { recursive: true });
+  const projectRoot = process.cwd()
+  const compiledRoot = join(baseTempDir, 'compiled-source')
+  mkdirSync(compiledRoot, { recursive: true })
   writeFileSync(
     join(compiledRoot, 'package.json'),
     JSON.stringify({ private: true, type: 'module' }),
-    'utf8',
-  );
+    'utf8'
+  )
   symlinkSync(
     join(projectRoot, 'node_modules'),
     join(compiledRoot, 'node_modules'),
-    process.platform === 'win32' ? 'junction' : 'dir',
-  );
-  const sourceRoot = join(projectRoot, 'src');
+    process.platform === 'win32' ? 'junction' : 'dir'
+  )
+  const sourceRoot = join(projectRoot, 'src')
   const visit = (directory: string): void => {
     for (const entry of readdirSync(directory, { withFileTypes: true })) {
-      const fullPath = join(directory, entry.name);
+      const fullPath = join(directory, entry.name)
       if (entry.isDirectory()) {
-        visit(fullPath);
-        continue;
+        visit(fullPath)
+        continue
       }
-      const relativePath = relative(sourceRoot, fullPath).replaceAll('\\', '/');
-      const outputPath = join(compiledRoot, relativePath);
-      mkdirSync(dirname(outputPath), { recursive: true });
+      const relativePath = relative(sourceRoot, fullPath).replaceAll('\\', '/')
+      const outputPath = join(compiledRoot, relativePath)
+      mkdirSync(dirname(outputPath), { recursive: true })
       if (entry.name.endsWith('.ts')) {
-        const source = readFileSync(fullPath, 'utf8');
+        const source = readFileSync(fullPath, 'utf8')
         const result = ts.transpileModule(source, {
           fileName: fullPath,
           compilerOptions: {
@@ -56,16 +56,16 @@ export function compileSourceForWorkers(baseTempDir: string): CompiledWorkers {
             resolveJsonModule: true,
             verbatimModuleSyntax: false,
           },
-        });
-        writeFileSync(outputPath.replace(/\.ts$/, '.js'), result.outputText, 'utf8');
+        })
+        writeFileSync(outputPath.replace(/\.ts$/, '.js'), result.outputText, 'utf8')
       } else if (entry.name.endsWith('.json') || entry.name.endsWith('.sql')) {
-        copyFileSync(fullPath, outputPath);
+        copyFileSync(fullPath, outputPath)
       }
     }
-  };
-  visit(sourceRoot);
+  }
+  visit(sourceRoot)
   return {
     compiledRoot: resolve(compiledRoot),
     entryPath: resolve(join(compiledRoot, 'index.js')),
-  };
+  }
 }

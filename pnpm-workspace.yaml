@@ -1,4 +1,6 @@
 autoInstallPeers: false
+allowBuilds:
+  esbuild: true
 minimumReleaseAgeExclude:
   - '@typescript-eslint/eslint-plugin@8.79.0'
   - '@typescript-eslint/parser@8.79.0'
@@ -11,3 +13,9 @@ minimumReleaseAgeExclude:
   - '@typescript-eslint/utils@8.79.0'
   - '@typescript-eslint/visitor-keys@8.79.0'
   - typescript-eslint@8.79.0
+  - '@deepseek-ai/dsh-brand@0.4.0-rc.2'
+  - '@deepseek-ai/dsh-home-paths@0.4.0-rc.2'
+  - '@deepseek-ai/dsh-typert-generator@0.4.0-rc.2'
+  - '@deepseek-ai/dsh-typert-protocol@0.4.0-rc.2'
+  - '@deepseek-ai/dsh-util-values@0.4.0-rc.2'
+  - '@deepseek-ai/dsh-error@0.4.0-rc.2'

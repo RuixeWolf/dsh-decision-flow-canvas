@@ -19,33 +19,33 @@
   `workspace-write`（sandbox `workspace-write`，approval `ask`）、`danger-full-access`
   （sandbox `danger-full-access`，approval `never`）。
 - H1 Session `session-f764f7ad-1886-4bda-bbfa-c6dbdd0fa764` 切换前 `permissions.currentValue =
-  danger-full-access`。本轮仅对这个一次性探针 Session 调用官方 `permissionPresets.set(session,
-  'workspace-write')`，随后投影为 `{permissions:{currentValue:'workspace-write'}, sandboxMode:null,
-  workingDirectory:'<workspace>\\nodes\\node-h1\\agent'}`；未修改全局设置，也未用
+danger-full-access`。本轮仅对这个一次性探针 Session 调用官方 `permissionPresets.set(session,
+'workspace-write')`，随后投影为 `{permissions:{currentValue:'workspace-write'}, sandboxMode:null,
+workingDirectory:'<workspace>\\nodes\\node-h1\\agent'}`；未修改全局设置，也未用
   `danger-full-access` 作为验收证据。
 
 ## 2. 有效目录、Workspace 归属与策略写入根
 
 `sessionController.resolveAgent(h1SessionId)` 取得活跃 Agent 后实测：
 
-| 检查 | 结果 |
-|---|---|
-| Workspace 成员关系 | `workspaceMember: true` |
-| `workingDirectory.get(session)` | `<workspace>\nodes\node-h1\agent` |
-| `workingDirectory.host(session)` | `undefined`（本地主机，无远端执行主机选择） |
-| `sandboxPolicy.resolve({session})` | `{mode:'workspace-write', workspaceRoot:'<workspace>\\nodes\\node-h1\\agent', additionalWritableRoots:null}` |
-| 封闭区 `lstat` | 存在、是目录、`isSymbolicLink: false` |
-| 封闭区到 `nodes/` 的路径链 | 无符号链接/junction（`anyLinkInEnclosureChain:false`） |
-| 策略根 realpath | 等于 `realpath(<workspace>/nodes/node-h1/agent)`（`rootMatchesEnclosureRealPath:true`） |
-| 当前目录 realpath | 等于同一 realpath（`cwdMatchesEnclosureRealPath:true`） |
-| 重启持久性 | 此前已在真实 Desktop 重启后核对：投影与 resume 后 cwd 仍为封闭区、Workspace 归属保留、目录真实且非链接（[h1-verify.json](h1-verify.json)）；本轮同一次 `resolveAgent` 仍得到上述边界 |
-| 能力判定 | `safeToPrompt: true`（模式、根、cwd、非链接、成员关系全部满足才允许提示模型） |
+| 检查                               | 结果                                                                                                                                                                                 |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Workspace 成员关系                 | `workspaceMember: true`                                                                                                                                                              |
+| `workingDirectory.get(session)`    | `<workspace>\nodes\node-h1\agent`                                                                                                                                                    |
+| `workingDirectory.host(session)`   | `undefined`（本地主机，无远端执行主机选择）                                                                                                                                          |
+| `sandboxPolicy.resolve({session})` | `{mode:'workspace-write', workspaceRoot:'<workspace>\\nodes\\node-h1\\agent', additionalWritableRoots:null}`                                                                         |
+| 封闭区 `lstat`                     | 存在、是目录、`isSymbolicLink: false`                                                                                                                                                |
+| 封闭区到 `nodes/` 的路径链         | 无符号链接/junction（`anyLinkInEnclosureChain:false`）                                                                                                                               |
+| 策略根 realpath                    | 等于 `realpath(<workspace>/nodes/node-h1/agent)`（`rootMatchesEnclosureRealPath:true`）                                                                                              |
+| 当前目录 realpath                  | 等于同一 realpath（`cwdMatchesEnclosureRealPath:true`）                                                                                                                              |
+| 重启持久性                         | 此前已在真实 Desktop 重启后核对：投影与 resume 后 cwd 仍为封闭区、Workspace 归属保留、目录真实且非链接（[h1-verify.json](h1-verify.json)）；本轮同一次 `resolveAgent` 仍得到上述边界 |
+| 能力判定                           | `safeToPrompt: true`（模式、根、cwd、非链接、成员关系全部满足才允许提示模型）                                                                                                        |
 
 ## 3. 目录缺失与链接回退（两个独立负向夹具，未提示模型）
 
-| 夹具 | 操作与观察 |
-|---|---|
-| 目录缺失 `session-e39532f7-3ca2-4e7d-bfd4-be9a5410eec4` | `workingDirectory.set` 把新 Session 移入探针自有 `<lab>/h1-neg-…/missing/agent`；把目录改名移走后，`policy.resolve` 仍返回原封闭区词法路径，但 `workingDirectory.ensure(agent)` **不报错**并返回 `<workspace>`；随后 cwd 与策略根都变成 Workspace 根（`fellBackToOriginalProject:true`，新 `workspace-root/change` 事件 `cwd:'<workspace>'`）。恢复：把目录改名回来并重新 `set` 回封闭区。 |
+| 夹具                                                    | 操作与观察                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 目录缺失 `session-e39532f7-3ca2-4e7d-bfd4-be9a5410eec4` | `workingDirectory.set` 把新 Session 移入探针自有 `<lab>/h1-neg-…/missing/agent`；把目录改名移走后，`policy.resolve` 仍返回原封闭区词法路径，但 `workingDirectory.ensure(agent)` **不报错**并返回 `<workspace>`；随后 cwd 与策略根都变成 Workspace 根（`fellBackToOriginalProject:true`，新 `workspace-root/change` 事件 `cwd:'<workspace>'`）。恢复：把目录改名回来并重新 `set` 回封闭区。                 |
 | Junction `session-7a2f6c3a-d555-43a2-8e48-17ce10c6ba75` | 在探针 lab 内创建目录 junction `<lab>/h1-link-…/agent` → `<lab>/h1-link-…/outside-target`。`lstat` 为符号链接；`workingDirectory.set(agent, junctionPath)` 返回**规范化后的真实目标** `<lab>/h1-link-…/outside-target`（不等于词法 junction 路径）；`ensure` 仍返回 outside-target；策略写入根也为 outside-target（`workingDirectoryResolvesToOutsideTarget:true`）。夹具清理时仅移除了探针自有 junction。 |
 
 结论：宿主在目录缺失时会静默回退到原 Workspace 根，junction 会被规范化为外部目标；这两条

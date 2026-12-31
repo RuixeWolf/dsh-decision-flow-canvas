@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Decision Flow Canvas",
+    "description": "Foundation plugin for Decision Flow Canvas: shows DSH runtime, capability and renderer status in a self-check panel with an empty React Flow compatibility canvas. It creates no workflow nodes, sessions or business data.",
+    "detail": "docs/DETAIL.md"
+  }
+}

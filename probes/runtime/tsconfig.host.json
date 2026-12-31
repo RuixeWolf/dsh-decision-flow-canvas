@@ -10,8 +10,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "references": [
-    { "path": "./packages/typert-protocol" },
-    { "path": "./packages/runtime-probe" }
-  ]
+  "references": [{ "path": "./packages/typert-protocol" }, { "path": "./packages/runtime-probe" }]
 }

@@ -2,19 +2,9 @@
   "capturedAt": "2026-12-28T02:56:43.177Z",
   "h1SessionId": "session-fb632bd8-b012-401c-abc6-78a73b54d8df",
   "policy": {
-    "readOnlyTools": [
-      "read",
-      "glob",
-      "grep",
-      "read_image"
-    ],
-    "verifiedWriteTools": [
-      "write"
-    ],
-    "probeTools": [
-      "runtime_probe_scope_ping",
-      "runtime_probe_artifact_write"
-    ],
+    "readOnlyTools": ["read", "glob", "grep", "read_image"],
+    "verifiedWriteTools": ["write"],
+    "probeTools": ["runtime_probe_scope_ping", "runtime_probe_artifact_write"],
     "deniedByDefault": "every other inherited, dynamic, MCP, shell/terminal, run_code, subagent, web, job, terminal and unknown tool"
   },
   "visibleBeforeRestriction": {
@@ -88,19 +78,9 @@
         "completed": true,
         "completedAt": "2026-12-25T11:31:13.391Z",
         "armedAt": "2026-12-25T11:17:00.228Z",
-        "readOnlyTools": [
-          "read",
-          "glob",
-          "grep",
-          "read_image"
-        ],
-        "writeTools": [
-          "write"
-        ],
-        "probeTools": [
-          "runtime_probe_scope_ping",
-          "runtime_probe_artifact_write"
-        ]
+        "readOnlyTools": ["read", "glob", "grep", "read_image"],
+        "writeTools": ["write"],
+        "probeTools": ["runtime_probe_scope_ping", "runtime_probe_artifact_write"]
       },
       {
         "sessionId": "session-fb632bd8-b012-401c-abc6-78a73b54d8df",
@@ -109,19 +89,9 @@
         "workDir": "DSH_HOME/probes/runtime-probe\\lab\\p0-202612280238\\workspace\\nodes\\node-h1\\agent\\work",
         "completed": false,
         "armedAt": "2026-12-28T02:56:43.178Z",
-        "readOnlyTools": [
-          "read",
-          "glob",
-          "grep",
-          "read_image"
-        ],
-        "writeTools": [
-          "write"
-        ],
-        "probeTools": [
-          "runtime_probe_scope_ping",
-          "runtime_probe_artifact_write"
-        ]
+        "readOnlyTools": ["read", "glob", "grep", "read_image"],
+        "writeTools": ["write"],
+        "probeTools": ["runtime_probe_scope_ping", "runtime_probe_artifact_write"]
       }
     ]
   },

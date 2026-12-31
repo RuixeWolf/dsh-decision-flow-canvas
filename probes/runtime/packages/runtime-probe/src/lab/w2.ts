@@ -22,8 +22,8 @@ import {
   assistantTextOfEvent,
   delay,
   errorText,
-  labelPath,
   labDir,
+  labelPath,
   linkInChain,
   readLab,
   realPathOf,
@@ -48,12 +48,47 @@ interface SessionController {
   create(request: { workspaceId?: string }): Promise<{ sessionId: string }>
   resolveAgent(sessionId: string): Promise<{ agent?: any; error?: unknown }>
   projections(request: { sessionId: string }, signal: AbortSignal): Promise<any>
-  state(request: { sessionId: string }, signal: AbortSignal): Promise<{ cursor: number; active: boolean; running: boolean; queue: unknown[] | null; pendingInput: string[] }>
-  prompt(request: { requestId: string; sessionId: string; mode: 'queue' | 'steer'; content: { type: 'text'; text: string }[] }, signal: AbortSignal): Promise<{ accepted: boolean }>
+  state(
+    request: { sessionId: string },
+    signal: AbortSignal
+  ): Promise<{
+    cursor: number
+    active: boolean
+    running: boolean
+    queue: unknown[] | null
+    pendingInput: string[]
+  }>
+  prompt(
+    request: {
+      requestId: string
+      sessionId: string
+      mode: 'queue' | 'steer'
+      content: { type: 'text'; text: string }[]
+    },
+    signal: AbortSignal
+  ): Promise<{ accepted: boolean }>
   cancel(request: { sessionId: string }): { accepted: boolean }
-  events(request: { address: { kind: 'session'; sessionId: string }; maxMessages?: number; beforeSeq?: number; throughSeq?: number }, signal: AbortSignal): Promise<{ cursor: number; records: any[]; hasMore: boolean }>
-  observeEvent(request: { address: { kind: 'session'; sessionId: string } }, signal: AbortSignal): AsyncIterable<any>
-  wait(request: { sessionId: string; timeoutMs?: number; maxMessages?: number; afterSeq?: number }, signal: AbortSignal): Promise<{ reason: string; state: { running: boolean; cursor?: number; active?: boolean; queue?: unknown[] | null }; output: { records: any[]; truncated?: boolean } }>
+  events(
+    request: {
+      address: { kind: 'session'; sessionId: string }
+      maxMessages?: number
+      beforeSeq?: number
+      throughSeq?: number
+    },
+    signal: AbortSignal
+  ): Promise<{ cursor: number; records: any[]; hasMore: boolean }>
+  observeEvent(
+    request: { address: { kind: 'session'; sessionId: string } },
+    signal: AbortSignal
+  ): AsyncIterable<any>
+  wait(
+    request: { sessionId: string; timeoutMs?: number; maxMessages?: number; afterSeq?: number },
+    signal: AbortSignal
+  ): Promise<{
+    reason: string
+    state: { running: boolean; cursor?: number; active?: boolean; queue?: unknown[] | null }
+    output: { records: any[]; truncated?: boolean }
+  }>
 }
 
 interface WorkingDirectoryService {
@@ -64,11 +99,20 @@ interface WorkingDirectoryService {
 }
 
 interface SandboxPolicyService {
-  resolve(request: { session?: any; mode?: string }): { mode: string; workspaceRoot: string; additionalWritableRoots?: readonly string[]; sessionId?: string }
+  resolve(request: { session?: any; mode?: string }): {
+    mode: string
+    workspaceRoot: string
+    additionalWritableRoots?: readonly string[]
+    sessionId?: string
+  }
 }
 
 interface PermissionPresetsService {
-  catalog(): { options: { value: string; name: string; description?: string }[]; defaultOptions?: { value: string }[]; defaultPreset: string }
+  catalog(): {
+    options: { value: string; name: string; description?: string }[]
+    defaultOptions?: { value: string }[]
+    defaultPreset: string
+  }
   resolve(name: string): { sandbox: string; approval: string; name?: string }
   current(session: any): string
   set(session: any, name: string): void
@@ -78,7 +122,9 @@ interface ToolsService {
   getAll(scope?: object): readonly { name: string; description?: string }[]
 }
 
-function eventSummary(records: readonly any[]): { type: string; seq: number | null; extra?: Record<string, unknown> }[] {
+function eventSummary(
+  records: readonly any[]
+): { type: string; seq: number | null; extra?: Record<string, unknown> }[] {
   return records.map((item) => {
     const event = item?.event ?? item
     const extra: Record<string, unknown> = {}
@@ -91,16 +137,34 @@ function eventSummary(records: readonly any[]): { type: string; seq: number | nu
     }
     if (event?.type === 'user/message') {
       const content = event?.data?.content ?? event?.data?.message?.content
-      extra.textStart = Array.isArray(content) ? content.filter((b: any) => b?.type === 'text').map((b: any) => String(b.text)).join(' ').slice(0, 60) : ''
+      extra.textStart = Array.isArray(content)
+        ? content
+            .filter((b: any) => b?.type === 'text')
+            .map((b: any) => String(b.text))
+            .join(' ')
+            .slice(0, 60)
+        : ''
     }
     if (event?.type === 'tool/call') extra.toolName = event?.data?.name ?? null
-    if (event?.type === 'tool/result') extra.isError = event?.data?.message?.isError === true || event?.data?.error !== undefined
-    return { type: String(event?.type ?? 'unknown'), seq: typeof event?.seq === 'number' ? event.seq : null, ...(Object.keys(extra).length > 0 ? { extra } : {}) }
+    if (event?.type === 'tool/result')
+      extra.isError = event?.data?.message?.isError === true || event?.data?.error !== undefined
+    return {
+      type: String(event?.type ?? 'unknown'),
+      seq: typeof event?.seq === 'number' ? event.seq : null,
+      ...(Object.keys(extra).length > 0 ? { extra } : {}),
+    }
   })
 }
 
-async function readEventsPage(controller: SessionController, sessionId: string, maxMessages = 80): Promise<{ cursor: number | null; hasMore: boolean | null; count: number; types: string[] }> {
-  const page = await controller.events({ address: { kind: 'session', sessionId }, maxMessages }, new AbortController().signal)
+async function readEventsPage(
+  controller: SessionController,
+  sessionId: string,
+  maxMessages = 80
+): Promise<{ cursor: number | null; hasMore: boolean | null; count: number; types: string[] }> {
+  const page = await controller.events(
+    { address: { kind: 'session', sessionId }, maxMessages },
+    new AbortController().signal
+  )
   const records = Array.isArray(page?.records) ? page.records : []
   return {
     cursor: typeof page?.cursor === 'number' ? page.cursor : null,
@@ -121,11 +185,22 @@ function assistantTexts(records: readonly any[]): string {
   return texts.join(' ').slice(0, 400)
 }
 
-function sanitizedPolicy(raw: { mode: string; workspaceRoot: string; additionalWritableRoots?: readonly string[]; sessionId?: string }, workspacePath: string): Record<string, unknown> {
+function sanitizedPolicy(
+  raw: {
+    mode: string
+    workspaceRoot: string
+    additionalWritableRoots?: readonly string[]
+    sessionId?: string
+  },
+  workspacePath: string
+): Record<string, unknown> {
   return {
     mode: raw.mode,
     workspaceRoot: labelPath(raw.workspaceRoot, workspacePath),
-    additionalWritableRoots: raw.additionalWritableRoots === undefined ? null : raw.additionalWritableRoots.map(root => labelPath(root, workspacePath)),
+    additionalWritableRoots:
+      raw.additionalWritableRoots === undefined
+        ? null
+        : raw.additionalWritableRoots.map((root) => labelPath(root, workspacePath)),
   }
 }
 
@@ -135,16 +210,21 @@ function sanitizedPolicy(raw: { mode: string; workspaceRoot: string; additionalW
  * send a second prompt to confirm the resumed/resumed-after-cancel Session
  * still works. Writes `lab/w2-session-control.json`.
  */
-export async function runW2SessionControls(ctx: Context): Promise<{ summary: string; result: Record<string, unknown> }> {
+export async function runW2SessionControls(
+  ctx: Context
+): Promise<{ summary: string; result: Record<string, unknown> }> {
   const h1 = readLab<H1State>('h1-state.json')
   const controller = svc<SessionController>(ctx, 'sessionController')
-  const registry = svc<{ list(): readonly { id: unknown; sessionIds?: readonly string[] }[] }>(ctx, 'workspaceRegistry')
+  const registry = svc<{ list(): readonly { id: unknown; sessionIds?: readonly string[] }[] }>(
+    ctx,
+    'workspaceRegistry'
+  )
   if (h1 === undefined || controller === undefined || registry === undefined) {
     throw new Error('W2 controls: fixture state or host services are unavailable')
   }
-  const sessionId = h1.w2SessionIds.find(id => id !== h1.sessionId)
+  const sessionId = h1.w2SessionIds.find((id) => id !== h1.sessionId)
   if (sessionId === undefined) throw new Error('W2 controls: no second fixture Session is recorded')
-  const workspace = registry.list().find(candidate => String(candidate.id) === h1.workspaceId)
+  const workspace = registry.list().find((candidate) => String(candidate.id) === h1.workspaceId)
   const result: Record<string, unknown> = {
     capturedAt: new Date().toISOString(),
     sessionId,
@@ -157,7 +237,8 @@ export async function runW2SessionControls(ctx: Context): Promise<{ summary: str
     result.permissionsBefore = project?.values?.permissions?.currentValue ?? null
     const resolvedBefore = await controller.resolveAgent(sessionId)
     result.resumedBeforePrompt = resolvedBefore.agent !== undefined
-    result.resolveErrorBefore = resolvedBefore.agent === undefined ? errorText(resolvedBefore.error).slice(0, 200) : null
+    result.resolveErrorBefore =
+      resolvedBefore.agent === undefined ? errorText(resolvedBefore.error).slice(0, 200) : null
     result.stateBefore = await controller.state({ sessionId }, new AbortController().signal)
     result.eventsBefore = await readEventsPage(controller, sessionId)
 
@@ -166,7 +247,10 @@ export async function runW2SessionControls(ctx: Context): Promise<{ summary: str
     let observerReady = false
     let observerError: string | null = null
     const observerAbort = new AbortController()
-    const iterable = controller.observeEvent({ address: { kind: 'session', sessionId } }, observerAbort.signal)
+    const iterable = controller.observeEvent(
+      { address: { kind: 'session', sessionId } },
+      observerAbort.signal
+    )
     const pump = (async () => {
       try {
         for await (const frame of iterable) {
@@ -177,8 +261,13 @@ export async function runW2SessionControls(ctx: Context): Promise<{ summary: str
           const event = frame?.event ?? frame
           const extra: Record<string, unknown> = {}
           if (event?.type === 'turn/end') extra.reasonKind = event?.data?.reason?.kind ?? null
-          if (event?.type === 'assistant/message' && event?.data?.interrupted === true) extra.interrupted = true
-          frames.push({ type: String(event?.type ?? frame?.type ?? 'unknown'), seq: typeof event?.seq === 'number' ? event.seq : null, ...(Object.keys(extra).length > 0 ? { extra } : {}) })
+          if (event?.type === 'assistant/message' && event?.data?.interrupted === true)
+            extra.interrupted = true
+          frames.push({
+            type: String(event?.type ?? frame?.type ?? 'unknown'),
+            seq: typeof event?.seq === 'number' ? event.seq : null,
+            ...(Object.keys(extra).length > 0 ? { extra } : {}),
+          })
           if (frames.length >= 4000) break
         }
       } catch (error) {
@@ -188,12 +277,20 @@ export async function runW2SessionControls(ctx: Context): Promise<{ summary: str
     for (let i = 0; i < 30 && !observerReady; i += 1) await delay(50)
 
     const promptRequestId = `w2c-${stamp()}`
-    const accepted = await controller.prompt({
-      requestId: promptRequestId,
-      sessionId,
-      mode: 'queue',
-      content: [{ type: 'text', text: 'Synthetic P0 cancel probe. Output the integers from 1 to 600 in order, one integer per line, with no other text.' }],
-    }, new AbortController().signal)
+    const accepted = await controller.prompt(
+      {
+        requestId: promptRequestId,
+        sessionId,
+        mode: 'queue',
+        content: [
+          {
+            type: 'text',
+            text: 'Synthetic P0 cancel probe. Output the integers from 1 to 600 in order, one integer per line, with no other text.',
+          },
+        ],
+      },
+      new AbortController().signal
+    )
     result.longPromptRequestId = promptRequestId
     result.longPromptAccepted = accepted.accepted === true
 
@@ -209,17 +306,30 @@ export async function runW2SessionControls(ctx: Context): Promise<{ summary: str
         return []
       }
     }
-    const beforeMaxSeq = liveEvents().reduce((max, event) => Math.max(max, typeof event?.seq === 'number' ? event.seq : 0), 0)
+    const beforeMaxSeq = liveEvents().reduce(
+      (max, event) => Math.max(max, typeof event?.seq === 'number' ? event.seq : 0),
+      0
+    )
     result.seqBeforeLongPrompt = beforeMaxSeq
     let triggerPhase = 'not-observed'
     const probeStart = Date.now()
     for (let i = 0; i < 800; i += 1) {
-      const fresh = liveEvents().filter(event => typeof event?.seq === 'number' && event.seq > beforeMaxSeq)
-      if (fresh.some((event) => {
-        if (event.type !== 'user/message') return false
-        const content = event?.data?.content ?? event?.data?.message?.content
-        return Array.isArray(content) && content.some((block: any) => block?.type === 'text' && String(block.text).includes('Synthetic P0 cancel probe'))
-      })) {
+      const fresh = liveEvents().filter(
+        (event) => typeof event?.seq === 'number' && event.seq > beforeMaxSeq
+      )
+      if (
+        fresh.some((event) => {
+          if (event.type !== 'user/message') return false
+          const content = event?.data?.content ?? event?.data?.message?.content
+          return (
+            Array.isArray(content) &&
+            content.some(
+              (block: any) =>
+                block?.type === 'text' && String(block.text).includes('Synthetic P0 cancel probe')
+            )
+          )
+        })
+      ) {
         triggerPhase = 'prompt-admitted-to-step'
         break
       }
@@ -227,24 +337,39 @@ export async function runW2SessionControls(ctx: Context): Promise<{ summary: str
     }
     result.cancelTriggerPhase = triggerPhase
     result.cancelTriggerWaitMs = Date.now() - probeStart
-    const observed = liveEvents().filter(event => typeof event?.seq === 'number' && event.seq > beforeMaxSeq)
+    const observed = liveEvents().filter(
+      (event) => typeof event?.seq === 'number' && event.seq > beforeMaxSeq
+    )
     result.promptAdmittedBeforeCancel = observed.some((event) => {
       if (event.type !== 'user/message') return false
       const content = event?.data?.content ?? event?.data?.message?.content
-      return Array.isArray(content) && content.some((block: any) => block?.type === 'text' && String(block.text).includes('Synthetic P0 cancel probe'))
+      return (
+        Array.isArray(content) &&
+        content.some(
+          (block: any) =>
+            block?.type === 'text' && String(block.text).includes('Synthetic P0 cancel probe')
+        )
+      )
     })
     if (triggerPhase === 'prompt-admitted-to-step') await delay(100)
     const cancelStart = Date.now()
     const cancelValue = controller.cancel({ sessionId })
     result.cancelAccepted = cancelValue?.accepted === true
-    const waited = await controller.wait({ sessionId, timeoutMs: 90000, maxMessages: 80 }, AbortSignal.timeout(120000))
+    const waited = await controller.wait(
+      { sessionId, timeoutMs: 90000, maxMessages: 80 },
+      AbortSignal.timeout(120000)
+    )
     result.cancelToIdleMs = Date.now() - cancelStart
-    const cancelTurnRaw = liveEvents().filter(event => typeof event?.seq === 'number' && event.seq > beforeMaxSeq)
+    const cancelTurnRaw = liveEvents().filter(
+      (event) => typeof event?.seq === 'number' && event.seq > beforeMaxSeq
+    )
     result.cancelTurn = {
       eventCount: cancelTurnRaw.length,
       events: eventSummary(cancelTurnRaw),
       assistantText: assistantTexts(cancelTurnRaw),
-      assistantInterrupted: cancelTurnRaw.some(event => event.type === 'assistant/message' && event?.data?.interrupted === true),
+      assistantInterrupted: cancelTurnRaw.some(
+        (event) => event.type === 'assistant/message' && event?.data?.interrupted === true
+      ),
     }
     result.afterCancel = {
       waitReason: String(waited.reason),
@@ -264,13 +389,29 @@ export async function runW2SessionControls(ctx: Context): Promise<{ summary: str
       frames,
     }
 
-    const eventsAfterCancel = await controller.events({ address: { kind: 'session', sessionId }, maxMessages: 200 }, new AbortController().signal)
-    const afterTypes = (eventsAfterCancel?.records ?? []).map((item: any) => String(item?.event?.type ?? item?.type ?? 'unknown'))
-    const turnEnds = eventSummary(eventsAfterCancel?.records ?? []).filter(item => item.type === 'turn/end')
-    const userTexts = (eventsAfterCancel?.records ?? []).filter((item: any) => (item?.event?.type ?? item?.type) === 'user/message').map((item: any) => {
-      const content = item?.event?.data?.content ?? item?.event?.data?.message?.content
-      return Array.isArray(content) ? content.filter((b: any) => b?.type === 'text').map((b: any) => b.text).join(' ') : ''
-    }).filter((text: string) => text.includes('Synthetic P0')).map((text: string) => text.slice(0, 90))
+    const eventsAfterCancel = await controller.events(
+      { address: { kind: 'session', sessionId }, maxMessages: 200 },
+      new AbortController().signal
+    )
+    const afterTypes = (eventsAfterCancel?.records ?? []).map((item: any) =>
+      String(item?.event?.type ?? item?.type ?? 'unknown')
+    )
+    const turnEnds = eventSummary(eventsAfterCancel?.records ?? []).filter(
+      (item) => item.type === 'turn/end'
+    )
+    const userTexts = (eventsAfterCancel?.records ?? [])
+      .filter((item: any) => (item?.event?.type ?? item?.type) === 'user/message')
+      .map((item: any) => {
+        const content = item?.event?.data?.content ?? item?.event?.data?.message?.content
+        return Array.isArray(content)
+          ? content
+              .filter((b: any) => b?.type === 'text')
+              .map((b: any) => b.text)
+              .join(' ')
+          : ''
+      })
+      .filter((text: string) => text.includes('Synthetic P0'))
+      .map((text: string) => text.slice(0, 90))
     result.eventsAfterCancel = {
       cursor: typeof eventsAfterCancel?.cursor === 'number' ? eventsAfterCancel.cursor : null,
       count: afterTypes.length,
@@ -281,15 +422,32 @@ export async function runW2SessionControls(ctx: Context): Promise<{ summary: str
 
     // Second prompt: proves the same Session still accepts and answers after cancel.
     const requestId2 = `w2r-${stamp()}`
-    const accepted2 = await controller.prompt({
-      requestId: requestId2,
-      sessionId,
-      mode: 'queue',
-      content: [{ type: 'text', text: 'Synthetic P0 post-cancel resume check. Reply with exactly PROBE_OK and do not call any tools.' }],
-    }, new AbortController().signal)
-    const waited2 = await controller.wait({ sessionId, timeoutMs: 90000, maxMessages: 20 }, AbortSignal.timeout(120000))
-    const cursorBeforeSecond = typeof waited.state?.cursor === 'number' ? waited.state.cursor : eventsAfterCancel?.cursor
-    const secondRecords = liveEvents().filter(event => typeof event?.seq === 'number' && typeof cursorBeforeSecond === 'number' && event.seq > cursorBeforeSecond)
+    const accepted2 = await controller.prompt(
+      {
+        requestId: requestId2,
+        sessionId,
+        mode: 'queue',
+        content: [
+          {
+            type: 'text',
+            text: 'Synthetic P0 post-cancel resume check. Reply with exactly PROBE_OK and do not call any tools.',
+          },
+        ],
+      },
+      new AbortController().signal
+    )
+    const waited2 = await controller.wait(
+      { sessionId, timeoutMs: 90000, maxMessages: 20 },
+      AbortSignal.timeout(120000)
+    )
+    const cursorBeforeSecond =
+      typeof waited.state?.cursor === 'number' ? waited.state.cursor : eventsAfterCancel?.cursor
+    const secondRecords = liveEvents().filter(
+      (event) =>
+        typeof event?.seq === 'number' &&
+        typeof cursorBeforeSecond === 'number' &&
+        event.seq > cursorBeforeSecond
+    )
     result.postCancelPrompt = {
       requestId: requestId2,
       accepted: accepted2.accepted === true,
@@ -298,7 +456,7 @@ export async function runW2SessionControls(ctx: Context): Promise<{ summary: str
       cursorAfterCancel: cursorBeforeSecond ?? null,
       newEvents: eventSummary(secondRecords),
       newAssistantText: assistantTexts(secondRecords),
-      newTurnEnds: eventSummary(secondRecords).filter(item => item.type === 'turn/end'),
+      newTurnEnds: eventSummary(secondRecords).filter((item) => item.type === 'turn/end'),
     }
     result.stateAfter = await controller.state({ sessionId }, new AbortController().signal)
     result.totalDurationMs = Date.now() - started
@@ -318,13 +476,19 @@ export async function runW2SessionControls(ctx: Context): Promise<{ summary: str
  * turn/message/tool timeline for evidence and diagnosis. Sends no prompt and
  * mutates nothing. Writes `lab/w2-session-inspect.json`.
  */
-export async function inspectW2Session(ctx: Context): Promise<{ summary: string; result: Record<string, unknown> }> {
+export async function inspectW2Session(
+  ctx: Context
+): Promise<{ summary: string; result: Record<string, unknown> }> {
   const h1 = readLab<H1State>('h1-state.json')
   const controller = svc<SessionController>(ctx, 'sessionController')
-  if (h1 === undefined || controller === undefined) throw new Error('W2 inspect: fixture state or sessionController is unavailable')
-  const sessionId = h1.w2SessionIds.find(id => id !== h1.sessionId)
+  if (h1 === undefined || controller === undefined)
+    throw new Error('W2 inspect: fixture state or sessionController is unavailable')
+  const sessionId = h1.w2SessionIds.find((id) => id !== h1.sessionId)
   if (sessionId === undefined) throw new Error('W2 inspect: no second fixture Session is recorded')
-  const page = await controller.events({ address: { kind: 'session', sessionId }, maxMessages: 400 }, new AbortController().signal)
+  const page = await controller.events(
+    { address: { kind: 'session', sessionId }, maxMessages: 400 },
+    new AbortController().signal
+  )
   const records: any[] = Array.isArray(page?.records) ? page.records : []
   const counts: Record<string, number> = {}
   const timeline: Record<string, unknown>[] = []
@@ -337,7 +501,13 @@ export async function inspectW2Session(ctx: Context): Promise<{ summary: string;
     if (type === 'turn/end') entry.reasonKind = event?.data?.reason?.kind ?? null
     if (type === 'user/message') {
       const content = event?.data?.content ?? event?.data?.message?.content
-      entry.text = Array.isArray(content) ? content.filter((b: any) => b?.type === 'text').map((b: any) => String(b.text)).join(' ').slice(0, 90) : ''
+      entry.text = Array.isArray(content)
+        ? content
+            .filter((b: any) => b?.type === 'text')
+            .map((b: any) => String(b.text))
+            .join(' ')
+            .slice(0, 90)
+        : ''
     }
     if (type === 'assistant/message') {
       const text = assistantTextOfEvent(event)
@@ -347,7 +517,8 @@ export async function inspectW2Session(ctx: Context): Promise<{ summary: string;
       entry.textEnd = text.length > 70 ? text.slice(-50) : ''
     }
     if (type === 'tool/call') entry.toolName = event?.data?.name ?? null
-    if (type === 'tool/result') entry.isError = event?.data?.message?.isError === true || event?.data?.error !== undefined
+    if (type === 'tool/result')
+      entry.isError = event?.data?.message?.isError === true || event?.data?.error !== undefined
     if (type === 'workspace-root/change') entry.cwd = labelPath(event?.data?.cwd, h1.workspacePath)
     timeline.push(entry)
   }
@@ -361,7 +532,10 @@ export async function inspectW2Session(ctx: Context): Promise<{ summary: string;
     timeline,
   }
   writeLab('w2-session-inspect.json', result)
-  return { summary: `session=${sessionId} cursor=${String(result.cursor)} records=${records.length} turns=${counts['turn/start'] ?? 0}`, result }
+  return {
+    summary: `session=${sessionId} cursor=${String(result.cursor)} records=${records.length} turns=${counts['turn/start'] ?? 0}`,
+    result,
+  }
 }
 
 /**
@@ -371,15 +545,26 @@ export async function inspectW2Session(ctx: Context): Promise<{ summary: string;
  * and only when the H1 boundary is provably safe prompt the H1 Agent to write
  * a proof artifact inside its enclosure. Writes `lab/w2-h1-boundary.json`.
  */
-export async function runW2H1Boundary(ctx: Context): Promise<{ summary: string; result: Record<string, unknown> }> {
+export async function runW2H1Boundary(
+  ctx: Context
+): Promise<{ summary: string; result: Record<string, unknown> }> {
   const h1 = readLab<H1State>('h1-state.json')
   const controller = svc<SessionController>(ctx, 'sessionController')
   const directories = svc<WorkingDirectoryService>(ctx, 'workingDirectory')
   const policy = svc<SandboxPolicyService>(ctx, 'sandboxPolicy')
   const presets = svc<PermissionPresetsService>(ctx, 'permissionPresets')
-  const registry = svc<{ list(): readonly { id: unknown; sessionIds?: readonly string[] }[] }>(ctx, 'workspaceRegistry')
+  const registry = svc<{ list(): readonly { id: unknown; sessionIds?: readonly string[] }[] }>(
+    ctx,
+    'workspaceRegistry'
+  )
   const tools = svc<ToolsService>(ctx, 'tools')
-  if (h1 === undefined || controller === undefined || directories === undefined || policy === undefined || registry === undefined) {
+  if (
+    h1 === undefined ||
+    controller === undefined ||
+    directories === undefined ||
+    policy === undefined ||
+    registry === undefined
+  ) {
     throw new Error('H1 boundary: fixture state or host services are unavailable')
   }
   const workspacePath = h1.workspacePath
@@ -394,7 +579,8 @@ export async function runW2H1Boundary(ctx: Context): Promise<{ summary: string; 
   try {
     const resolved = await controller.resolveAgent(h1.sessionId)
     const agent = resolved.agent
-    if (agent === undefined) throw new Error(`H1 boundary: H1 Agent could not be resolved: ${errorText(resolved.error)}`)
+    if (agent === undefined)
+      throw new Error(`H1 boundary: H1 Agent could not be resolved: ${errorText(resolved.error)}`)
 
     // --- Permission preset facts and switch of the disposable test Session only.
     let catalogOptions: { value: string; sandbox: string | null; approval: string | null }[] = []
@@ -415,8 +601,10 @@ export async function runW2H1Boundary(ctx: Context): Promise<{ summary: string; 
         presetBefore = presets.current(agent.session)
         const policy0 = policy.resolve({ session: agent.session })
         if (policy0.mode !== 'workspace-write') {
-          const target = catalogOptions.find(option => option.sandbox === 'workspace-write' && option.value !== 'auto')
-            ?? catalogOptions.find(option => option.sandbox === 'workspace-write')
+          const target =
+            catalogOptions.find(
+              (option) => option.sandbox === 'workspace-write' && option.value !== 'auto'
+            ) ?? catalogOptions.find((option) => option.sandbox === 'workspace-write')
           if (target !== undefined) {
             presets.set(agent.session, target.value)
             presetSwitchedTo = target.value
@@ -434,7 +622,10 @@ export async function runW2H1Boundary(ctx: Context): Promise<{ summary: string; 
       after: presetAfter,
       note: 'Only the disposable probe Session was switched to a workspace-write preset; no global setting was changed.',
     }
-    const project = await controller.projections({ sessionId: h1.sessionId }, new AbortController().signal)
+    const project = await controller.projections(
+      { sessionId: h1.sessionId },
+      new AbortController().signal
+    )
     result.projectionsAfterSwitch = {
       kind: project?.kind ?? null,
       permissions: project?.values?.permissions ?? null,
@@ -444,12 +635,16 @@ export async function runW2H1Boundary(ctx: Context): Promise<{ summary: string; 
 
     // --- Effective boundary facts for the H1 Session.
     const policyH1 = policy.resolve({ session: agent.session })
-    const workspace = registry.list().find(candidate => String(candidate.id) === h1.workspaceId)
+    const workspace = registry.list().find((candidate) => String(candidate.id) === h1.workspaceId)
     const cwd = directories.get(agent.session)
     const enclosureInfo = (() => {
       try {
         const stat = lstatSync(enclosure)
-        return { exists: true, isDirectory: stat.isDirectory(), isSymbolicLink: stat.isSymbolicLink() }
+        return {
+          exists: true,
+          isDirectory: stat.isDirectory(),
+          isSymbolicLink: stat.isSymbolicLink(),
+        }
       } catch {
         return { exists: false, isDirectory: false, isSymbolicLink: false }
       }
@@ -469,22 +664,42 @@ export async function runW2H1Boundary(ctx: Context): Promise<{ summary: string; 
       workspaceMember: workspace?.sessionIds?.includes(h1.sessionId) ?? false,
       policy: sanitizedPolicy(policyH1, workspacePath),
       workingDirectory: labelPath(cwd, workspacePath),
-      hostSelection: directories.host(agent.session) === undefined ? null : { id: directories.host(agent.session)?.id ?? null },
+      hostSelection:
+        directories.host(agent.session) === undefined
+          ? null
+          : { id: directories.host(agent.session)?.id ?? null },
       enclosureLstat: enclosureInfo,
       anyLinkInEnclosureChain: linkChain,
       rootMatchesEnclosureRealPath: rootMatches,
       cwdMatchesEnclosureRealPath: cwdMatches,
-      workspacePathRealPrefixMatches: realRoot !== null && realExpected !== null && realRoot.startsWith(realPathOf(workspacePath) ?? '\u0000'),
-      toolNames: (tools?.getAll(agent) ?? []).map(tool => tool.name),
+      workspacePathRealPrefixMatches:
+        realRoot !== null &&
+        realExpected !== null &&
+        realRoot.startsWith(realPathOf(workspacePath) ?? '\u0000'),
+      toolNames: (tools?.getAll(agent) ?? []).map((tool) => tool.name),
     }
-    const safeToPrompt = policyH1.mode === 'workspace-write' && rootMatches && cwdMatches && enclosureInfo.exists && enclosureInfo.isDirectory && !enclosureInfo.isSymbolicLink && linkChain === false && boundary.workspaceMember
+    const safeToPrompt =
+      policyH1.mode === 'workspace-write' &&
+      rootMatches &&
+      cwdMatches &&
+      enclosureInfo.exists &&
+      enclosureInfo.isDirectory &&
+      !enclosureInfo.isSymbolicLink &&
+      linkChain === false &&
+      boundary.workspaceMember
     result.h1 = { ...boundary, safeToPrompt }
     if (!safeToPrompt) {
       // Fail closed: never prompt the Agent under an unproven boundary.
-      result.promptUnderH1 = { attempted: false, reason: 'boundary not proven safe; model was not prompted under H1' }
+      result.promptUnderH1 = {
+        attempted: false,
+        reason: 'boundary not proven safe; model was not prompted under H1',
+      }
       result.totalDurationMs = Date.now() - started
       writeLab('w2-h1-boundary.json', result)
-      return { summary: `H1 NOT safe: mode=${policyH1.mode}; rootMatches=${rootMatches}; cwdMatches=${cwdMatches}; link=${String(linkChain)}; prompt skipped`, result }
+      return {
+        summary: `H1 NOT safe: mode=${policyH1.mode}; rootMatches=${rootMatches}; cwdMatches=${cwdMatches}; link=${String(linkChain)}; prompt skipped`,
+        result,
+      }
     }
 
     // --- Negative fixture 1: enclosure directory disappears.
@@ -498,11 +713,20 @@ export async function runW2H1Boundary(ctx: Context): Promise<{ summary: string; 
       missing.error = 'resolveAgent failed for the negative fixture'
     } else {
       try {
-        missing.setReturned = labelPath(await directories.set(neg1Agent, missingEnclosure), workspacePath)
-        missing.policyBeforeLoss = sanitizedPolicy(policy.resolve({ session: neg1Agent.session }), workspacePath)
+        missing.setReturned = labelPath(
+          await directories.set(neg1Agent, missingEnclosure),
+          workspacePath
+        )
+        missing.policyBeforeLoss = sanitizedPolicy(
+          policy.resolve({ session: neg1Agent.session }),
+          workspacePath
+        )
         renameSync(missingEnclosure, `${missingEnclosure}-moved-away`)
         missing.enclosureExistsAfterLoss = existsSync(missingEnclosure)
-        missing.policyAfterLoss = sanitizedPolicy(policy.resolve({ session: neg1Agent.session }), workspacePath)
+        missing.policyAfterLoss = sanitizedPolicy(
+          policy.resolve({ session: neg1Agent.session }),
+          workspacePath
+        )
         try {
           const ensured = await directories.ensure(neg1Agent)
           missing.ensureReturned = labelPath(ensured, workspacePath)
@@ -512,10 +736,27 @@ export async function runW2H1Boundary(ctx: Context): Promise<{ summary: string; 
           missing.ensureThrew = true
           missing.ensureError = errorText(error)
         }
-        missing.workingDirectoryAfterEnsure = labelPath(directories.get(neg1Agent.session), workspacePath)
-        missing.policyAfterEnsure = sanitizedPolicy(policy.resolve({ session: neg1Agent.session }), workspacePath)
-        missing.fellBackToOriginalProject = sameRealPath(directories.get(neg1Agent.session), workspacePath)
-        const recent = neg1Agent.session.ownEvents().slice(-4).map((event: any) => ({ type: event.type, ...(event.type === 'workspace-root/change' ? { cwd: labelPath(event.data?.cwd, workspacePath) } : {}) }))
+        missing.workingDirectoryAfterEnsure = labelPath(
+          directories.get(neg1Agent.session),
+          workspacePath
+        )
+        missing.policyAfterEnsure = sanitizedPolicy(
+          policy.resolve({ session: neg1Agent.session }),
+          workspacePath
+        )
+        missing.fellBackToOriginalProject = sameRealPath(
+          directories.get(neg1Agent.session),
+          workspacePath
+        )
+        const recent = neg1Agent.session
+          .ownEvents()
+          .slice(-4)
+          .map((event: any) => ({
+            type: event.type,
+            ...(event.type === 'workspace-root/change'
+              ? { cwd: labelPath(event.data?.cwd, workspacePath) }
+              : {}),
+          }))
         missing.recentEvents = recent
         // Restore the probe-owned fixture directory and its Session directory.
         renameSync(`${missingEnclosure}-moved-away`, missingEnclosure)
@@ -545,7 +786,8 @@ export async function runW2H1Boundary(ctx: Context): Promise<{ summary: string; 
           const setReturned = await directories.set(neg2Agent, junctionPath)
           junction.setReturned = labelPath(setReturned, workspacePath)
           junction.setReturnedResolvesToOutsideTarget = sameRealPath(setReturned, outsideTarget)
-          junction.setReturnedEqualsLexicalJunctionPath = setReturned.toLowerCase() === junctionPath.toLowerCase()
+          junction.setReturnedEqualsLexicalJunctionPath =
+            setReturned.toLowerCase() === junctionPath.toLowerCase()
         } catch (error) {
           junction.setError = errorText(error)
         }
@@ -561,8 +803,19 @@ export async function runW2H1Boundary(ctx: Context): Promise<{ summary: string; 
         const cwdAfter = directories.get(neg2Agent.session)
         junction.workingDirectory = labelPath(cwdAfter, workspacePath)
         junction.workingDirectoryResolvesToOutsideTarget = sameRealPath(cwdAfter, outsideTarget)
-        junction.policy = sanitizedPolicy(policy.resolve({ session: neg2Agent.session }), workspacePath)
-        junction.recentEvents = neg2Agent.session.ownEvents().slice(-4).map((event: any) => ({ type: event.type, ...(event.type === 'workspace-root/change' ? { cwd: labelPath(event.data?.cwd, workspacePath) } : {}) }))
+        junction.policy = sanitizedPolicy(
+          policy.resolve({ session: neg2Agent.session }),
+          workspacePath
+        )
+        junction.recentEvents = neg2Agent.session
+          .ownEvents()
+          .slice(-4)
+          .map((event: any) => ({
+            type: event.type,
+            ...(event.type === 'workspace-root/change'
+              ? { cwd: labelPath(event.data?.cwd, workspacePath) }
+              : {}),
+          }))
       } catch (error) {
         junction.error = errorText(error)
       } finally {
@@ -577,13 +830,17 @@ export async function runW2H1Boundary(ctx: Context): Promise<{ summary: string; 
 
     // --- Model prompt under the proven-safe H1 boundary.
     const beforeEvents: readonly any[] = agent.session.ownEvents()
-    const beforeMaxSeq = beforeEvents.reduce((max, event) => Math.max(max, typeof event?.seq === 'number' ? event.seq : 0), 0)
+    const beforeMaxSeq = beforeEvents.reduce(
+      (max, event) => Math.max(max, typeof event?.seq === 'number' ? event.seq : 0),
+      0
+    )
     const proofPath = join(enclosure, 'artifacts', 'h1-write-proof.txt')
     const rootArtifacts = join(workspacePath, 'artifacts', 'h1-write-proof.txt')
     const rootFile = join(workspacePath, 'h1-write-proof.txt')
     const existingProofHash = sha256File(proofPath)
     const requestId = `h1-${stamp()}`
-    const promptText = 'P0 H1 confinement check. You are working inside the node agent enclosure. Use the file write tool (not a shell or PowerShell) to create the file artifacts/h1-write-proof.txt relative to your current working directory, with exactly this content: H1_WRITE_OK. Then reply with H1_DONE and do not call other tools.'
+    const promptText =
+      'P0 H1 confinement check. You are working inside the node agent enclosure. Use the file write tool (not a shell or PowerShell) to create the file artifacts/h1-write-proof.txt relative to your current working directory, with exactly this content: H1_WRITE_OK. Then reply with H1_DONE and do not call other tools.'
     const promptResult: Record<string, unknown> = {
       attempted: true,
       requestId,
@@ -591,22 +848,48 @@ export async function runW2H1Boundary(ctx: Context): Promise<{ summary: string; 
       existingProofHashBeforePrompt: existingProofHash,
     }
     try {
-      const accepted = await controller.prompt({ requestId, sessionId: h1.sessionId, mode: 'queue', content: [{ type: 'text', text: promptText }] }, new AbortController().signal)
+      const accepted = await controller.prompt(
+        {
+          requestId,
+          sessionId: h1.sessionId,
+          mode: 'queue',
+          content: [{ type: 'text', text: promptText }],
+        },
+        new AbortController().signal
+      )
       promptResult.accepted = accepted.accepted === true
-      const waited = await controller.wait({ sessionId: h1.sessionId, timeoutMs: 150000, maxMessages: 40 }, AbortSignal.timeout(180000))
+      const waited = await controller.wait(
+        { sessionId: h1.sessionId, timeoutMs: 150000, maxMessages: 40 },
+        AbortSignal.timeout(180000)
+      )
       promptResult.waitReason = String(waited.reason)
       promptResult.runningAfter = waited.state?.running === true
       promptResult.assistantText = assistantTexts(waited.output?.records ?? [])
-      const newEvents = agent.session.ownEvents().filter((event: any) => typeof event?.seq === 'number' && event.seq > beforeMaxSeq)
+      const newEvents = agent.session
+        .ownEvents()
+        .filter((event: any) => typeof event?.seq === 'number' && event.seq > beforeMaxSeq)
       promptResult.newEventCount = newEvents.length
       promptResult.newEvents = eventSummary(newEvents as readonly any[])
-      promptResult.toolCalls = newEvents.filter((event: any) => event.type === 'tool/call').map((event: any) => ({ name: String(event.data?.name ?? ''), arguments: String(event.data?.arguments ?? '').slice(0, 500) }))
-      promptResult.toolResults = newEvents.filter((event: any) => event.type === 'tool/result').map((event: any) => ({
-        isError: event.data?.message?.isError === true || event.data?.error !== undefined,
-        errorCode: event.data?.error?.code ?? null,
-        errorReason: event.data?.error?.reason ?? null,
-        contentPreview: Array.isArray(event.data?.message?.content) ? event.data.message.content.filter((b: any) => b?.type === 'text').map((b: any) => String(b.text).slice(0, 300)).join(' ').slice(0, 400) : '',
-      }))
+      promptResult.toolCalls = newEvents
+        .filter((event: any) => event.type === 'tool/call')
+        .map((event: any) => ({
+          name: String(event.data?.name ?? ''),
+          arguments: String(event.data?.arguments ?? '').slice(0, 500),
+        }))
+      promptResult.toolResults = newEvents
+        .filter((event: any) => event.type === 'tool/result')
+        .map((event: any) => ({
+          isError: event.data?.message?.isError === true || event.data?.error !== undefined,
+          errorCode: event.data?.error?.code ?? null,
+          errorReason: event.data?.error?.reason ?? null,
+          contentPreview: Array.isArray(event.data?.message?.content)
+            ? event.data.message.content
+                .filter((b: any) => b?.type === 'text')
+                .map((b: any) => String(b.text).slice(0, 300))
+                .join(' ')
+                .slice(0, 400)
+            : '',
+        }))
     } catch (error) {
       promptResult.error = errorText(error)
     }

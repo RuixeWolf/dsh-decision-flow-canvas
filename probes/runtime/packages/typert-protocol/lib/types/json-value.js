@@ -5,14 +5,15 @@
  * JavaScript realm pass, so a value from an isolated Client plugin's iframe
  * passes the same checks as one built by the page.
  */
-import { hasPlainPrototype } from '@deepseek-ai/dsh-util-values';
+import { hasPlainPrototype } from '@deepseek-ai/dsh-util-values'
+
 /**
  * Test whether a value crosses JSON transport without coercion or omission.
  * @param value - candidate boundary value.
  * @returns whether the value is losslessly JSON-compatible.
  */
 export function isRemoteJsonValue(value) {
-    return visitJsonValue(value, new Set());
+  return visitJsonValue(value, new Set())
 }
 /**
  * Test whether a value may travel as one uplink item: a lossless JSON value, or
@@ -22,39 +23,31 @@ export function isRemoteJsonValue(value) {
  * @returns whether the item crosses every carrier unchanged.
  */
 export function isRemoteUplinkItem(value) {
-    return value === undefined || isRemoteJsonValue(value);
+  return value === undefined || isRemoteJsonValue(value)
 }
 function visitJsonValue(value, ancestors) {
-    if (value === null || typeof value === 'string' || typeof value === 'boolean')
-        return true;
-    if (typeof value === 'number')
-        return Number.isFinite(value) && !Object.is(value, -0);
-    if (typeof value !== 'object')
-        return false;
-    if (ancestors.has(value) || !hasPlainPrototype(value))
-        return false;
-    ancestors.add(value);
-    try {
-        if (Array.isArray(value)) {
-            if (Reflect.ownKeys(value).length !== value.length + 1)
-                return false;
-            for (let index = 0; index < value.length; index++) {
-                if (!Object.hasOwn(value, index) || !visitJsonValue(value[index], ancestors))
-                    return false;
-            }
-            return true;
-        }
-        for (const key of Reflect.ownKeys(value)) {
-            if (typeof key !== 'string')
-                return false;
-            const descriptor = Object.getOwnPropertyDescriptor(value, key);
-            if (descriptor?.enumerable !== true || !visitJsonValue(Reflect.get(value, key), ancestors))
-                return false;
-        }
-        return true;
+  if (value === null || typeof value === 'string' || typeof value === 'boolean') return true
+  if (typeof value === 'number') return Number.isFinite(value) && !Object.is(value, -0)
+  if (typeof value !== 'object') return false
+  if (ancestors.has(value) || !hasPlainPrototype(value)) return false
+  ancestors.add(value)
+  try {
+    if (Array.isArray(value)) {
+      if (Reflect.ownKeys(value).length !== value.length + 1) return false
+      for (let index = 0; index < value.length; index++) {
+        if (!Object.hasOwn(value, index) || !visitJsonValue(value[index], ancestors)) return false
+      }
+      return true
     }
-    finally {
-        ancestors.delete(value);
+    for (const key of Reflect.ownKeys(value)) {
+      if (typeof key !== 'string') return false
+      const descriptor = Object.getOwnPropertyDescriptor(value, key)
+      if (descriptor?.enumerable !== true || !visitJsonValue(Reflect.get(value, key), ancestors))
+        return false
     }
+    return true
+  } finally {
+    ancestors.delete(value)
+  }
 }
 //# sourceMappingURL=json-value.js.map

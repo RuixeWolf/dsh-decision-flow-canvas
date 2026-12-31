@@ -120,12 +120,12 @@ completed           -> terminal      (无原地转出)
 - 静态边界测试确保 `src/domain/` 与 `src/shared/` 不导入 `node:*`、裸 Node 内建模块或 `@deepseek-ai/*`、Cordis、Electron（共享层只允许依赖 `zod` 与自身；目录为纯 JSON 静态导入，不读文件）；`src/application/` 只依赖自身/领域/共享；`src/infrastructure/` 仅允许 `node:crypto` 且不导入任何 Cordis/DSH/Electron 宿主运行时模块；`src/infrastructure/dsh/` 的 fake 与 skeleton、日志模块不导入任何 `node:*` 模块，不触碰真实宿主或文件。静态检查器用故意违规的 fixture 验证会失败，并在真实源码上通过；根包 `dependencies` 只有 `zod@4.6.6`，无 Cordis/DSH 运行依赖，P1 不创建 `src/plugin/`。
 - 验证命令：`pnpm install --frozen-lockfile`、`pnpm run check`（typecheck + lint + test）、`pnpm run test:coverage`、`pnpm run build`。实际执行记录写在 [docs/development/P1-IMPLEMENTATION-REPORT.md](../../../docs/development/P1-IMPLEMENTATION-REPORT.md)；本机可用 Node 为 v26.8.2，GitHub Actions 的 Node 24.22.3/26.x × Windows/Ubuntu 矩阵在本地未在远端执行，未把工作流定义写成已通过；不使用 Desktop 实机结果作为本变更的通过证据，也不声称 AT-26 完整通过。
 
-| 交付 | 任务 | 验收/测试 |
-|---|---|---|
-| 工程基线、MIT、i18n、CI | T1-01 | 锁文件、typecheck/lint/test、license、双语 key 校验 |
-| 领域模型与 guard | T1-02 | AT-02/03 的 U 部分；AT-17 的 U 部分；决策/门禁场景单测 |
-| HostAdapter/fake/skeleton、日志 | T1-07 | 能力门槛、未知结果不重发、disposer 幂等、日志脱敏 |
-| DTO/能力标志/CI 收尾 | T1-08 | 严格 schema、错误目录、CI 矩阵、静态依赖检查 |
+| 交付                            | 任务  | 验收/测试                                              |
+| ------------------------------- | ----- | ------------------------------------------------------ |
+| 工程基线、MIT、i18n、CI         | T1-01 | 锁文件、typecheck/lint/test、license、双语 key 校验    |
+| 领域模型与 guard                | T1-02 | AT-02/03 的 U 部分；AT-17 的 U 部分；决策/门禁场景单测 |
+| HostAdapter/fake/skeleton、日志 | T1-07 | 能力门槛、未知结果不重发、disposer 幂等、日志脱敏      |
+| DTO/能力标志/CI 收尾            | T1-08 | 严格 schema、错误目录、CI 矩阵、静态依赖检查           |
 
 `AT-26` 在本变更只覆盖非 Desktop 检查（本地包元数据、双语字典、测试/CI、无敏感文件）；完整 Desktop 生命周期必须在后续阶段执行，不把本变更标为 AT-26 全通过。
 

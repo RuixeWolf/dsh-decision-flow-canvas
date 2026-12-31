@@ -150,7 +150,20 @@ export interface ProbeH1VerifyRequest {
 }
 
 /** Closed set of probe-owned lab experiment steps. */
-export type ProbeLabStep = 'w2-session-controls' | 'w2-h1-boundary' | 'w2-session-inspect' | 'w2-scope-tools' | 'w2-scope-inspect' | 'w2-scope-fresh' | 'w3-arm-policy' | 'w3-write-matrix' | 'w3-alias-links' | 'w3-process-sandbox' | 'w3-complete-verify' | 'w3-verify-completed' | 'w5-sqlite'
+export type ProbeLabStep =
+  | 'w2-session-controls'
+  | 'w2-h1-boundary'
+  | 'w2-session-inspect'
+  | 'w2-scope-tools'
+  | 'w2-scope-inspect'
+  | 'w2-scope-fresh'
+  | 'w3-arm-policy'
+  | 'w3-write-matrix'
+  | 'w3-alias-links'
+  | 'w3-process-sandbox'
+  | 'w3-complete-verify'
+  | 'w3-verify-completed'
+  | 'w5-sqlite'
 
 /** Request to run one closed probe lab step. */
 export interface ProbeLabRequest {

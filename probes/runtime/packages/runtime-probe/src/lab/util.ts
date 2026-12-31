@@ -6,7 +6,14 @@
  * Sessions.
  */
 import { createHash } from 'node:crypto'
-import { existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
+import {
+  existsSync,
+  lstatSync,
+  mkdirSync,
+  readFileSync,
+  realpathSync,
+  writeFileSync,
+} from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
@@ -51,7 +58,7 @@ export function svc<T>(ctx: Context, name: string): T | undefined {
 
 /** Delay helper. */
 export function delay(ms: number): Promise<void> {
-  return new Promise(resolve => setTimeout(resolve, ms))
+  return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
 /** Compact error text for lab evidence (never includes credentials). */
@@ -127,13 +134,20 @@ export function linkInChain(path: string, stopAt: string): boolean {
 
 /** New unique probe run stamp (digits only, safe for names). */
 export function stamp(): string {
-  return new Date().toISOString().replace(/[^0-9]/g, '').slice(0, 17)
+  return new Date()
+    .toISOString()
+    .replace(/[^0-9]/g, '')
+    .slice(0, 17)
 }
 
 /** Extract plain text from an assistant/message event data. */
 export function assistantTextOfEvent(event: { type?: string; data?: unknown }): string {
-  const data = event.data as { message?: { content?: { type?: string; text?: string }[] } } | undefined
+  const data = event.data as
+    { message?: { content?: { type?: string; text?: string }[] } } | undefined
   const content = data?.message?.content
   if (!Array.isArray(content)) return ''
-  return content.filter(block => block?.type === 'text' && typeof block.text === 'string').map(block => block.text as string).join(' ')
+  return content
+    .filter((block) => block?.type === 'text' && typeof block.text === 'string')
+    .map((block) => block.text as string)
+    .join(' ')
 }

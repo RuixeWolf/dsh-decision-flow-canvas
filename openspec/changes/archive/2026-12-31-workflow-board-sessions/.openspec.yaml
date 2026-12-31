@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-30
+goal: Deliver the complete user-facing workflow, board, and native Session
+  experience for P2 on top of foundation-plugin-runtime.

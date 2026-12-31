@@ -15,15 +15,15 @@
 
 以下命令均在仓库根目录（`D:\Codes\RuixeWolf\dsh-decision-flow-canvas`）执行；本地 Node 为 `v26.8.2`。
 
-| 命令 | 退出状态 | 实际结果摘要 |
-|---|---|---|
-| `pnpm install --frozen-lockfile` | 0 | 锁文件最新，安装完成；仅根产品包；`probes/runtime/` 关键文件哈希未变 |
-| `pnpm run typecheck` | 0 | `tsc -p tsconfig.json --noEmit` 通过（strict、ESM/NodeNext、源码+测试） |
-| `pnpm run lint` | 0 | `eslint .` 通过，无警告/错误 |
-| `pnpm run test` | 0 | `20` 个测试文件、`159` 个测试全部通过 |
-| `pnpm run test:coverage` | 0 | 以上测试全部通过；v8 覆盖率：statements `97.27%`、branches `95.38%`、functions `96.49%`、lines `99.14%`（高于配置阈值 85/80/85/85；20 个测试文件、159 个测试） |
-| `pnpm run build` | 0 | `tsc -p tsconfig.build.json` 生成 `dist/`（ESM + 声明 + source map），`dist/shared/i18n/zh-CN.json`、`en.json` 已复制；`node -e "import('./dist/index.js')"` 加载成功，导出 194 项，能力报告返回 14 项 |
-| `pnpm ls --depth -1` | 0 | 仅列出 `dsh-decision-flow-canvas@0.1.0`（PRIVATE） |
+| 命令                             | 退出状态 | 实际结果摘要                                                                                                                                                                                           |
+| -------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm install --frozen-lockfile` | 0        | 锁文件最新，安装完成；仅根产品包；`probes/runtime/` 关键文件哈希未变                                                                                                                                   |
+| `pnpm run typecheck`             | 0        | `tsc -p tsconfig.json --noEmit` 通过（strict、ESM/NodeNext、源码+测试）                                                                                                                                |
+| `pnpm run lint`                  | 0        | `eslint .` 通过，无警告/错误                                                                                                                                                                           |
+| `pnpm run test`                  | 0        | `20` 个测试文件、`159` 个测试全部通过                                                                                                                                                                  |
+| `pnpm run test:coverage`         | 0        | 以上测试全部通过；v8 覆盖率：statements `97.27%`、branches `95.38%`、functions `96.49%`、lines `99.14%`（高于配置阈值 85/80/85/85；20 个测试文件、159 个测试）                                         |
+| `pnpm run build`                 | 0        | `tsc -p tsconfig.build.json` 生成 `dist/`（ESM + 声明 + source map），`dist/shared/i18n/zh-CN.json`、`en.json` 已复制；`node -e "import('./dist/index.js')"` 加载成功，导出 194 项，能力报告返回 14 项 |
+| `pnpm ls --depth -1`             | 0        | 仅列出 `dsh-decision-flow-canvas@0.1.0`（PRIVATE）                                                                                                                                                     |
 
 ### 最终执行记录
 
@@ -38,16 +38,16 @@
 
 ## 验收追踪（U 部分与非 Desktop 检查）
 
-| 验收/任务 | 覆盖类型 | 实际执行的测试/文件 | 结果与边界 |
-|---|---|---|---|
-| AT-02（U 部分） | 单元 | `tests/unit/edges.test.ts`：R→A、A⇢B、B⇢C、R→D、B→E；B/C 保留 parent=R 无 R→B/C 实线；D 与 A 无虚线；根复制仅虚线；稳定排序、重复 ID/dangling/self 拒绝、只读与虚拟边输入被忽略 | 通过（仅 U 层；I/D 与 UI 渲染不在本变更） |
-| AT-03（U 部分） | 单元 | `tests/unit/lineage.test.ts`、`candidate-group.test.ts`、`copy-dispatch.test.ts`：跨 workflow/循环/复制上下文不一致/关系不可变；非成员首选拒绝；同一 expectedRevision 竞争仅一个成功；非首选 completed 节点可派发 | 通过（仅 U 层；SQLite 持久化与双窗口实机竞争留给 `foundation-persistence` 等） |
-| AT-17（U 部分） | 单元 | `tests/unit/ids-revision.test.ts`（revision/CAS 过期无部分修改）、`copy-dispatch.test.ts`（活动运行复制被 NODE_BUSY 拒绝）、`fake-adapter.test.ts`（取消接受≠idle、未知运行状态≠idle、subscription disposer 幂等、未知 followup 不自动重发） | 通过（仅 U/替身层；真实并发 I/D 留给后续阶段） |
-| AT-26（非 Desktop 部分） | 静态/单元 | `tests/unit/project-baseline.test.ts`、`i18n.test.ts`、`architecture.test.ts`：根包元数据/锁文件、MIT 与第三方清单、双语目录无重复/缺失且占位符匹配、测试/覆盖率/构建脚本、CI workflow 引用的脚本与文件存在、无 Cordis/DSH 运行依赖、打包文件白名单无敏感路径 | 通过（仅非 Desktop 检查）；完整 Desktop 安装/禁用/启用/升级/重启/卸载与 ZIP 验证未执行 |
-| T1-01 | 工程基线 | 上述基线/i18n/CI 测试；`pnpm install --frozen-lockfile`、`pnpm run check`、`test:coverage`、`build` | 本地 Node 26.8.2 通过；Node 24.22.3 本地未执行、远端 CI 未执行 |
-| T1-02 | 领域模型 | 2.1–2.8 的单元测试：IDs/时钟/revision CAS、阶段/健康/归档/lifecycle、lineage、边、复制/派发、候选组、结构化决策回答、继承只读/失效清单、独立门禁模式与 completed/workflow 锁 | 通过（库级纯函数与单测） |
-| T1-07 | Adapter/日志 | 4.1–4.4：HostAdapter 契约与真实 skeleton、确定性内存 fake、宿主错误映射、allowlist 日志/JSON sink 与哨兵脱敏 | 通过（fake/skeleton 单元层；真实 DSH driver 接线与 Desktop 实机 CAP 重验不在 P1） |
-| T1-08 | DTO/能力/CI 收尾 | `errors.test.ts`、`dto.test.ts`、`capability.test.ts`、`architecture.test.ts`、`project-baseline.test.ts`；CI 工作流定义检查 | 通过（库级静态/单元检查；远端 CI 矩阵未执行） |
+| 验收/任务                | 覆盖类型         | 实际执行的测试/文件                                                                                                                                                                                                                                           | 结果与边界                                                                             |
+| ------------------------ | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| AT-02（U 部分）          | 单元             | `tests/unit/edges.test.ts`：R→A、A⇢B、B⇢C、R→D、B→E；B/C 保留 parent=R 无 R→B/C 实线；D 与 A 无虚线；根复制仅虚线；稳定排序、重复 ID/dangling/self 拒绝、只读与虚拟边输入被忽略                                                                               | 通过（仅 U 层；I/D 与 UI 渲染不在本变更）                                              |
+| AT-03（U 部分）          | 单元             | `tests/unit/lineage.test.ts`、`candidate-group.test.ts`、`copy-dispatch.test.ts`：跨 workflow/循环/复制上下文不一致/关系不可变；非成员首选拒绝；同一 expectedRevision 竞争仅一个成功；非首选 completed 节点可派发                                             | 通过（仅 U 层；SQLite 持久化与双窗口实机竞争留给 `foundation-persistence` 等）         |
+| AT-17（U 部分）          | 单元             | `tests/unit/ids-revision.test.ts`（revision/CAS 过期无部分修改）、`copy-dispatch.test.ts`（活动运行复制被 NODE_BUSY 拒绝）、`fake-adapter.test.ts`（取消接受≠idle、未知运行状态≠idle、subscription disposer 幂等、未知 followup 不自动重发）                  | 通过（仅 U/替身层；真实并发 I/D 留给后续阶段）                                         |
+| AT-26（非 Desktop 部分） | 静态/单元        | `tests/unit/project-baseline.test.ts`、`i18n.test.ts`、`architecture.test.ts`：根包元数据/锁文件、MIT 与第三方清单、双语目录无重复/缺失且占位符匹配、测试/覆盖率/构建脚本、CI workflow 引用的脚本与文件存在、无 Cordis/DSH 运行依赖、打包文件白名单无敏感路径 | 通过（仅非 Desktop 检查）；完整 Desktop 安装/禁用/启用/升级/重启/卸载与 ZIP 验证未执行 |
+| T1-01                    | 工程基线         | 上述基线/i18n/CI 测试；`pnpm install --frozen-lockfile`、`pnpm run check`、`test:coverage`、`build`                                                                                                                                                           | 本地 Node 26.8.2 通过；Node 24.22.3 本地未执行、远端 CI 未执行                         |
+| T1-02                    | 领域模型         | 2.1–2.8 的单元测试：IDs/时钟/revision CAS、阶段/健康/归档/lifecycle、lineage、边、复制/派发、候选组、结构化决策回答、继承只读/失效清单、独立门禁模式与 completed/workflow 锁                                                                                  | 通过（库级纯函数与单测）                                                               |
+| T1-07                    | Adapter/日志     | 4.1–4.4：HostAdapter 契约与真实 skeleton、确定性内存 fake、宿主错误映射、allowlist 日志/JSON sink 与哨兵脱敏                                                                                                                                                  | 通过（fake/skeleton 单元层；真实 DSH driver 接线与 Desktop 实机 CAP 重验不在 P1）      |
+| T1-08                    | DTO/能力/CI 收尾 | `errors.test.ts`、`dto.test.ts`、`capability.test.ts`、`architecture.test.ts`、`project-baseline.test.ts`；CI 工作流定义检查                                                                                                                                  | 通过（库级静态/单元检查；远端 CI 矩阵未执行）                                          |
 
 失败注入与边界测试也实际执行：过期 revision、未知运行状态、脚本化权限拒绝/缺失会话/未知结果/原始异常哨兵、日志 sink 抛错、故意注入违规导入 fixture、重复/缺失/占位符错误的语言目录 fixture、严格 DTO 未知字段/数据库行形状等，均在对应测试中断言按预期失败/被拒。
 

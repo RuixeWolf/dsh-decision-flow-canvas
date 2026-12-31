@@ -7,7 +7,7 @@
  *    React external (supplied by the browser module table).
  */
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build } from 'esbuild'
@@ -33,9 +33,11 @@ if (!existsSync(join(libDir, 'index.js'))) throw new Error('build: tsc did not e
 
 const generator = new WorkspaceTypertGenerator(workspaceRoot)
 const artifacts = generator.generateContributors(['host'])
-const own = artifacts.filter(artifact => artifact.package === manifest.name)
+const own = artifacts.filter((artifact) => artifact.package === manifest.name)
 if (own.length !== 1) {
-  throw new Error(`build: expected one host Typert artifact for ${manifest.name}, got ${own.length}`)
+  throw new Error(
+    `build: expected one host Typert artifact for ${manifest.name}, got ${own.length}`
+  )
 }
 writeWorkspaceArtifacts(workspaceRoot, own)
 for (const file of [

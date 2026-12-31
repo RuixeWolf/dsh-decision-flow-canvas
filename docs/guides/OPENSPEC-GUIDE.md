@@ -79,14 +79,14 @@ Do not start P1 or claim tests passed without evidence. Summarize results for re
 
 ## 3. 每个阶段的通用交互
 
-| 步骤 | 用户给 DSH 的要求 |
-|---|---|
-| Explore | 阅读现有 specs/设计，找宿主能力和现存实现差距，列阻断与范围 |
-| Propose | 为当前 change 写 proposal（目的、范围、关联 Q/FR、非目标）、design（API、迁移、安全、失败方案）、delta specs、tasks（T/AT IDs） |
-| Review | 审阅是否符合用户确认的 23 项决策；只对确实新增/变更的需求提问 |
-| Apply | 仅实现已确认 change，按任务依赖小步推进，执行验证并更新清单 |
-| Verify | 核对 delta specs、代码、测试及实机证据；说明未测和限制 |
-| Sync/archive | 接受后把 delta specs 合并至 canonical specs，按实际 OpenSpec CLI/命令归档，保留 git diff/commit |
+| 步骤         | 用户给 DSH 的要求                                                                                                               |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| Explore      | 阅读现有 specs/设计，找宿主能力和现存实现差距，列阻断与范围                                                                     |
+| Propose      | 为当前 change 写 proposal（目的、范围、关联 Q/FR、非目标）、design（API、迁移、安全、失败方案）、delta specs、tasks（T/AT IDs） |
+| Review       | 审阅是否符合用户确认的 23 项决策；只对确实新增/变更的需求提问                                                                   |
+| Apply        | 仅实现已确认 change，按任务依赖小步推进，执行验证并更新清单                                                                     |
+| Verify       | 核对 delta specs、代码、测试及实机证据；说明未测和限制                                                                          |
+| Sync/archive | 接受后把 delta specs 合并至 canonical specs，按实际 OpenSpec CLI/命令归档，保留 git diff/commit                                 |
 
 例如当前版本有相应命令时可用 `/opsx:propose`、`/opsx:apply`、`/opsx:sync`、`/opsx:archive`，但仅当 Desktop 实际加载了这些命令；否则自然语言与 CLI 即可。CLI 检查方式示例（先看 help）：
 
@@ -106,15 +106,18 @@ openspec archive --help
 ## ADDED Requirements
 
 ### Requirement: Distinct dispatch and copy relationships
+
 The system SHALL preserve parentNodeId and sourceNodeId independently.
 
 #### Scenario: Copy a directly dispatched node
+
 - **WHEN** the user copies node A, whose parent is R
 - **THEN** the new node B SHALL retain R as parentNodeId and record A as sourceNodeId
 - **AND** the board SHALL render A→B as a dashed edge
 - **AND** the board SHALL NOT render R→B as a solid edge
 
 #### Scenario: Dispatch a child of a copy
+
 - **WHEN** completed node B is selected to dispatch a child C
 - **THEN** C SHALL store B as parentNodeId with empty sourceNodeId
 - **AND** the board SHALL render B→C as a solid edge

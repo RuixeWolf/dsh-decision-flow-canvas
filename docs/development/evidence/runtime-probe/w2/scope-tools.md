@@ -16,7 +16,7 @@
 - 指定集合持久化在探针自有 `lab/scope-state.json`；探针服务加载和 `agent/created` 事件时，
   对指定 Session ID 的活跃 Agent 通过其自身作用域安装贡献：
   `agent.ctx.tools.register(tool)` 与 `agent.ctx.systemPrompt.section({name:'runtime-probe:scope-guidance',
-  order:9910, text:'RUNTIME_PROBE_SCOPE_GUIDANCE_V1…'})`。不使用全局注册。
+order:9910, text:'RUNTIME_PROBE_SCOPE_GUIDANCE_V1…'})`。不使用全局注册。
 - 工具 `runtime_probe_scope_ping` 的输入/输出均为闭合 schema；输入只有可选 `note: string`，
   输出 `{pong, sessionId, scope:'designated-runtime-probe', note}`；每次执行把
   `{at, sessionId, note, callId}` 追加到探针自有 `lab/scope-invocations.json`。
@@ -76,7 +76,7 @@
   `session-a0ef9154-e122-4a7c-b324-7a5a46673616`；`resolveAgent` 后 `designate` → 当前 manager
   立即在活跃 Agent 作用域注册。
 - 注册的原始参数 schema：`{type:'object', additionalProperties:false, properties:{note:{type:'string',
-  description:'Synthetic note echoed in the result.'}}}`（无 `required:false`）。
+description:'Synthetic note echoed in the result.'}}}`（无 `required:false`）。
 - 装配：59 个工具，探针工具索引 24；guidance section 存在且含标记；普通 W2 Session 仍为 58 个
   工具且不含探针工具/指引（见 [scope-inspect.json](scope-inspect.json) ordinary 项）。
 - 模型提示：`accepted:true`，`wait idle`；`tool/call` `runtime_probe_scope_ping` `{"note":"FRESH_OK"}`；

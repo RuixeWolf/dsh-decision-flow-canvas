@@ -1,22 +1,22 @@
-import { appError, type AppResult } from '../shared/errors/index.js';
-import type { NodeId } from '../shared/ids.js';
-import { err, ok } from '../shared/result.js';
-import type { EdgeKind } from '../shared/vocabulary.js';
-import type { NodeLineageRecord } from './lineage.js';
+import { appError, type AppResult } from '../shared/errors/index.js'
+import type { NodeId } from '../shared/ids.js'
+import { err, ok } from '../shared/result.js'
+import type { EdgeKind } from '../shared/vocabulary.js'
+import type { NodeLineageRecord } from './lineage.js'
 
 export interface DerivedEdge {
-  readonly id: string;
-  readonly from: NodeId;
-  readonly to: NodeId;
-  readonly kind: EdgeKind;
+  readonly id: string
+  readonly from: NodeId
+  readonly to: NodeId
+  readonly kind: EdgeKind
 }
 
-export type EdgeSourceNode = Pick<NodeLineageRecord, 'id' | 'parentNodeId' | 'sourceNodeId'>;
+export type EdgeSourceNode = Pick<NodeLineageRecord, 'id' | 'parentNodeId' | 'sourceNodeId'>
 
 function compareText(left: string, right: string): number {
-  if (left < right) return -1;
-  if (left > right) return 1;
-  return 0;
+  if (left < right) return -1
+  if (left > right) return 1
+  return 0
 }
 
 /**
@@ -26,23 +26,23 @@ function compareText(left: string, right: string): number {
  * copy source. Output is frozen and deterministically sorted.
  */
 export function deriveEdges(nodes: readonly EdgeSourceNode[]): AppResult<readonly DerivedEdge[]> {
-  const knownIds = new Set<NodeId>();
+  const knownIds = new Set<NodeId>()
   for (const node of nodes) {
     if (knownIds.has(node.id)) {
-      return err(appError('LINEAGE_INVALID', { reason: 'duplicate_node_id' }));
+      return err(appError('LINEAGE_INVALID', { reason: 'duplicate_node_id' }))
     }
-    knownIds.add(node.id);
+    knownIds.add(node.id)
   }
 
-  const edges: DerivedEdge[] = [];
+  const edges: DerivedEdge[] = []
   for (const node of nodes) {
     for (const reference of [node.parentNodeId, node.sourceNodeId]) {
-      if (reference === null) continue;
+      if (reference === null) continue
       if (reference === node.id) {
-        return err(appError('LINEAGE_INVALID', { reason: 'self_reference' }));
+        return err(appError('LINEAGE_INVALID', { reason: 'self_reference' }))
       }
       if (!knownIds.has(reference)) {
-        return err(appError('LINEAGE_INVALID', { reason: 'dangling_reference' }));
+        return err(appError('LINEAGE_INVALID', { reason: 'dangling_reference' }))
       }
     }
     if (node.sourceNodeId !== null) {
@@ -51,14 +51,14 @@ export function deriveEdges(nodes: readonly EdgeSourceNode[]): AppResult<readonl
         from: node.sourceNodeId,
         to: node.id,
         kind: 'dashed',
-      });
+      })
     } else if (node.parentNodeId !== null) {
       edges.push({
         id: `solid:${node.parentNodeId}->${node.id}`,
         from: node.parentNodeId,
         to: node.id,
         kind: 'solid',
-      });
+      })
     }
   }
 
@@ -66,7 +66,7 @@ export function deriveEdges(nodes: readonly EdgeSourceNode[]): AppResult<readonl
     (left, right) =>
       compareText(left.from, right.from) ||
       compareText(left.to, right.to) ||
-      compareText(left.kind, right.kind),
-  );
-  return ok(Object.freeze(edges.map((edge) => Object.freeze(edge))));
+      compareText(left.kind, right.kind)
+  )
+  return ok(Object.freeze(edges.map((edge) => Object.freeze(edge))))
 }

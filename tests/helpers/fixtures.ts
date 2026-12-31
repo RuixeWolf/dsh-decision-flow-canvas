@@ -1,4 +1,4 @@
-import type { Clock } from '../../src/application/ports/clock.js';
+import type { Clock } from '../../src/application/ports/clock.js'
 import {
   createCandidateGroup,
   createDecision,
@@ -6,9 +6,9 @@ import {
   type CreateCandidateGroupInput,
   type CreateDecisionInput,
   type DecisionRecord,
-} from '../../src/domain/index.js';
-import type { CandidateGroupRef, NodeLineageRecord } from '../../src/domain/lineage.js';
-import type { AppResult } from '../../src/shared/errors/index.js';
+} from '../../src/domain/index.js'
+import type { CandidateGroupRef, NodeLineageRecord } from '../../src/domain/lineage.js'
+import type { AppResult } from '../../src/shared/errors/index.js'
 import type {
   CandidateGroupId,
   DecisionBatchId,
@@ -23,13 +23,13 @@ import type {
   SnapshotId,
   StageId,
   WorkflowId,
-} from '../../src/shared/ids.js';
+} from '../../src/shared/ids.js'
 
-export const FIXED_TIMESTAMP = '2026-12-29T03:19:28.910Z' as IsoTimestamp;
+export const FIXED_TIMESTAMP = '2026-12-29T03:19:28.910Z' as IsoTimestamp
 
 /** Deterministic valid UUIDv4-shaped value for test fixtures. */
 export function testUuid(n: number): string {
-  return `00000000-0000-4000-8000-${n.toString(16).padStart(12, '0')}`;
+  return `00000000-0000-4000-8000-${n.toString(16).padStart(12, '0')}`
 }
 
 export const testId = {
@@ -44,33 +44,35 @@ export const testId = {
   manifest: (n: number): ManifestId => testUuid(n) as ManifestId,
   handoff: (n: number): HandoffId => testUuid(n) as HandoffId,
   batch: (n: number): DecisionBatchId => testUuid(n) as DecisionBatchId,
-};
+}
 
 export function unwrap<T>(result: AppResult<T>): T {
   if (!result.ok) {
-    throw new Error(`expected ok but got ${result.error.code}: ${JSON.stringify(result.error.params)}`);
+    throw new Error(
+      `expected ok but got ${result.error.code}: ${JSON.stringify(result.error.params)}`
+    )
   }
-  return result.value;
+  return result.value
 }
 
 export function deepFreeze<T>(value: T): T {
   if (value !== null && typeof value === 'object' && !Object.isFrozen(value)) {
-    Object.freeze(value);
+    Object.freeze(value)
     for (const key of Reflect.ownKeys(value)) {
-      const child = (value as Record<PropertyKey, unknown>)[key];
-      if (child !== null && typeof child === 'object') deepFreeze(child);
+      const child = (value as Record<PropertyKey, unknown>)[key]
+      if (child !== null && typeof child === 'object') deepFreeze(child)
     }
   }
-  return value;
+  return value
 }
 
 export function fixedClock(at: IsoTimestamp = FIXED_TIMESTAMP): Clock {
-  return { now: () => at };
+  return { now: () => at }
 }
 
 export function lineageNode(
   n: number,
-  overrides: Partial<Omit<NodeLineageRecord, 'id'>> = {},
+  overrides: Partial<Omit<NodeLineageRecord, 'id'>> = {}
 ): NodeLineageRecord {
   return {
     id: testId.node(n),
@@ -81,12 +83,12 @@ export function lineageNode(
     stageId: null,
     nativeSessionId: `session-${n}` as NativeSessionId,
     ...overrides,
-  };
+  }
 }
 
 export function groupRef(
   n: number,
-  overrides: Partial<Omit<CandidateGroupRef, 'id'>> = {},
+  overrides: Partial<Omit<CandidateGroupRef, 'id'>> = {}
 ): CandidateGroupRef {
   return {
     id: testId.group(n),
@@ -94,11 +96,11 @@ export function groupRef(
     parentNodeId: null,
     stageId: null,
     ...overrides,
-  };
+  }
 }
 
 export function makeCandidateGroup(
-  overrides: Partial<CreateCandidateGroupInput> = {},
+  overrides: Partial<CreateCandidateGroupInput> = {}
 ): CandidateGroup {
   return unwrap(
     createCandidateGroup({
@@ -108,8 +110,8 @@ export function makeCandidateGroup(
       stageId: null,
       taskTitle: 'Task',
       ...overrides,
-    }),
-  );
+    })
+  )
 }
 
 export function makeDecision(overrides: Partial<CreateDecisionInput> = {}): DecisionRecord {
@@ -126,5 +128,5 @@ export function makeDecision(overrides: Partial<CreateDecisionInput> = {}): Deci
     recommendedOptionId: testId.option(1),
     allowCustom: true,
     ...overrides,
-  });
+  })
 }

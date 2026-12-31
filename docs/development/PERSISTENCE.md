@@ -25,25 +25,25 @@
 
 ### 3.1 全局库 `001_init`
 
-| 表 | 关键列与约束 |
-|---|---|
-| `schema_migrations` | `version` PK、`name`、`checksum`（SHA-256）、`applied_at` |
-| `workflow_index` | `workflow_id` PK、`workspace_id`、`root_path` UNIQUE、`path_key` UNIQUE、`label_cache`、`lifecycle_cache`（`active/completed` 或 NULL）、`last_opened_at`、`updated_at`；仅作可重建定位/缓存，不改 Workflow 权威数据 |
-| `session_bindings` | `native_session_id` PK、`workflow_id`、`node_id`、`operation_id`、`state`（`reserved/committed`）、`revision`（CAS）、`created_at`、`updated_at`、UNIQUE(`workflow_id`,`node_id`) |
-| `binding_registry_state` | 单行 `id=1`，`complete`（0/1）、`missing_roots`、`updated_at`；新建全局库初始为 `complete=0`，显式 bootstrap/rebuild 覆盖全部已知授权根后才置为完整；不完整时拒绝新绑定 |
+| 表                       | 关键列与约束                                                                                                                                                                                                         |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `schema_migrations`      | `version` PK、`name`、`checksum`（SHA-256）、`applied_at`                                                                                                                                                            |
+| `workflow_index`         | `workflow_id` PK、`workspace_id`、`root_path` UNIQUE、`path_key` UNIQUE、`label_cache`、`lifecycle_cache`（`active/completed` 或 NULL）、`last_opened_at`、`updated_at`；仅作可重建定位/缓存，不改 Workflow 权威数据 |
+| `session_bindings`       | `native_session_id` PK、`workflow_id`、`node_id`、`operation_id`、`state`（`reserved/committed`）、`revision`（CAS）、`created_at`、`updated_at`、UNIQUE(`workflow_id`,`node_id`)                                    |
+| `binding_registry_state` | 单行 `id=1`，`complete`（0/1）、`missing_roots`、`updated_at`；新建全局库初始为 `complete=0`，显式 bootstrap/rebuild 覆盖全部已知授权根后才置为完整；不完整时拒绝新绑定                                              |
 
 ### 3.2 Workflow 库 `001_core` + `002_integrity`
 
-| 表 | 关键列与约束 |
-|---|---|
-| `schema_migrations` | 同上 |
-| `workflows` | `id` PK、`workspace_id`、`title`、`description`、`template_snapshot_json`、`implementation_mode`/`acceptance_mode`（`manual/automatic`）、`lifecycle`（`active/completed`）、`archived_at`、`revision`、时间戳 |
-| `stages` | `id` PK、`workflow_id`、`name`、`order_index`、`goal`、`suggested_task`、`constraints_json`；UNIQUE(`workflow_id`,`id`) |
-| `candidate_groups` | `id` PK、`workflow_id`、`parent_node_id`、`stage_id`、`task_title`、`preferred_node_id`、`revision`、时间戳；UNIQUE(`workflow_id`,`id`)；复合外键指向同 Workflow 的 parent node 与 stage |
-| `nodes` | `id` PK、`workflow_id`、`group_id`、`stage_id`、`parent_node_id`、`source_node_id`、`native_session_id`、`native_fork_ref_json`、`title`、`goal`、`constraints_json`、`copy_mode`（`root/dispatch/compact/native_fork`）、`phase`、`health`、`archived_at`、`revision`、`resume_phase`、`failed_from`、实施/验收模式覆盖、时间戳；复合外键 `(workflow_id,parent_node_id)`、`(workflow_id,source_node_id)`、`(workflow_id,group_id)`、`(workflow_id,stage_id)`；`CHECK` 拒绝 parent/source 指向自身 |
-| `snapshots` | `id` PK、`node_id`、`type`（`copy/inheritance/completed/checkpoint`）、`node_revision`、`payload_json`、`hash`（SHA-256 hex）、`created_at`；只追加 |
-| `operations` | `id` PK、`idempotency_key` UNIQUE、`kind`、`workflow_id`、`node_id`、`state`（`pending/in_progress/succeeded/failed/recovery_required`）、`revision`、`request_digest`、`payload_json`、`result_json`、`owned_resources_json`、`native_ref`、`last_error_code`、`last_error_json`、时间戳 |
-| `audit_events` | `id` PK、`workflow_id`、`node_id`、`operation_id`、`actor`、`action`、`before_ref`、`after_ref`、`details_json`、`timestamp`；只追加 |
+| 表                  | 关键列与约束                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `schema_migrations` | 同上                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `workflows`         | `id` PK、`workspace_id`、`title`、`description`、`template_snapshot_json`、`implementation_mode`/`acceptance_mode`（`manual/automatic`）、`lifecycle`（`active/completed`）、`archived_at`、`revision`、时间戳                                                                                                                                                                                                                                                                                     |
+| `stages`            | `id` PK、`workflow_id`、`name`、`order_index`、`goal`、`suggested_task`、`constraints_json`；UNIQUE(`workflow_id`,`id`)                                                                                                                                                                                                                                                                                                                                                                            |
+| `candidate_groups`  | `id` PK、`workflow_id`、`parent_node_id`、`stage_id`、`task_title`、`preferred_node_id`、`revision`、时间戳；UNIQUE(`workflow_id`,`id`)；复合外键指向同 Workflow 的 parent node 与 stage                                                                                                                                                                                                                                                                                                           |
+| `nodes`             | `id` PK、`workflow_id`、`group_id`、`stage_id`、`parent_node_id`、`source_node_id`、`native_session_id`、`native_fork_ref_json`、`title`、`goal`、`constraints_json`、`copy_mode`（`root/dispatch/compact/native_fork`）、`phase`、`health`、`archived_at`、`revision`、`resume_phase`、`failed_from`、实施/验收模式覆盖、时间戳；复合外键 `(workflow_id,parent_node_id)`、`(workflow_id,source_node_id)`、`(workflow_id,group_id)`、`(workflow_id,stage_id)`；`CHECK` 拒绝 parent/source 指向自身 |
+| `snapshots`         | `id` PK、`node_id`、`type`（`copy/inheritance/completed/checkpoint`）、`node_revision`、`payload_json`、`hash`（SHA-256 hex）、`created_at`；只追加                                                                                                                                                                                                                                                                                                                                                |
+| `operations`        | `id` PK、`idempotency_key` UNIQUE、`kind`、`workflow_id`、`node_id`、`state`（`pending/in_progress/succeeded/failed/recovery_required`）、`revision`、`request_digest`、`payload_json`、`result_json`、`owned_resources_json`、`native_ref`、`last_error_code`、`last_error_json`、时间戳                                                                                                                                                                                                          |
+| `audit_events`      | `id` PK、`workflow_id`、`node_id`、`operation_id`、`actor`、`action`、`before_ref`、`after_ref`、`details_json`、`timestamp`；只追加                                                                                                                                                                                                                                                                                                                                                               |
 
 `002_integrity` 的触发器与索引：
 
@@ -64,20 +64,20 @@ P1 不创建 `decisions`、决策版本/批次、`manifests`、`handoffs`、继�
 
 `foundation-persistence` 在既有 19 个错误码上追加 12 个（当时共 31 个）；随后 `foundation-safe-files` 再追加 10 个文件安全码，当前目录共 41 个，均有 zh-CN/en 消息与安全类型化参数。以下为持久化/迁移/绑定/恢复码：
 
-| 错误码 | 参数（仅安全原语） | 触发场景 |
-|---|---|---|
-| `PERSISTENCE_BUSY` | `reason`（`sqlite_busy/sqlite_locked/writer_busy`） | SQLite 锁忙或进程内写队列重入，可重试 |
-| `OPERATION_IDEMPOTENCY_CONFLICT` | `existingOperationId` | 同幂等键不同请求摘要 |
-| `OPERATION_STATE_INVALID` | `from`、`to` | 非法 operation 状态转换 |
-| `RECOVERY_REQUIRED` | `operationId`、`reason`（`unknown_outcome`） | 操作结果未知，等待对账/用户确认 |
-| `SCHEMA_VERSION_UNSUPPORTED` | `databaseKind`、`found`、`supported` | 未来 schema 版本 |
-| `MIGRATION_FAILED` | `databaseKind`、`reason`（`prepare/backup/backup_verify/apply/validate/commit/unknown_outcome`） | 迁移组合失败或提交结果未知 |
-| `MIGRATION_CHECKSUM_MISMATCH` | `databaseKind`、`version` | 已应用迁移校验和不符 |
-| `MIGRATION_LOCK_TIMEOUT` | `databaseKind` | 迁移写锁获取超时 |
-| `DATABASE_MISSING` | `databaseKind` | existing-only 打开缺失/空文件，不重建 |
-| `DATABASE_CORRUPT` | `databaseKind`、`reason`（`application_id_mismatch/wrong_database_kind/unreadable/integrity_check_failed/ledger_inconsistent/empty_file/missing_schema_migrations`） | 非法应用标识、错误库类型、损坏或账本不一致 |
-| `NATIVE_SESSION_ALREADY_BOUND` | `nativeSessionId` | 跨 Workflow/节点重复绑定或同节点重复绑定 |
-| `BINDING_REGISTRY_INCOMPLETE` | `missingRoots` | 重建未覆盖已知根或存在重复冲突，拒绝新绑定 |
+| 错误码                           | 参数（仅安全原语）                                                                                                                                                   | 触发场景                                   |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| `PERSISTENCE_BUSY`               | `reason`（`sqlite_busy/sqlite_locked/writer_busy`）                                                                                                                  | SQLite 锁忙或进程内写队列重入，可重试      |
+| `OPERATION_IDEMPOTENCY_CONFLICT` | `existingOperationId`                                                                                                                                                | 同幂等键不同请求摘要                       |
+| `OPERATION_STATE_INVALID`        | `from`、`to`                                                                                                                                                         | 非法 operation 状态转换                    |
+| `RECOVERY_REQUIRED`              | `operationId`、`reason`（`unknown_outcome`）                                                                                                                         | 操作结果未知，等待对账/用户确认            |
+| `SCHEMA_VERSION_UNSUPPORTED`     | `databaseKind`、`found`、`supported`                                                                                                                                 | 未来 schema 版本                           |
+| `MIGRATION_FAILED`               | `databaseKind`、`reason`（`prepare/backup/backup_verify/apply/validate/commit/unknown_outcome`）                                                                     | 迁移组合失败或提交结果未知                 |
+| `MIGRATION_CHECKSUM_MISMATCH`    | `databaseKind`、`version`                                                                                                                                            | 已应用迁移校验和不符                       |
+| `MIGRATION_LOCK_TIMEOUT`         | `databaseKind`                                                                                                                                                       | 迁移写锁获取超时                           |
+| `DATABASE_MISSING`               | `databaseKind`                                                                                                                                                       | existing-only 打开缺失/空文件，不重建      |
+| `DATABASE_CORRUPT`               | `databaseKind`、`reason`（`application_id_mismatch/wrong_database_kind/unreadable/integrity_check_failed/ledger_inconsistent/empty_file/missing_schema_migrations`） | 非法应用标识、错误库类型、损坏或账本不一致 |
+| `NATIVE_SESSION_ALREADY_BOUND`   | `nativeSessionId`                                                                                                                                                    | 跨 Workflow/节点重复绑定或同节点重复绑定   |
+| `BINDING_REGISTRY_INCOMPLETE`    | `missingRoots`                                                                                                                                                       | 重建未覆盖已知根或存在重复冲突，拒绝新绑定 |
 
 错误目录与校验见 [error-codes.ts](../../src/shared/errors/error-codes.ts)；新增错误码及参数已同步到中英文目录。
 
@@ -203,11 +203,35 @@ pnpm run rehearse:persistence
 
 ### 8.1 错误码与测试对应（节选）
 
-| 错误码 | 主要集成测试 |
-|---|---|
-| `PERSISTENCE_BUSY` | `connection-schema.test.ts`（busy/重入）、`connection-edges.test.ts`（映射） |
-| `OPERATION_IDEMPOTENCY_CONFLICT`、`OPERATION_STATE_INVALID`、`CONFLICT_REVISION` | `operations.test.ts`、`session-bindings.test.ts`、`global-index.test.ts` |
-| `RECOVERY_REQUIRED` | `operations.test.ts`（未知结果与 evidence）、`session-bindings.test.ts`（commit 未知） |
-| `SCHEMA_VERSION_UNSUPPORTED`、`MIGRATION_CHECKSUM_MISMATCH`、`MIGRATION_FAILED`、`MIGRATION_LOCK_TIMEOUT`、`DATABASE_MISSING`、`DATABASE_CORRUPT` | `migrations.test.ts`、`migration-process.test.ts`、`connection-edges.test.ts` |
-| `NATIVE_SESSION_ALREADY_BOUND`、`BINDING_REGISTRY_INCOMPLETE` | `session-bindings.test.ts`（重复绑定、对账、显式重建） |
-| `NODE_BUSY` | `operations.test.ts`（活动 operation guard 与取消 accepted/idle）、`copy-dispatch.test.ts`（领域 U 层） |
+| 错误码                                                                                                                                            | 主要集成测试                                                                                            |
+| ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `PERSISTENCE_BUSY`                                                                                                                                | `connection-schema.test.ts`（busy/重入）、`connection-edges.test.ts`（映射）                            |
+| `OPERATION_IDEMPOTENCY_CONFLICT`、`OPERATION_STATE_INVALID`、`CONFLICT_REVISION`                                                                  | `operations.test.ts`、`session-bindings.test.ts`、`global-index.test.ts`                                |
+| `RECOVERY_REQUIRED`                                                                                                                               | `operations.test.ts`（未知结果与 evidence）、`session-bindings.test.ts`（commit 未知）                  |
+| `SCHEMA_VERSION_UNSUPPORTED`、`MIGRATION_CHECKSUM_MISMATCH`、`MIGRATION_FAILED`、`MIGRATION_LOCK_TIMEOUT`、`DATABASE_MISSING`、`DATABASE_CORRUPT` | `migrations.test.ts`、`migration-process.test.ts`、`connection-edges.test.ts`                           |
+| `NATIVE_SESSION_ALREADY_BOUND`、`BINDING_REGISTRY_INCOMPLETE`                                                                                     | `session-bindings.test.ts`（重复绑定、对账、显式重建）                                                  |
+| `NODE_BUSY`                                                                                                                                       | `operations.test.ts`（活动 operation guard 与取消 accepted/idle）、`copy-dispatch.test.ts`（领域 U 层） |
+
+## 9. P2 工作流创建、根 provisioning 与恢复边界（`workflow-board-sessions`）
+
+### 9.1 新迁移与拓扑
+
+- 全局库不可变追加 `002_workflow_creation.sql`：`workflow_index` 增加 `modified_at_cache`；新增 `workflow_creations`（`token` 主键、`idempotency_key` 唯一、`request_digest`、`workflow_id` 唯一、`workspace_id`、`root_path`、`path_key` 唯一、`payload_json`、`state` ∈ `draft|pending|publishing|succeeded|failed|recovery_required`、`revision`、`staging_id`、`publish_manifest_hash`、`result_json`、`error_json`、`created_at`、`updated_at`）。`001_init` 保持冻结。
+- Workflow 库不可变追加 `003_single_root.sql`：部分唯一索引 `idx_nodes_single_initial_root (workflow_id) WHERE parent_node_id IS NULL AND source_node_id IS NULL`，保证每个工作流至多一个初始根。`001_core`/`002_integrity` 保持冻结；仍按需只迁移被打开/创建的目标 Workflow 库，迁移前备份与校验沿用 P1 流程。
+- 全局库首次初始化由 `openAndBootstrapGlobalPersistence` 创建 `$DSH_HOME/data/dsh-decision-flow-canvas/global.sqlite` 与 `.initialized.json` 标记，并在 fresh-install 时建立空但完整的绑定登记表；若标记存在而全局库丢失/不可读，不把它当全新安装，保持 `binding_registry_state.complete = 0`（`BINDING_REGISTRY_INCOMPLETE`），直到按 P1 显式重建补齐全部已知根证据。绑定登记表不会因丢失全局库而被静默视为空且完整。
+- P2 创建/根 provisioning 的全局和 Workflow 测试见 `tests/integration/db/{p2-schema,p2-repositories,workflow-creation-repository}.test.ts`；真实 rc.2 产品全局目录含 `.initialized.json`、`backups/`、`global.sqlite`（及 `-wal`/`-shm`）。
+
+### 9.2 工作流创建意图与发布恢复
+
+- `beginWorkflowCreation` 仅写全局库 `draft` 意图（幂等键 + 规范请求摘要），返回服务器计算的精确 `workRoot = <workspaceMainDir>/.decision-flow/workflows/<workflowId>`；确认前不创建目录、数据库或索引。相同键/相同载荷返回原意图；不同载荷/路径/归属冲突以稳定错误拒绝。
+- `confirmWorkflowCreation` 把意图 CAS 为 `pending`/`publishing`，在 `.decision-flow/.staging/<stagingId>` 初始化 Workflow 数据库（含阶段）并记录 staging 证据/清单哈希，然后同卷无覆盖发布到目标目录，核对发布后数据库/清单，最后在全局事务登记 `workflow_index` locator、刷新 `modified_at_cache` 并标记 `succeeded` 与 `result_json`。重复确认幂等（`alreadyExisted: true`）；不会覆盖、重建或把缺失/损坏目标当成功。
+- 崩溃/失败恢复：发布前崩溃保留归属 staging 证据；进程重启后（无内存句柄）从已验证的 ownership sidecar 重新附着并校验/发布已有 staging（`SafeFileStore.recoverStagingHandle` 经 `DirectoryTreeService` 使用）。若 staging 存在但尚无任何发布意图（sidecar 与意图均无 destination/manifest hash），先持久清除意图的 staging 证据，再仅清理该归属 staging 并从头重建，避免把初始化中断的半成品数据库发布为目标；证据清除或清理失败保持保守恢复，不报告成功。发布已发生但结果未落盘时，重新核对目标树/清单/Workflow 行与意图，匹配则收养登记且不重复发布，不匹配/未知进入 `recovery_required` 并报告；可验证失败转 `failed`。`expireDrafts` 只清理过期且未发布、归属明确的 `draft` 与其 staging 证据，不触碰已发布工作流或未知文件。
+- 创建过程仍存在非原子窗口：Host 创建原生 Session 后、实际 ID 持久化前可能中断（根 provisioning，见 9.3）；工作流目录发布与全局索引登记之间也有窗口，但由上述证据核对/收养/`recovery_required` 处理，不自动覆盖或新建。
+
+### 9.3 根 provisioning、原生证据与只读状态
+
+- 根意图在一个 Workflow 事务中建立根候选组、`provisioning` 节点（无 `parent_node_id`/`source_node_id`）与工作流级 `provision_root` operation（`node_id = null`）；唯一索引保证并发下至多一个初始根。执行顺序：发布节点目录树（`agent/artifacts`、`agent/work`、`handoff`、`inputs` 等受控布局）→ 调宿主创建原生 Session → **收到实际 ID 后立即持久化为 operation 证据**（`recordNativeEvidence`）→ 通过宿主公开权限预设应用只读并准备/核验工作目录与封闭目录 → 经 P1 `SessionBindingCoordinator` 完成节点级 `bind_native_session` 唯一绑定 → 节点转 `draft`、写审计、刷新修改时间缓存。
+- 宿主已创建但结果未知/挂载错误携带 ID/只读或目录准备失败/绑定提交失败时，节点保持非 `draft`：未知创建与绑定提交未知为 `health: recovery_required`、operation 非终态；可继续在**同一已记录 Session ID** 上恢复准备/绑定，绝不自动重试创建或新建 Session。仅当用户明确确认“未创建”（`confirmNotCreated`）或证据证明未执行时才允许对同一根节点显式重试；候选列表只列同 Workspace、意图之后、未被绑定占用的原生 Session 元数据，只有显式选择才采纳，不自动采纳。
+- Client 打开工作流时先调用 `openWorkflow` 读取投影，再调用 `reconcileRoot` 对账非终态 operation，若工作流已有根节点（首次投影 `rootNodeId !== null`）则再次调用 `openWorkflow` 读取更新后的投影（服务端 `openWorkflow` 本身只读取/刷新权威元数据与缓存，不做根对账或重试）。根失败写入 `ROOT_PROVISIONING_FAILED` 的 stage（`directory|create|prepare|bind|finalize`）/reason 与 `recovery_required`；其他阶段错误保留原错误码，恢复建议由证据决定。
+- Session 状态查询只经基础层同一 Host 适配器：冷存储（列在宿主但无可用 Agent）、空闲、运行中、等待输入、未知、缺失；查询失败只报 `unknown`，不落盘为缺失；只有宿主权威列表缺失才持久化 `health: native_missing` 并写审计。`readOnly` posture 只对存活 Agent Session 观察（`read_only`/`not_read_only`/`unverified`），`not_read_only` 报告 drift；这是只读预设观察，不是 P4 写入 guard。
+- 恢复/对账/清理测试见 `tests/integration/workflows/root-provisioning.test.ts` 与 `tests/integration/workflows/workflow-query.test.ts`；真实 rc.2 证据与未执行项见 [P2-WORKFLOW-BOARD-REPORT.md](P2-WORKFLOW-BOARD-REPORT.md)。
